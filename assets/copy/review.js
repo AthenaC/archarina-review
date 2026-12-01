@@ -145,8 +145,23 @@ function download(name, text, type){
   a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 }
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function cms(){ return NF.allComments?NF.allComments():[]; }
+function cmText(){
+  var C=cms(); if(!C.length) return "";
+  var t="\n## Comments on page elements\n\nEach comment was made by clicking that part of the page in the review copy.\n", cur=null, n=0;
+  C.forEach(function(c){ if(c.page!==cur){ cur=c.page; n=0; t+="\n### "+c.pageName+" ("+c.page+")\n\n"; } n++;
+    t+=n+". **"+String(c.text).replace(/\n/g," ")+"**  \n   Element: "+c.desc+"  \n   Selector: `"+c.selector+"`  \n   Added: "+new Date(c.ts).toLocaleString()+"\n"; });
+  return t;
+}
+NF.exportJSON = function(){
+  var R=rows(), C=cms(); if(!R.length&&!C.length){NF.toast("info","Nothing marked or commented yet.");return;}
+  var out={exported:new Date().toISOString(),source:"Natural Foods ordering site review copy",
+    items:R.map(function(r){return {page:r.page,id:r.it.id,type:KIND[r.it.kind][1],item:r.it.title,details:r.it.desc||"",priority_guess:r.it.prio||"",pick:r.a.choice||"",notes:r.a.note||""};}),
+    comments:C.map(function(c){return {page:c.page,page_name:c.pageName,element:c.desc,selector:c.selector,comment:c.text,created:new Date(c.ts).toISOString(),updated:c.updated?new Date(c.updated).toISOString():null};})};
+  download("owner-change-list-"+today()+".json", JSON.stringify(out,null,2), "application/json");
+};
 NF.exportMD = function(){
-  var R=rows(); if(!R.length){NF.toast("info","Nothing marked yet. Pick Keep, Change or Fix on some items first.");return;}
+  var R=rows(), C=cms(); if(!R.length&&!C.length){NF.toast("info","Nothing marked or commented yet. Pick Keep, Change or Fix, or turn on Comment on page.");return;}
   var d=today(), md="# Natural Foods ordering site: owner's change list\n\nExported "+d+" from the review copy. Priorities are guesses unless the owner changed them in notes.\n\n";
   var cnt={keep:0,change:0,fix:0}; R.forEach(function(r){ if(r.a.choice) cnt[r.a.choice]++; });
   md+="Fix: "+cnt.fix+" · Change: "+cnt.change+" · Keep: "+cnt.keep+"\n";
@@ -154,16 +169,20 @@ NF.exportMD = function(){
   R.forEach(function(r){ if(r.page!==cur){ cur=r.page; md+="\n## "+cur+"\n\n| Pick | Type | Item | Priority (guess) | Owner notes |\n|---|---|---|---|---|\n"; }
     var c=function(s){return String(s||"").replace(/\|/g,"/").replace(/\n/g," ");};
     md+="| "+(r.a.choice?r.a.choice.toUpperCase():"-")+" | "+KIND[r.it.kind][1]+" | "+c(r.it.title)+(r.it.desc?" ("+c(r.it.desc)+")":"")+" | "+(r.it.prio||"-")+" | "+c(r.a.note)+" |\n"; });
+  md+=cmText();
   download("owner-change-list-"+d+".md", md, "text/markdown");
 };
 NF.exportCSV = function(){
-  var R=rows(); if(!R.length){NF.toast("info","Nothing marked yet. Pick Keep, Change or Fix on some items first.");return;}
+  var R=rows(), C=cms(); if(!R.length&&!C.length){NF.toast("info","Nothing marked or commented yet.");return;}
   var q=function(s){return '"'+String(s||"").replace(/"/g,'""')+'"';};
-  var csv="page,item_id,type,item,details,priority_guess,pick,owner_notes\n"+R.map(function(r){return [r.page,r.it.id,KIND[r.it.kind][1],r.it.title,r.it.desc,r.it.prio,r.a.choice||"",r.a.note||""].map(q).join(",");}).join("\n");
+  var csv="page,item_id,type,item,details,priority_guess,pick,owner_notes\n"+R.map(function(r){return [r.page,r.it.id,KIND[r.it.kind][1],r.it.title,r.it.desc,r.it.prio,r.a.choice||"",r.a.note||""].map(q).join(",");}).concat(C.map(function(c){return [c.pageName,c.id,"Comment on element",c.desc,c.selector,"","",c.text].map(q).join(",");})).join("\n");
   download("owner-change-list-"+today()+".csv", "\ufeff"+csv, "text/csv");
 };
 function updateCount(){ var el=document.getElementById("rvCount"); if(!el) return; var A=answers(),n=0; for(var k in A) if(A[k].choice) n++; el.textContent=n+" marked"; }
 NF.reviewAll = function(container){
+  var cm=document.createElement("div"); cm.className="nfc-list"; container.parentNode.insertBefore(cm,container);
+  function rcm(){ if(NF.commentsHTML) cm.innerHTML=NF.commentsHTML(); }
+  if(NF.bindCommentList){ NF.bindCommentList(cm); NF.onCommentsChange(rcm); } rcm();
   function render(){ container.innerHTML=Object.keys(PAGES).map(groupHTML).join(""); updateCount(); }
   bind(container, render); render();
 };
@@ -171,14 +190,18 @@ NF.review = function(){
   var pk=document.body.dataset.review||document.body.dataset.page;
   var btn=document.createElement("button"); btn.id="rv-btn"; btn.textContent="Feedback"; document.body.appendChild(btn);
   var d=document.createElement("div"); d.id="rv";
-  d.innerHTML='<div class="rv-head"><h3>Feedback: '+NF.esc(PAGES[pk]?PAGES[pk].name:pk)+'</h3><p>Mark each item Keep, Change or Fix and add notes. Answers save in this browser. Nothing is sent anywhere.</p><button class="x" aria-label="Close">&times;</button></div>'+
-    '<div class="body" id="rvBody"></div><div class="rv-foot"><button class="pri" id="rvMD">Export change list (.md)</button><button id="rvCSV">Export .csv</button><a href="review.html" style="font-size:12px">All pages</a><span class="count" id="rvCount"></span></div>';
+  d.innerHTML='<div class="rv-head"><h3>Feedback: '+NF.esc(PAGES[pk]?PAGES[pk].name:pk)+'</h3><p>Mark each item Keep, Change or Fix and add notes. Answers save in this browser. Nothing is sent anywhere.</p><button class="x" aria-label="Close">&times;</button>'+
+    '<button type="button" id="rvCmToggle" aria-pressed="false"><span class="nfc-tg-sw"></span><span class="nfc-tg-txt">Comment on page</span></button></div>'+
+    '<div class="body"><div class="nfc-list" id="rvCm"></div><div id="rvBody"></div></div><div class="rv-foot"><button class="pri" id="rvMD">Export change list (.md)</button><button id="rvCSV">Export .csv</button><button id="rvJSON">.json</button><a href="review.html" style="font-size:12px">All pages</a><span class="count" id="rvCount"></span></div>';
   document.body.appendChild(d);
   var body=d.querySelector("#rvBody");
   function render(){ body.innerHTML=(PAGES[pk]?groupHTML(pk):"")+(pk!=="global"?groupHTML("global"):""); updateCount(); }
   bind(body, render); render();
   btn.onclick=function(){d.classList.add("open");}; d.querySelector(".x").onclick=function(){d.classList.remove("open");};
-  d.querySelector("#rvMD").onclick=NF.exportMD; d.querySelector("#rvCSV").onclick=NF.exportCSV;
+  d.querySelector("#rvMD").onclick=NF.exportMD; d.querySelector("#rvCSV").onclick=NF.exportCSV; d.querySelector("#rvJSON").onclick=NF.exportJSON;
+  var cm=d.querySelector("#rvCm"); function rcm(){ if(NF.commentsHTML) cm.innerHTML=NF.commentsHTML(); }
+  if(NF.bindCommentList){ NF.bindCommentList(cm); NF.onCommentsChange(rcm); } rcm();
+  d.querySelector("#rvCmToggle").onclick=function(){ if(NF.commentMode) NF.commentMode(this.getAttribute("aria-pressed")!=="true"); };
   if(NF.qs("feedback")==="open") d.classList.add("open");
 };
 document.addEventListener("DOMContentLoaded",function(){ if(document.body.dataset.noreview===undefined) NF.review(); });

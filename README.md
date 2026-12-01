@@ -8,6 +8,12 @@ A clickable, offline copy of the customer ordering site (naturalfoods.archarina.
 3. Click through the pages. On each page, open the orange **Feedback** tab on the right and mark each item **Keep**, **Change** or **Fix**, with notes. Add your own items at the bottom.
 4. Open `review.html` to see every page's items at once. Then click **Export change list** (.md or .csv) and send the file to Athena.
 
+**Comment on any part of a page**
+1. Open the **Feedback** tab and switch on **Comment on page**. An orange border shows that clicks are being captured; the page's own buttons and links won't do anything while it's on.
+2. Click the thing you want changed (a button, a product card, a heading...). It gets circled and a comment box opens. Type the change and click **Save**. Use **Wider** to pick the surrounding box instead.
+3. Saved comments show as numbered orange pins. Click a pin to edit or delete it. Press **Esc** or **Done** to stop capturing.
+4. All comments are listed in the Feedback tab, grouped by page, and are included in every export (.md, .csv, .json).
+
 **What matches the real site**
 - It's built from the real pages' own HTML and style sheets, so the layout, icons, fonts, colors, hover effects and dark mode are the same.
 - The header works like the real one: bar code scanner window, bell with Notification panel, cart panel with CHECKOUT, account menu with Logout, moon/sun dark mode (remembered across pages), and the ☰ menu sliding in from the right (My Profile, Orders, Wishlist, Shop, Sign Out).
