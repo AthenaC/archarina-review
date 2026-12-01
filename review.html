@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en" data-copy-page="review">
-<head><meta charset="utf-8" /><meta http-equiv="x-ua-compatible" content="ie=edge" /><title>Review Summary</title><meta name="description" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="review"><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><title>Review Summary</title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/orig/bootstrap.min.css" /><link rel="stylesheet" href="assets/orig/magnific-popup.css" /><link rel="stylesheet" href="assets/orig/animate.css" /><link rel="stylesheet" href="assets/orig/owl.carousel.min.css" /><link rel="stylesheet" href="assets/orig/slinky.min.css" /><link rel="stylesheet" href="assets/orig/meanmenu.min.css" /><link rel="stylesheet" href="assets/orig/slick.css" /><link rel="stylesheet" href="assets/orig/ionicons.min.css" /><link rel="stylesheet" href="assets/orig/bundle.css" /><link rel="stylesheet" href="assets/orig/style.css" /><link rel="stylesheet" href="assets/orig/responsive.css" />
     <link rel="stylesheet" href="assets/orig/theme.css" />
     <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/toastr.css" /><link rel="stylesheet" href="assets/orig/DatePicker.css" />
@@ -207,13 +205,92 @@
             font-size: 22px;
         }
     </style>
-    <link rel="stylesheet" href="assets/orig/select2.min.css" />
+    <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/select2.min.css" />
     <link rel="stylesheet" href="assets/orig/fSelect.css" />
     <link rel="stylesheet" href="assets/orig/Contact.css" />
-<link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+<style type="text/css" id="notify-bootstrap">.notifyjs-bootstrap-base {
+	font-weight: bold;
+	padding: 8px 15px 8px 14px;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+	background-color: #fcf8e3;
+	border: 1px solid #fbeed5;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	border-radius: 4px;
+	white-space: nowrap;
+	padding-left: 25px;
+	background-repeat: no-repeat;
+	background-position: 3px 7px;
+	font-size: 15px;
+}
+.notifyjs-bootstrap-error {
+	color: #B94A48;
+	background-color: #F2DEDE;
+	border-color: #EED3D7;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAtRJREFUeNqkVc1u00AQHq+dOD+0poIQfkIjalW0SEGqRMuRnHos3DjwAH0ArlyQeANOOSMeAA5VjyBxKBQhgSpVUKKQNGloFdw4cWw2jtfMOna6JOUArDTazXi/b3dm55socPqQhFka++aHBsI8GsopRJERNFlY88FCEk9Yiwf8RhgRyaHFQpPHCDmZG5oX2ui2yilkcTT1AcDsbYC1NMAyOi7zTX2Agx7A9luAl88BauiiQ/cJaZQfIpAlngDcvZZMrl8vFPK5+XktrWlx3/ehZ5r9+t6e+WVnp1pxnNIjgBe4/6dAysQc8dsmHwPcW9C0h3fW1hans1ltwJhy0GxK7XZbUlMp5Ww2eyan6+ft/f2FAqXGK4CvQk5HueFz7D6GOZtIrK+srupdx1GRBBqNBtzc2AiMr7nPplRdKhb1q6q6zjFhrklEFOUutoQ50xcX86ZlqaZpQrfbBdu2R6/G19zX6XSgh6RX5ubyHCM8nqSID6ICrGiZjGYYxojEsiw4PDwMSL5VKsC8Yf4VRYFzMzMaxwjlJSlCyAQ9l0CW44PBADzXhe7xMdi9HtTrdYjFYkDQL0cn4Xdq2/EAE+InCnvADTf2eah4Sx9vExQjkqXT6aAERICMewd/UAp/IeYANM2joxt+q5VI+ieq2i0Wg3l6DNzHwTERPgo1ko7XBXj3vdlsT2F+UuhIhYkp7u7CarkcrFOCtR3H5JiwbAIeImjT/YQKKBtGjRFCU5IUgFRe7fF4cCNVIPMYo3VKqxwjyNAXNepuopyqnld602qVsfRpEkkz+GFL1wPj6ySXBpJtWVa5xlhpcyhBNwpZHmtX8AGgfIExo0ZpzkWVTBGiXCSEaHh62/PoR0p/vHaczxXGnj4bSo+G78lELU80h1uogBwWLf5YlsPmgDEd4M236xjm+8nm4IuE/9u+/PH2JXZfbwz4zw1WbO+SQPpXfwG/BBgAhCNZiSb/pOQAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-success {
+	color: #468847;
+	background-color: #DFF0D8;
+	border-color: #D6E9C6;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAutJREFUeNq0lctPE0Ecx38zu/RFS1EryqtgJFA08YCiMZIAQQ4eRG8eDGdPJiYeTIwHTfwPiAcvXIwXLwoXPaDxkWgQ6islKlJLSQWLUraPLTv7Gme32zoF9KSTfLO7v53vZ3d/M7/fIth+IO6INt2jjoA7bjHCJoAlzCRw59YwHYjBnfMPqAKWQYKjGkfCJqAF0xwZjipQtA3MxeSG87VhOOYegVrUCy7UZM9S6TLIdAamySTclZdYhFhRHloGYg7mgZv1Zzztvgud7V1tbQ2twYA34LJmF4p5dXF1KTufnE+SxeJtuCZNsLDCQU0+RyKTF27Unw101l8e6hns3u0PBalORVVVkcaEKBJDgV3+cGM4tKKmI+ohlIGnygKX00rSBfszz/n2uXv81wd6+rt1orsZCHRdr1Imk2F2Kob3hutSxW8thsd8AXNaln9D7CTfA6O+0UgkMuwVvEFFUbbAcrkcTA8+AtOk8E6KiQiDmMFSDqZItAzEVQviRkdDdaFgPp8HSZKAEAL5Qh7Sq2lIJBJwv2scUqkUnKoZgNhcDKhKg5aH+1IkcouCAdFGAQsuWZYhOjwFHQ96oagWgRoUov1T9kRBEODAwxM2QtEUl+Wp+Ln9VRo6BcMw4ErHRYjH4/B26AlQoQQTRdHWwcd9AH57+UAXddvDD37DmrBBV34WfqiXPl61g+vr6xA9zsGeM9gOdsNXkgpEtTwVvwOklXLKm6+/p5ezwk4B+j6droBs2CsGa/gNs6RIxazl4Tc25mpTgw/apPR1LYlNRFAzgsOxkyXYLIM1V8NMwyAkJSctD1eGVKiq5wWjSPdjmeTkiKvVW4f2YPHWl3GAVq6ymcyCTgovM3FzyRiDe2TaKcEKsLpJvNHjZgPNqEtyi6mZIm4SRFyLMUsONSSdkPeFtY1n0mczoY3BHTLhwPRy9/lzcziCw9ACI+yql0VLzcGAZbYSM5CCSZg1/9oc/nn7+i8N9p/8An4JMADxhH+xHfuiKwAAAABJRU5ErkJggg==);
+}
+.notifyjs-bootstrap-info {
+	color: #3A87AD;
+	background-color: #D9EDF7;
+	border-color: #BCE8F1;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYFAhkSsdes/QAAA8dJREFUOMvVlGtMW2UYx//POaWHXg6lLaW0ypAtw1UCgbniNOLcVOLmAjHZolOYlxmTGXVZdAnRfXQm+7SoU4mXaOaiZsEpC9FkiQs6Z6bdCnNYruM6KNBw6YWewzl9z+sHImEWv+vz7XmT95f/+3/+7wP814v+efDOV3/SoX3lHAA+6ODeUFfMfjOWMADgdk+eEKz0pF7aQdMAcOKLLjrcVMVX3xdWN29/GhYP7SvnP0cWfS8caSkfHZsPE9Fgnt02JNutQ0QYHB2dDz9/pKX8QjjuO9xUxd/66HdxTeCHZ3rojQObGQBcuNjfplkD3b19Y/6MrimSaKgSMmpGU5WevmE/swa6Oy73tQHA0Rdr2Mmv/6A1n9w9suQ7097Z9lM4FlTgTDrzZTu4StXVfpiI48rVcUDM5cmEksrFnHxfpTtU/3BFQzCQF/2bYVoNbH7zmItbSoMj40JSzmMyX5qDvriA7QdrIIpA+3cdsMpu0nXI8cV0MtKXCPZev+gCEM1S2NHPvWfP/hL+7FSr3+0p5RBEyhEN5JCKYr8XnASMT0xBNyzQGQeI8fjsGD39RMPk7se2bd5ZtTyoFYXftF6y37gx7NeUtJJOTFlAHDZLDuILU3j3+H5oOrD3yWbIztugaAzgnBKJuBLpGfQrS8wO4FZgV+c1IxaLgWVU0tMLEETCos4xMzEIv9cJXQcyagIwigDGwJgOAtHAwAhisQUjy0ORGERiELgG4iakkzo4MYAxcM5hAMi1WWG1yYCJIcMUaBkVRLdGeSU2995TLWzcUAzONJ7J6FBVBYIggMzmFbvdBV44Corg8vjhzC+EJEl8U1kJtgYrhCzgc/vvTwXKSib1paRFVRVORDAJAsw5FuTaJEhWM2SHB3mOAlhkNxwuLzeJsGwqWzf5TFNdKgtY5qHp6ZFf67Y/sAVadCaVY5YACDDb3Oi4NIjLnWMw2QthCBIsVhsUTU9tvXsjeq9+X1d75/KEs4LNOfcdf/+HthMnvwxOD0wmHaXr7ZItn2wuH2SnBzbZAbPJwpPx+VQuzcm7dgRCB57a1uBzUDRL4bfnI0RE0eaXd9W89mpjqHZnUI5Hh2l2dkZZUhOqpi2qSmpOmZ64Tuu9qlz/SEXo6MEHa3wOip46F1n7633eekV8ds8Wxjn37Wl63VVa+ej5oeEZ/82ZBETJjpJ1Rbij2D3Z/1trXUvLsblCK0XfOx0SX2kMsn9dX+d+7Kf6h8o4AIykuffjT8L20LU+w4AZd5VvEPY+XpWqLV327HR7DzXuDnD8r+ovkBehJ8i+y8YAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-warn {
+	color: #C09853;
+	background-color: #FCF8E3;
+	border-color: #FBEED5;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAABJlBMVEXr6eb/2oD/wi7/xjr/0mP/ykf/tQD/vBj/3o7/uQ//vyL/twebhgD/4pzX1K3z8e349vK6tHCilCWbiQymn0jGworr6dXQza3HxcKkn1vWvV/5uRfk4dXZ1bD18+/52YebiAmyr5S9mhCzrWq5t6ufjRH54aLs0oS+qD751XqPhAybhwXsujG3sm+Zk0PTwG6Shg+PhhObhwOPgQL4zV2nlyrf27uLfgCPhRHu7OmLgAafkyiWkD3l49ibiAfTs0C+lgCniwD4sgDJxqOilzDWowWFfAH08uebig6qpFHBvH/aw26FfQTQzsvy8OyEfz20r3jAvaKbhgG9q0nc2LbZxXanoUu/u5WSggCtp1anpJKdmFz/zlX/1nGJiYmuq5Dx7+sAAADoPUZSAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfdBgUBGhh4aah5AAAAlklEQVQY02NgoBIIE8EUcwn1FkIXM1Tj5dDUQhPU502Mi7XXQxGz5uVIjGOJUUUW81HnYEyMi2HVcUOICQZzMMYmxrEyMylJwgUt5BljWRLjmJm4pI1hYp5SQLGYxDgmLnZOVxuooClIDKgXKMbN5ggV1ACLJcaBxNgcoiGCBiZwdWxOETBDrTyEFey0jYJ4eHjMGWgEAIpRFRCUt08qAAAAAElFTkSuQmCC);
+}
+</style><style type="text/css" id="core-notify">.notifyjs-corner {
+	position: fixed;
+	margin: 5px;
+	z-index: 1050;
+}
+.notifyjs-corner .notifyjs-wrapper,
+.notifyjs-corner .notifyjs-container {
+	position: relative;
+	display: block;
+	height: inherit;
+	width: inherit;
+	margin: 3px;
+}
+.notifyjs-wrapper {
+	z-index: 1;
+	position: absolute;
+	display: inline-block;
+	height: 0;
+	width: 0;
+}
+.notifyjs-container {
+	display: none;
+	z-index: 1;
+	position: absolute;
+}
+.notifyjs-hidable {
+	cursor: pointer;
+}
+[data-notify-text],[data-notify-html] {
+	position: relative;
+}
+.notifyjs-arrow {
+	position: absolute;
+	z-index: 2;
+	width: 0;
+	height: 0;
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
 <body data-page="global">
-    <form onsubmit="return false" novalidate>
-        <div class="wrapper isc-ecommerce">
+    <div id="form1">
+        <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
             <header class="intelligent-header header">
                 <div class="header-area header-area-2" id="header-sroll">
                     <div class="container-fluid isc-container-fluid">
@@ -221,7 +298,7 @@
                             <div class="col-lg-3 col-md-6 col-6  isc-product360-header">
                                 <div class="logo heading-hide">
                                     <a>
-                                        <img src="assets/orig/naturalfoodslogo.png" class="img-logo" />
+                                        <img src="assets/orig/naturalfoodslogo.png?v1796089402417" class="img-logo">
                                     </a>
                                 </div>
                             </div>
@@ -234,19 +311,19 @@
                             </div>
                             <div class="col-lg-3 col-md-6 col-6 isc-header-seac-cart isc-product360-header">
                                 <div class="header-search-cart">
-                                    <div class="header-search common-style" id="barcodescanner_Icon">
+                                    <div class="header-search common-style" id="barcodescanner_Icon" style="display: block;">
                                         <p class="sidebar-trigger-search" data-toggle="modal" data-target="#scanModal">
                                             <span class="ion-ios-barcode-outline"></span>
                                         </p>
                                     </div>
-                                    <div class="header-cart common-style" id="ProductGuide_Icon">
+                                    <div class="header-cart common-style" id="ProductGuide_Icon" style="display: none;">
                                         <p class="sidebar-trigger-cart" data-toggle="modal" data-target="#myModal--effect-pulses">
                                             <span class="ionicons ion-document-text" title="Product Guide"></span>
                                         </p>
                                     </div>
                                     <div class="isc-show-notification header-cart common-style">
                                         <p class="sidebar-trigger-search">
-                                            <span class="ion-android-notifications-none isc-ion-notification  isc-dis-not-data" id="shownotifications_btn">
+                                            <span class="ion-android-notifications-none isc-ion-notification  isc-dis-not-data" id="shownotifications_btn" style="display: block;">
                                                 <sup id="notification_count"></sup>
                                             </span>
                                         </p>
@@ -260,25 +337,24 @@
                                                         <div class="cell-right">
                                                             <h5 class="isc-item-title-cont-p1 isc-color-p1" style="cursor: pointer" id="clearnotifications_btn">Clear All </h5>
                                                         </div>
-                                                        <div class="div-col-100pers isc-notify-sep" id="notifications_list">
-                                                        </div>
+                                                        <div class="div-col-100pers isc-notify-sep" id="notifications_list">No data found</div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="header-cart common-style" id="AddCart_Icon">
+                                    <div class="header-cart common-style" id="AddCart_Icon" style="display: block;">
                                         <p class="sidebar-trigger-cart" data-toggle="modal" data-target="#myModal--effect-pulse" title="Add To Cart">
-                                            <span class="ion-bag isc-ion-bag"><sup id="Cart_count"></sup></span>
+                                            <span class="ion-bag isc-ion-bag"><sup id="Cart_count">0</sup></span>
                                         </p>
                                     </div>
-                                    <div class="header-cart common-style" id="User_Icon">
+                                    <div class="header-cart common-style" id="User_Icon" style="display: block;">
                                         <p class="sidebar-trigger-user">
                                             <a href="#"><span class="ionicons ion-android-person isc-ion-person" title="Sign In"></span></a>
                                         </p>
                                     </div>
                                     <div class="header-cart common-style theme-toggle-wrap">
-                                        <button type="button" class="theme-toggle-btn" data-theme-toggle title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
+                                        <button type="button" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
                                             <i class="fa fa-moon-o theme-icon theme-icon-moon" aria-hidden="true"></i>
                                             <i class="fa fa-sun-o theme-icon theme-icon-sun" aria-hidden="true"></i>
                                         </button>
@@ -289,7 +365,6 @@
                                             <h6><span class="isc-login-sec-title" id="LoggedInUser"></span><a class="isc-login-sec-switch" style="color:rgb(21, 137, 238); cursor:pointer; display:none;" id="switchuser">(Switch Account)</a>
                                             </h6>
                                         </div>
-                                        <li class="ChangePassword_Btn" data-toggle="modal" data-target="#changePasswordModal" ><a href="#"><i class="fa fa-key"></i>&nbsp; Change Password</a></li>
                                         <li class="Signout_Header_Btn"><a href="#"><i class="fa fa-power-off"></i>&nbsp; Logout </a></li>
                                     </ul>
                                     <div class="header-sidebar mobile-hide-sidebar common-style">
@@ -301,12 +376,11 @@
                             </div>
                             <div class="mobile-menu-area d-md-block col-md-12 col-lg-12 col-12 d-lg-none d-xl-none">
                                 <div class="mobile-menu">
-                                    <nav id="mobile-menu-active">
+                                    <nav id="mobile-menu-active" style="display: block;">
                                         <ul class="menu-overflow">
                                             <li><a href="products.html">Products</a> </li>
                                             <li><a href="contact.html">Contact Us</a></li>
-                                            <li data-userpermission-check="Admin.ViewAdmin.None" class="admin_btn"><a href="#">Admin</a></li>
-                                            <li class="mainsignin_btn"><a href="login.html">Sign In</a></li>
+                                            <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
                                             <li class="myprofile_btn"><a href="account.html">My Profile</a></li>
                                             <li class="orders_btn"><a href="orders.html">Orders</a></li>
                                             <li><a href="wishlist.html">Wishlist</a></li>
@@ -325,14 +399,12 @@
                     <button class="search-close"><span class="ion-android-close"></span></button>
                 </div>
                 <div class="sidebar-search-input">
-                    <form onsubmit="return false" novalidate>
                         <div class="form-search">
                             <input id="search" class="input-text" value="" placeholder="Search Entire Store" type="search">
                             <button>
                                 <i class="ion-ios-search-strong"></i>
                             </button>
                         </div>
-                    </form>
                 </div>
             </div>
             <div class="cur-lang-acc-active mySidenav">
@@ -353,11 +425,11 @@
                                     <li><a href="#">
                                         <i class="fa fa-user" aria-hidden="true"></i>
                                         Customers </a></li>
-                                    <hr class="isc-set-bdr-menu" />
+                                    <hr class="isc-set-bdr-menu">
                                     <li><a href="discount.html">
                                         <i class="fa fa-money"></i>
                                         Discount </a></li>
-                                    <hr class="isc-set-bdr-menu" />
+                                    <hr class="isc-set-bdr-menu">
                                     <li><a href="about.html">
                                         <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                                         view online store </a></li>
@@ -384,7 +456,7 @@
                                 <div class="footer-widget-m-content text-center">
                                     <div class="footer-logo">
                                         <a>
-                                            <img src="assets/orig/naturalfoodslogo.png" class="img-logo-footer" alt="" />
+                                            <img src="assets/orig/naturalfoodslogo.png?v1796089402417" class="img-logo-footer" alt="">
                                         </a>
                                     </div>
                                     <p>Copyright © Natural Foods Inc. All rights reserved.</p>
@@ -396,7 +468,7 @@
                                 <div class="footer-widget-r-content">
                                     <ul>
                                         <li><span>Phone :</span> (718) 673-0900</li>
-                                        <li><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
+                                        <li style="display: block;"><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -404,7 +476,7 @@
                     </div>
                 </div>
             </footer>
-            <div class="popup_wrapper hidden-sm hidden-xs" style="display: none">
+            <div class="popup_wrapper hidden-sm hidden-xs" style="display: none; opacity: 1; visibility: visible;">
                 <div class="test">
                     <span class="popup_off">Close</span>
                     <div class="subscribe_area text-center">
@@ -432,19 +504,18 @@
                 <div class="modal-dialog isc-cart-modal-popup" role="document">
                     <div class="modal-content isc-product-360-cart-content">
                         <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close"><span aria-hidden="true">&times;</span></button>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button>
                             <h2 class="modal-title" id="myModalLabel"><i class="ionicons ion-android-cart isc-shopping-cart"></i>&nbsp;Your Cart</h2>
                         </div>
                         <div class="modal-body">
-                            <div class="isc-cart-modal-content" id="Lst_Cartitems">
-                            </div>
+                            <div class="isc-cart-modal-content" id="Lst_Cartitems"><p>Your Cart is Empty!</p></div>
                             <div class="isc-cart-total-items">
                                 <a class="isc-cartclear-button" id="ClearAllCartitems_btn">Clear All</a>
-                                <h5>Sub Totals (<span id="AddCart_Total_Items"></span> items) : <span class="isv-value-text-big" id="AddCart_Total_Price"></span></h5>
+                                <h5>Sub Totals (<span id="AddCart_Total_Items">0</span> items) : <span class="isv-value-text-big" id="AddCart_Total_Price">$ 0</span></h5>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a href="#" id="Checkout_btn">
+                            <a href="cart.html" id="Checkout_btn">
                                 <p class="btn btn-primary isc-cart-button-checkout">Checkout</p>
                             </a>
                         </div>
@@ -455,7 +526,7 @@
                 <div class="modal-dialog isc-cart-modal-popup" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close"><span aria-hidden="true">&times;</span></button>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close"><span aria-hidden="true">×</span></button>
                             <h2 class="modal-title" id="myModalLabel"><i class="ionicons ion-document-text"></i>&nbsp;Product Guide</h2>
                         </div>
                         <div class="modal-body">
@@ -488,20 +559,19 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                                <span aria-hidden="true">&times;</span>
+                                <span aria-hidden="true">×</span>
                             </button>
-                            <br />
+                            <br>
                         </div>
                         <div class="modal-body">
-                            <br />
+                            <br>
                             <nav class="isc-sidebar-new">
                                 <ul>
-                                    <li class="mainsignin_btn"><a href="login.html">Sign In</a></li>
+                                    <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
                                     <li data-userpermission-check="Products.ViewProducts.None" class="myprofile_btn"><a href="account.html">My Profile</a></li>
                                     <li data-userpermission-check="Products.ViewProducts.None" class="orders_btn"><a href="orders.html">Orders</a></li>
                                     <li data-userpermission-check="Products.ViewProducts.None" class="wishlist_btn"><a href="wishlist.html">Wishlist</a></li>
                                     <li data-userpermission-check="Products.ViewProducts.None"><a href="products.html?splProd=All">Shop</a></li>
-                                    <li data-userpermission-check="Admin.ViewAdmin.None" class="admin_btn"><a href="#">Admin</a></li>
                                     <li class="mainsignout_btn"><a href="#">Sign Out</a></li>
                                     <li class="panel">
                                     </li>
@@ -511,7 +581,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div></div>
         <div class="page-block" id="pageLoader" style="display:none">
             <div class="loader-area">
                 <div class="loading">
@@ -529,14 +599,13 @@
                 <span class="text" style="font-size: 12px;">Powered by Natural Foods Inc </span>
             </div>
         </div>
-    </form>
     <div class="modal fade" id="scanModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content isc-barcode-modal-content">
                 <div class="modal-header">
                     <h3>Bar Code Scanner</h3>
                     <button type="button" class="close" data-dismiss="modal" id="closeScanModal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body isc-barcode-modal-body">
@@ -544,7 +613,7 @@
                         <h2>Click To Scan</h2>
                         <div class="isc-barcode-main">
                             <div class="text-center">
-                                <div class="camera-dropdown-area">
+                                <div class="camera-dropdown-area" style="display: none;">
                                     <select id="deviceSelection">
                                     </select>
                                 </div>
@@ -568,7 +637,7 @@
                 <div class="modal-header">
                     <h4>Remove File</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body isc-barcode-modal-body">
@@ -579,7 +648,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <input type="hidden" id="remove_picid" />
+                    <input type="hidden" id="remove_picid">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <button type="button" class="btn btn-primary" id="remove_btn">Remove</button>
                 </div>
@@ -592,7 +661,7 @@
                 <div class="modal-header">
                     <h4>Cancel File</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body isc-barcode-modal-body">
@@ -615,7 +684,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">Confirmation</h5>
                     <button type="button" class="close" id="WishlistConfirmation_modal_Closeicon" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -641,9 +710,8 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="changePasswordTitle">Change Password</h5>
-                    <button type="button" class="close" data-dismiss="modal"
-                        aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -653,29 +721,23 @@
                                 <label class="isc-products-label">
                                     New Password <sup class="isc-red">*</sup>
                                 </label>
-                                <input type="password" id="frg_newuserpassword_txt"
-                                    class="form-control"
-                                    placeholder="New Password" autocomplete="off">
+                                <input type="password" id="frg_newuserpassword_txt" class="form-control" placeholder="New Password" autocomplete="off">
                                 <span class="isc-red2" data-span="frg-userpassword-error"></span>
                             </div>
                             <div class="col-sm-12 mb-3">
                                 <label class="isc-products-label">
                                     Confirm Password <sup class="isc-red">*</sup>
                                 </label>
-                                <input type="password" id="frg_confirmuserpassword_txt"
-                                    class="form-control"
-                                    placeholder="Confirm Password">
+                                <input type="password" id="frg_confirmuserpassword_txt" class="form-control" placeholder="Confirm Password">
                                 <span class="isc-red2" data-span="frg-confrimpassword-error"></span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
                         Cancel</button>
-                    <button type="button" id="frg_rest_btn"
-                        class="btn btn-primary">
+                    <button type="button" id="frg_rest_btn" class="btn btn-primary">
                         Submit
                     </button>
                 </div>
@@ -688,7 +750,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">Choose Customer</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -712,5 +774,5 @@
             </div>
         </div>
     </div>
-<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script>$(function(){if(!NF.requireLogin())return;NF.initHeader();});</script></body>
-</html>
+    <a id="scrollUp" href="#top" style="display: none; position: fixed; z-index: 2147483647;"><i class="ion-arrow-up-c"></i></a>
+<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script>$(function(){if(!NF.requireLogin())return;NF.initHeader();});</script></body></html>

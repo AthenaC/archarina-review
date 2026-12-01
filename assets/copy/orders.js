@@ -4,11 +4,12 @@ var TRACK=["Order Placed","Picked","Out for delivery","Completed"];
 function total(o){ return o.lines.reduce(function(s,l){ return s+l[1]*l[2]; },0); }
 function row(o){
   var done=o.status==="Order Completed";
-  return '<tr class="active"><td>'+o.presale+'</td><td>'+NF.fmtDate(o.orderDate+"T12:00")+'</td><td>'+NF.fmtDate(o.deliveryDate+"T12:00")+'</td>'+
-    '<td class="isc-new-order"><i class="ionicons ion-ios-circle-outline"></i>&nbsp; '+o.status+'</td><td>'+
-    (done?'<a class="isc-repeat-order" title="Reorder" data-orderid="'+o.presale+'" href="#"><i class="fa fa-repeat" style="cursor:pointer"></i></a>&nbsp;':'')+
-    '<i class="fa fa-eye" title="View Order" style="cursor:pointer" data-vieworderid="'+o.presale+'" data-toggle="modal" data-target="#largeModals"></i>&nbsp;'+
-    '<i class="fa fa-truck" title="Track Order" style="cursor:pointer" data-trackorderid="'+o.presale+'" data-toggle="modal" data-target="#myModal"></i>&nbsp;</td></tr>';
+  /* same markup and whitespace as the rows the live page renders */
+  return '<tr class="active"> <td>'+o.presale+'</td><td>'+NF.fmtDate(o.orderDate+"T12:00")+'</td> <td>'+NF.fmtDate(o.deliveryDate+"T12:00")+'</td>'+
+    '<td class="isc-new-order"><i class="ionicons ion-ios-circle-outline"></i>&nbsp; '+o.status+'</td><td> '+
+    (done?'<a class="isc-repeat-order" title="Reorder" id="Reorder" data-orderid="'+o.presale+'" href="#"><i class="fa fa-repeat" style="cursor:pointer"></i></a>&nbsp; ':'')+
+    '<i class="fa fa-eye" title="View Order" style="cursor:pointer" data-vieworderid="'+o.presale+'" data-toggle="modal" data-target="#largeModals"></i>&nbsp; '+
+    '<i class="fa fa-truck" title="Track Order" style="cursor:pointer" data-trackorderid="'+o.presale+'" data-toggle="modal" data-target="#myModal"></i>&nbsp; </td></tr>';
 }
 var sort={col:null,dir:1};
 function render(){
@@ -38,3 +39,5 @@ $(function(){
     o.lines.forEach(function(l){ c[l[0]]=(c[l[0]]||0)+l[1]; }); NF.setCart(c); NF.toast("success","Items added to cart","Success"); });
 });
 })();
+/* the page's inline timeline toggles (myFunction1..5 in OrderList.aspx) */
+[1,2,3,4,5].forEach(function(n){ window["myFunction"+n]=function(){ var x=document.getElementById("myDIV"+n); if(x) x.style.display = x.style.display==="block" ? "none" : "block"; }; });

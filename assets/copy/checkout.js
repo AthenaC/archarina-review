@@ -11,7 +11,7 @@ function render(){
   if(!h) h="<p>Your Cart is Empty!</p>";
   $("#OrderSummary").html(h);
   $("#Total_ProductPrice").text("$ "+NF.fmt(total)); $("#discount-div").hide();
-  $("#taxamount").text("$ "+NF.fmt(0)); $("#Deposit_Amount").text("$ "+NF.fmt(0)); $("#deposit_div").hide(); /* live config: show a zero tax line, hide zero deposit and discount */ $("#Grand_Total").text("$ "+NF.fmt(total));
+  $("#taxamount").text("$ "+NF.fmt(0)); $("#Deposit_Amount").text("$ "+NF.fmt(0)); /* as rendered on the live page: zero tax and zero deposit lines show, discount hidden */ $("#Grand_Total").text("$ "+NF.fmt(total));
 }
 $(function(){
   if(!NF.get("auth")) return;

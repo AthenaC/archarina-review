@@ -62,7 +62,6 @@ function sidebar(){
 $(function(){
   if(!NF.requireLogin()) return;
   $("#orderInfoBanner").addClass("is-visible");
-  $(".isc-loader-heading").closest(".page-block").remove();
   $("#searchproducts_txt").val(st.q); sidebar(); render();
   $(document).on("nf:cart",render);
   /* sidebar open/close (the page's own inline script) */

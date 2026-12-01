@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en" data-copy-page="login">
-<head><meta charset="utf-8" /><meta http-equiv="x-ua-compatible" content="ie=edge" /><title>Login</title><meta name="description" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="login"><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><title>Login</title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/orig/bootstrap.min.css" /><link rel="stylesheet" href="assets/orig/magnific-popup.css" /><link rel="stylesheet" href="assets/orig/animate.css" /><link rel="stylesheet" href="assets/orig/owl.carousel.min.css" /><link rel="stylesheet" href="assets/orig/slinky.min.css" /><link rel="stylesheet" href="assets/orig/meanmenu.min.css" /><link rel="stylesheet" href="assets/orig/slick.css" /><link rel="stylesheet" href="assets/orig/ionicons.min.css" /><link rel="stylesheet" href="assets/orig/bundle.css" /><link rel="stylesheet" href="assets/orig/style.css" /><link rel="stylesheet" href="assets/orig/responsive.css" />
     <link rel="stylesheet" href="assets/orig/theme.css" />
     <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/toastr.css" /><link rel="stylesheet" href="assets/orig/DatePicker.css" />
@@ -93,13 +91,92 @@
             top: 15px !important;
         }
     </style>
-    <link rel="stylesheet" href="assets/orig/select2.min.css" />
+    <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/select2.min.css" />
     <link rel="stylesheet" href="assets/orig/fSelect.css" />
     <link rel="stylesheet" href="assets/orig/Login.css" />
-<link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+<style type="text/css" id="notify-bootstrap">.notifyjs-bootstrap-base {
+	font-weight: bold;
+	padding: 8px 15px 8px 14px;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+	background-color: #fcf8e3;
+	border: 1px solid #fbeed5;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	border-radius: 4px;
+	white-space: nowrap;
+	padding-left: 25px;
+	background-repeat: no-repeat;
+	background-position: 3px 7px;
+	font-size: 15px;
+}
+.notifyjs-bootstrap-error {
+	color: #B94A48;
+	background-color: #F2DEDE;
+	border-color: #EED3D7;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAtRJREFUeNqkVc1u00AQHq+dOD+0poIQfkIjalW0SEGqRMuRnHos3DjwAH0ArlyQeANOOSMeAA5VjyBxKBQhgSpVUKKQNGloFdw4cWw2jtfMOna6JOUArDTazXi/b3dm55socPqQhFka++aHBsI8GsopRJERNFlY88FCEk9Yiwf8RhgRyaHFQpPHCDmZG5oX2ui2yilkcTT1AcDsbYC1NMAyOi7zTX2Agx7A9luAl88BauiiQ/cJaZQfIpAlngDcvZZMrl8vFPK5+XktrWlx3/ehZ5r9+t6e+WVnp1pxnNIjgBe4/6dAysQc8dsmHwPcW9C0h3fW1hans1ltwJhy0GxK7XZbUlMp5Ww2eyan6+ft/f2FAqXGK4CvQk5HueFz7D6GOZtIrK+srupdx1GRBBqNBtzc2AiMr7nPplRdKhb1q6q6zjFhrklEFOUutoQ50xcX86ZlqaZpQrfbBdu2R6/G19zX6XSgh6RX5ubyHCM8nqSID6ICrGiZjGYYxojEsiw4PDwMSL5VKsC8Yf4VRYFzMzMaxwjlJSlCyAQ9l0CW44PBADzXhe7xMdi9HtTrdYjFYkDQL0cn4Xdq2/EAE+InCnvADTf2eah4Sx9vExQjkqXT6aAERICMewd/UAp/IeYANM2joxt+q5VI+ieq2i0Wg3l6DNzHwTERPgo1ko7XBXj3vdlsT2F+UuhIhYkp7u7CarkcrFOCtR3H5JiwbAIeImjT/YQKKBtGjRFCU5IUgFRe7fF4cCNVIPMYo3VKqxwjyNAXNepuopyqnld602qVsfRpEkkz+GFL1wPj6ySXBpJtWVa5xlhpcyhBNwpZHmtX8AGgfIExo0ZpzkWVTBGiXCSEaHh62/PoR0p/vHaczxXGnj4bSo+G78lELU80h1uogBwWLf5YlsPmgDEd4M236xjm+8nm4IuE/9u+/PH2JXZfbwz4zw1WbO+SQPpXfwG/BBgAhCNZiSb/pOQAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-success {
+	color: #468847;
+	background-color: #DFF0D8;
+	border-color: #D6E9C6;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAutJREFUeNq0lctPE0Ecx38zu/RFS1EryqtgJFA08YCiMZIAQQ4eRG8eDGdPJiYeTIwHTfwPiAcvXIwXLwoXPaDxkWgQ6islKlJLSQWLUraPLTv7Gme32zoF9KSTfLO7v53vZ3d/M7/fIth+IO6INt2jjoA7bjHCJoAlzCRw59YwHYjBnfMPqAKWQYKjGkfCJqAF0xwZjipQtA3MxeSG87VhOOYegVrUCy7UZM9S6TLIdAamySTclZdYhFhRHloGYg7mgZv1Zzztvgud7V1tbQ2twYA34LJmF4p5dXF1KTufnE+SxeJtuCZNsLDCQU0+RyKTF27Unw101l8e6hns3u0PBalORVVVkcaEKBJDgV3+cGM4tKKmI+ohlIGnygKX00rSBfszz/n2uXv81wd6+rt1orsZCHRdr1Imk2F2Kob3hutSxW8thsd8AXNaln9D7CTfA6O+0UgkMuwVvEFFUbbAcrkcTA8+AtOk8E6KiQiDmMFSDqZItAzEVQviRkdDdaFgPp8HSZKAEAL5Qh7Sq2lIJBJwv2scUqkUnKoZgNhcDKhKg5aH+1IkcouCAdFGAQsuWZYhOjwFHQ96oagWgRoUov1T9kRBEODAwxM2QtEUl+Wp+Ln9VRo6BcMw4ErHRYjH4/B26AlQoQQTRdHWwcd9AH57+UAXddvDD37DmrBBV34WfqiXPl61g+vr6xA9zsGeM9gOdsNXkgpEtTwVvwOklXLKm6+/p5ezwk4B+j6droBs2CsGa/gNs6RIxazl4Tc25mpTgw/apPR1LYlNRFAzgsOxkyXYLIM1V8NMwyAkJSctD1eGVKiq5wWjSPdjmeTkiKvVW4f2YPHWl3GAVq6ymcyCTgovM3FzyRiDe2TaKcEKsLpJvNHjZgPNqEtyi6mZIm4SRFyLMUsONSSdkPeFtY1n0mczoY3BHTLhwPRy9/lzcziCw9ACI+yql0VLzcGAZbYSM5CCSZg1/9oc/nn7+i8N9p/8An4JMADxhH+xHfuiKwAAAABJRU5ErkJggg==);
+}
+.notifyjs-bootstrap-info {
+	color: #3A87AD;
+	background-color: #D9EDF7;
+	border-color: #BCE8F1;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYFAhkSsdes/QAAA8dJREFUOMvVlGtMW2UYx//POaWHXg6lLaW0ypAtw1UCgbniNOLcVOLmAjHZolOYlxmTGXVZdAnRfXQm+7SoU4mXaOaiZsEpC9FkiQs6Z6bdCnNYruM6KNBw6YWewzl9z+sHImEWv+vz7XmT95f/+3/+7wP814v+efDOV3/SoX3lHAA+6ODeUFfMfjOWMADgdk+eEKz0pF7aQdMAcOKLLjrcVMVX3xdWN29/GhYP7SvnP0cWfS8caSkfHZsPE9Fgnt02JNutQ0QYHB2dDz9/pKX8QjjuO9xUxd/66HdxTeCHZ3rojQObGQBcuNjfplkD3b19Y/6MrimSaKgSMmpGU5WevmE/swa6Oy73tQHA0Rdr2Mmv/6A1n9w9suQ7097Z9lM4FlTgTDrzZTu4StXVfpiI48rVcUDM5cmEksrFnHxfpTtU/3BFQzCQF/2bYVoNbH7zmItbSoMj40JSzmMyX5qDvriA7QdrIIpA+3cdsMpu0nXI8cV0MtKXCPZev+gCEM1S2NHPvWfP/hL+7FSr3+0p5RBEyhEN5JCKYr8XnASMT0xBNyzQGQeI8fjsGD39RMPk7se2bd5ZtTyoFYXftF6y37gx7NeUtJJOTFlAHDZLDuILU3j3+H5oOrD3yWbIztugaAzgnBKJuBLpGfQrS8wO4FZgV+c1IxaLgWVU0tMLEETCos4xMzEIv9cJXQcyagIwigDGwJgOAtHAwAhisQUjy0ORGERiELgG4iakkzo4MYAxcM5hAMi1WWG1yYCJIcMUaBkVRLdGeSU2995TLWzcUAzONJ7J6FBVBYIggMzmFbvdBV44Corg8vjhzC+EJEl8U1kJtgYrhCzgc/vvTwXKSib1paRFVRVORDAJAsw5FuTaJEhWM2SHB3mOAlhkNxwuLzeJsGwqWzf5TFNdKgtY5qHp6ZFf67Y/sAVadCaVY5YACDDb3Oi4NIjLnWMw2QthCBIsVhsUTU9tvXsjeq9+X1d75/KEs4LNOfcdf/+HthMnvwxOD0wmHaXr7ZItn2wuH2SnBzbZAbPJwpPx+VQuzcm7dgRCB57a1uBzUDRL4bfnI0RE0eaXd9W89mpjqHZnUI5Hh2l2dkZZUhOqpi2qSmpOmZ64Tuu9qlz/SEXo6MEHa3wOip46F1n7633eekV8ds8Wxjn37Wl63VVa+ej5oeEZ/82ZBETJjpJ1Rbij2D3Z/1trXUvLsblCK0XfOx0SX2kMsn9dX+d+7Kf6h8o4AIykuffjT8L20LU+w4AZd5VvEPY+XpWqLV327HR7DzXuDnD8r+ovkBehJ8i+y8YAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-warn {
+	color: #C09853;
+	background-color: #FCF8E3;
+	border-color: #FBEED5;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAABJlBMVEXr6eb/2oD/wi7/xjr/0mP/ykf/tQD/vBj/3o7/uQ//vyL/twebhgD/4pzX1K3z8e349vK6tHCilCWbiQymn0jGworr6dXQza3HxcKkn1vWvV/5uRfk4dXZ1bD18+/52YebiAmyr5S9mhCzrWq5t6ufjRH54aLs0oS+qD751XqPhAybhwXsujG3sm+Zk0PTwG6Shg+PhhObhwOPgQL4zV2nlyrf27uLfgCPhRHu7OmLgAafkyiWkD3l49ibiAfTs0C+lgCniwD4sgDJxqOilzDWowWFfAH08uebig6qpFHBvH/aw26FfQTQzsvy8OyEfz20r3jAvaKbhgG9q0nc2LbZxXanoUu/u5WSggCtp1anpJKdmFz/zlX/1nGJiYmuq5Dx7+sAAADoPUZSAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfdBgUBGhh4aah5AAAAlklEQVQY02NgoBIIE8EUcwn1FkIXM1Tj5dDUQhPU502Mi7XXQxGz5uVIjGOJUUUW81HnYEyMi2HVcUOICQZzMMYmxrEyMylJwgUt5BljWRLjmJm4pI1hYp5SQLGYxDgmLnZOVxuooClIDKgXKMbN5ggV1ACLJcaBxNgcoiGCBiZwdWxOETBDrTyEFey0jYJ4eHjMGWgEAIpRFRCUt08qAAAAAElFTkSuQmCC);
+}
+</style><style type="text/css" id="core-notify">.notifyjs-corner {
+	position: fixed;
+	margin: 5px;
+	z-index: 1050;
+}
+.notifyjs-corner .notifyjs-wrapper,
+.notifyjs-corner .notifyjs-container {
+	position: relative;
+	display: block;
+	height: inherit;
+	width: inherit;
+	margin: 3px;
+}
+.notifyjs-wrapper {
+	z-index: 1;
+	position: absolute;
+	display: inline-block;
+	height: 0;
+	width: 0;
+}
+.notifyjs-container {
+	display: none;
+	z-index: 1;
+	position: absolute;
+}
+.notifyjs-hidable {
+	cursor: pointer;
+}
+[data-notify-text],[data-notify-html] {
+	position: relative;
+}
+.notifyjs-arrow {
+	position: absolute;
+	z-index: 2;
+	width: 0;
+	height: 0;
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
 <body data-page="login">
-    <form onsubmit="return false" novalidate>
-        <div class="wrapper isc-ecommerce">
+    <div id="form1">
+        <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
             <header class="intelligent-header header">
                 <div class="header-area header-area-2" id="header-sroll">
                     <div class="container-fluid isc-container-fluid">
@@ -107,12 +184,12 @@
                             <div class="col-lg-3 col-md-6 col-6  isc-product360-header">
                                 <div class="logo heading-hide">
                                     <a>
-                                        <img src="assets/orig/naturalfoodslogo.png" class="img-logo" />
+                                        <img src="assets/orig/naturalfoodslogo.png" class="img-logo">
                                     </a>
                                 </div>
                             </div>
                             <div class="login-theme-toggle-wrap">
-                                <button type="button" class="theme-toggle-btn" data-theme-toggle title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
+                                <button type="button" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
                                     <i class="fa fa-moon-o theme-icon theme-icon-moon" aria-hidden="true"></i>
                                     <i class="fa fa-sun-o theme-icon theme-icon-sun" aria-hidden="true"></i>
                                 </button>
@@ -148,84 +225,84 @@
                             <div class="form" id="loginform">
                                 <h2 class="log-header">Login</h2>
                                 <div class="form-outline mb-4">
-                                    <label class="form-label loginlabelname" for="form2Example1"> <sup class="isc-red">*</sup></label>
-                                    <input type="email" id="useremail_txt" placeholder="" class="form-control form2Example1" />
+                                    <label class="form-label loginlabelname" for="form2Example1">Email address <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="useremail_txt" placeholder="Email address" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="useremail-error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
                                     <label class="form-label" for="form2Example1">Password <sup class="isc-red">*</sup></label>
-                                    <input type="password" id="userpassword_txt" placeholder="Password" class="form-control form2Example1" />
+                                    <input type="password" id="userpassword_txt" placeholder="Password" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="userpassword-error"></span>
                                 </div>
                                 <div class="btn-container">
                                     <button type="button" id="signin_btn" class="btn btn-primary btn-block mb-4">Sign in</button>
-                                    <p class="isc-requestalogin cell-left"><a href="#">Request a Login</a></p>
-                                    <p class="isc-forgot cell-right"><a href="#">Forgot Password</a></p>
+                                    <p class="isc-requestalogin cell-left"><a href="#" style="display:none">Request a Login</a></p>
+                                    <p class="isc-forgot cell-right"><a href="#" data-toggle="modal" data-target="#forgotPasswordModal">Forgot Password</a></p>
                                 </div>
-                                <br />
-                                <div class="isc-button-signup signup">
+                                <br>
+                                <div class="isc-button-signup signup" style="display: none;">
                                     <hr class="isc-line-p1">
                                     <p>OR</p>
                                 </div>
-                                <br />
-                                <p class="isc-para signup">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
+                                <br>
+                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
                             </div>
                             <div class="form" id="forgetpwdform" style="display: none;">
                                 <h2 class="log-header">Forgot Password</h2>
                                 <div class="form-outline mb-4">
-                                    <label class="form-label loginlabelname" for="form2Example1"> <sup class="isc-red">*</sup></label>
-                                    <input type="email" id="frg_useremail_txt" placeholder="" class="form-control form2Example1" />
+                                    <label class="form-label loginlabelname" for="form2Example1">Email address <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="frg_useremail_txt" placeholder="Email address" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="frg-useremail-error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
                                     <label class="form-label" for="form2Example1">Account Number<sup class="isc-red">*</sup></label>
-                                    <input type="text" id="frg_accountnum_txt" placeholder="Account Number" class="form-control form2Example1" />
+                                    <input type="text" id="frg_accountnum_txt" placeholder="Account Number" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="frg-accountnum-error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
                                     <label class="form-label" for="form2Example1">New Password <sup class="isc-red">*</sup></label>
-                                    <input type="password" id="frg_newuserpassword_txt" placeholder="New Password" class="form-control form2Example1" />
+                                    <input type="password" id="frg_newuserpassword_txt" placeholder="New Password" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="frg-userpassword-error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
                                     <label class="form-label" for="form2Example1">Confirm Password <sup class="isc-red">*</sup></label>
-                                    <input type="password" id="frg_confirmuserpassword_txt" placeholder="Confirm Password" class="form-control form2Example1" />
+                                    <input type="password" id="frg_confirmuserpassword_txt" placeholder="Confirm Password" class="form-control form2Example1">
                                     <span class="isc-red1" data-span="frg-confrimpassword-error"></span>
                                 </div>
                                 <div class="btn-container">
                                     <button type="button" id="frg_rest_btn" class="btn btn-primary btn-block mb-4">Reset</button>
-                                    <p class="isc-forgot cell-right" id="frg_back_btn"><a href="#">Back to Login</a></p>
+                                    <p class="isc-forgot cell-right" id="frg_back_btn"><a href="#" data-toggle="modal" data-target="#forgotPasswordModal">Back to Login</a></p>
                                 </div>
-                                <br />
-                                <div class="isc-button-signup signup">
+                                <br>
+                                <div class="isc-button-signup signup" style="display: none;">
                                     <hr class="isc-line-p1">
                                     <p>OR</p>
                                 </div>
-                                <br />
-                                <p class="isc-para signup">Need an Account? <a  href="#" class="signupbutton">SIGNUP</a></p>
+                                <br>
+                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
                             </div>
                             <div class="form" id="signupform" style="display: none;">
                                 <h2 class="log-header">Signup</h2>
                                 <div class="form-outlines mb-4">
                                     <label class="form-label" for="form2Example1">Account number <sup class="isc-red">*</sup></label>
-                                    <input type="email" id="accountid_txt" placeholder="Account number" class="form-control form2Example1" />
+                                    <input type="email" id="accountid_txt" placeholder="Account number" class="form-control form2Example1">
                                     <span class="isc-red" data-span="accountid-error"></span>
                                 </div>
                                 <div class="form-outlines mb-4">
                                     <label class="form-label" for="form2Example1">Email address <sup class="isc-red">*</sup></label>
-                                    <input type="email" id="email_txt" placeholder="Email address" class="form-control form2Example1" />
+                                    <input type="email" id="email_txt" placeholder="Email address" class="form-control form2Example1">
                                     <span class="isc-red" data-span="email-error"></span>
                                 </div>
                                 <div class="btn-container">
                                     <button type="button" id="signup_btn" class="btn btn-primary btn-block mb-4">SUBMIT</button>
                                 </div>
-                                <br />
-                                <div class="isc-button-signup signup">
+                                <br>
+                                <div class="isc-button-signup signup" style="display: none;">
                                     <hr class="isc-line-p1">
                                     <p>OR</p>
                                 </div>
-                                <br />
-                                <p class="isc-para signup">Already a User? <a href="#" id="signup_back_btn">LOGIN</a></p>
+                                <br>
+                                <p class="isc-para signup" style="display: none;">Already a User? <a href="#" id="signup_back_btn">LOGIN</a></p>
                             </div>
                         </div>
                     </div>
@@ -242,15 +319,14 @@
                 <div class="modal-header">
                     <h5 class="modal-title">Forgot Password</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="modal-body-contents">
                         <div class="row">
                             <div class="col-sm-12 col-md-12 col-lg-12">
-                                <label for="isc-product-name" class="isc-products-label" id="forgotpassworddetail">
-                                    Kindly reach out to our system administrator at the email address <a style="color: #2d2dd8;" id="adminMailid" href="#"></a> in order to update your login password.</label>
+                                <label for="isc-product-name" class="isc-products-label" id="forgotpassworddetail">Kindly reach out to our system administrator at the email address <a style="color: #2d2dd8; " id="adminMailid" href="mailto:accounting@naturalfoodsinc.com">accounting@naturalfoodsinc.com</a> in order to update your login password.</label>
                             </div>
                         </div>
                     </div>
@@ -264,19 +340,19 @@
                 <div class="modal-header">
                     <h5 class="modal-title">Choose Customer</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="modal-body-contents">
                         <div class="row">
                             <div class="col-sm-12 col-md-12 col-lg-12">
-                                <select class="select2" id="slt_childacc">
+                                <select class="select2 select2-hidden-accessible" id="slt_childacc" tabindex="-1" aria-hidden="true">
                                     <option>child 1</option>
                                     <option>child 2</option>
                                     <option>child 3</option>
                                     <option>child 4</option>
-                                </select>
+                                </select><span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100px;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-slt_childacc-container"><span class="select2-selection__rendered" id="select2-slt_childacc-container" title="child 1">child 1</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
                                 <span class="isc-red1" data-span="childacc-error"></span>
                             </div>
                         </div>
@@ -294,7 +370,7 @@
              <div class="modal-header">
                  <h4 id="notify_header"></h4>
                  <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                     <span aria-hidden="true">&times;</span>
+                     <span aria-hidden="true">×</span>
                  </button>
              </div>
              <div class="modal-body isc-barcode-modal-body">
@@ -327,7 +403,7 @@
                                 <div class="footer-widget-m-content text-center">
                                     <div class="footer-logo">
                                         <a>
-                                            <img src="assets/orig/naturalfoodslogo.png" class="img-logo-footer" alt="" />
+                                            <img src="assets/orig/naturalfoodslogo.png" class="img-logo-footer" alt="">
                                         </a>
                                     </div>
                                     <p>Copyright © Natural Foods Inc. All rights reserved.</p>
@@ -339,7 +415,7 @@
                                 <div class="footer-widget-r-content">
                                     <ul>
                                         <li><span>Phone :</span> (718) 673-0900</li>
-                                        <li><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
+                                        <li style="display: block;"><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -348,6 +424,6 @@
                 </div>
             </footer>
         </div>
-    </form>
-<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/login.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script>$(function(){NF.initHeader();});</script></body>
-</html>
+    </div>
+    <a id="scrollUp" href="#top" style="display: none; position: fixed; z-index: 2147483647;"><i class="ion-arrow-up-c"></i></a>
+<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/login.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script>$(function(){NF.initHeader();});</script></body></html>
