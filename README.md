@@ -32,10 +32,11 @@ A clickable, offline copy of the customer ordering site (naturalfoods.archarina.
 - Products: grid and table views (remembered), Sort By, Show 10/25/50/100, paging, search, special categories and categories, hearts, Add to Cart turning into a −/+ stepper. Product detail, Product Guide (wishlist), checkout, Orders with View and Track windows and Reorder, My Account and Contact Us all work.
 
 **Good to know**
-- Product names, numbers and photos are the real catalog's. The store, orders, prices and stock are made-up sample data. Nothing you click orders, saves or sends anything. Your cart and answers stay in this browser only.
+- The data is the live site's, as captured on 11/30/2026 signed in as NJ NEW ERA: the 68 products with their prices, stock, photos and categories, the 3-item wishlist, the empty cart, and order 156642 (View and Track windows). Nothing you click orders, saves or sends anything. Your cart and comments stay in this browser only.
+- Not in the capture, so left empty rather than made up: which products are New / Best Sellers / On Special / Seasonal (those lists show nothing), the item number and short code of products other than the three wishlisted ones (blank if you add another to the wishlist), any order lines past the four the View window showed (it lists Sub Total $302.10; the four visible lines add to $242.25), and the pages of products that aren't in a category.
 - Home and 'view online store' send you to the login page, as on the real site. Problems on the real site are copied on purpose (for example the '##' product numbers, the mobile-menu Discount error page, Manage Profile, footer links) so you can mark them.
 - The copy shows only what the real site has, word for word, including the order cutoff text. Our suggestions only appear when you preview them.
-- Product photos load straight from the live image server (naturalfoodsapi.archarina.com:8444). The owner confirmed they show on her side. If a photo can't load, a drawn carton shows instead. Some products' categories are our guess.
+- Product photos load straight from the live image server (naturalfoodsapi.archarina.com:8444). The owner confirmed they show on her side. If a photo can't load, a drawn carton shows instead.
 - The Contact Us map is the same Google Maps embed as the real page (needs internet).
 - Not copied: the checkout step after Proceed To Buy and the Manage Profile page (they weren't part of the capture). Proceed To Buy says the next step wasn't captured and places nothing.
 - `CHANGE-LIST.md` / `CHANGE-LIST.docx` is our starter list for bMobile. The owner's export adds to it.

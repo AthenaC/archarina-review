@@ -14,7 +14,7 @@ function render(){
     var productNum="#"+p.item+" "+p.code;
     h+='<tr class="isc-sale-product" data-div="'+p.id+'"><td class="product-no"></td>'+
       '<td class="product-thumbnail"><a href="product.html?productid='+p.id+'"><img '+NF.src(p)+' alt=""></a></td>'+
-      '<td class="product-num"><div>'+(NF.sugOn&&NF.sugOn("wish-hash")?"":"#")+NF.esc(productNum)+'</div></td>'+
+      '<td class="product-num"><div>'+(p.item?(NF.sugOn&&NF.sugOn("wish-hash")?"":"#")+NF.esc(productNum):"")+'</div></td>'+
       '<td class="product-name"><div>'+NF.esc(NF.sugOn&&NF.sugOn("wish-case")?NF.formatName(p.name):NF.apiCase(p.name))+'</div></td>'+
       '<td class="product-price"><span class="amount">$'+NF.fmt(p.price)+'</span></td>'+
       '<td class="product-quantity"><div class="quantity"><a href="#" class="quantity__minus minus1" data-pid="'+p.id+'"'+(n>1?'':' style="cursor: not-allowed;"')+'><span>-</span></a>'+

@@ -16,7 +16,7 @@ function sidebar(){
   [["PG_New","fa-gift","New Products"],["PG_BestSeller","fa-star","Best Sellers"],["PG_OnSpecial","fa-usd","On Special"],["PG_Seasonal","fa-globe","Seasonal"]].forEach(function(x){
     s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="products.html?splCateg='+x[0]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+'</span></a></li>'; });
   $("#category-list").html(s);
-  $("#homepage_categories").html(NF.CATEGORIES.map(function(x){ return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-categoryid="'+x.id+'" title="'+NF.esc(x.name)+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'" alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; }).join(""));
+  $("#homepage_categories").html(NF.CATEGORIES.map(function(x){ return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-categoryid="'+x.id+'" title="'+NF.esc(x.name)+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; }).join(""));
 }
 /* sidebar open/close: same behavior as the page's inline script (desktop sidebar, drawer below 992px) */
 function drawerView(){ return window.matchMedia("(max-width: 991px)").matches; }
@@ -58,7 +58,7 @@ $(document).on("mousemove",".picZoomer-pic-wp",function(e){
   var z=$(this).siblings(".picZoomer-zoom-wp"), k=800/w; z.show().find(".picZoomer-zoom-pic").css({left:-(x+cw/2)*k+w/2,top:-(y+cw/2)*k+h/2});
 }).on("mouseleave",".picZoomer-pic-wp",function(){ $(this).siblings(".picZoomer-zoom-wp").hide(); });
 function render(){
-  var p=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0], cat=NF.CATEGORIES.filter(function(c){return c.id===p.cat;})[0]||{id:p.cat,name:p.cat};
+  var p=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0], cat=NF.CATEGORIES.filter(function(c){return c.id===p.cat;})[0]||{id:p.cat,name:""}; /* categoryId 0: not in a category; that product page wasn't captured */
   document.title=NF.formatName(p.name);
   $("#Product_Name").text(NF.formatName(p.name));
   $("#breadcrumb-item").html('<li><a href="products.html">Products</a></li><span aria-hidden="true" class="breadcrumb-separator">/</span><li class="actives"><a href="products.html?CategoryId='+cat.id+'">'+NF.esc(cat.name)+'</a></li>');
@@ -67,7 +67,7 @@ function render(){
   $("#Product_Description").prev().css("display","none");
   $("#Product_MinimumOrderQuantity").text(1); $("#Product360_Quantityinput").val(1).attr("data-minimumquantity",1);
   /* copied bug: the full description is just the product name again, in capitals */
-  $("#pro-desc").html("<p>"+NF.esc(p.name.toUpperCase())+"<p>"); $("#pro-productnum").html("<p>#"+p.item+" "+NF.esc(p.code)+"<p>");
+  $("#pro-desc").html("<p>"+NF.esc(p.name.toUpperCase())+"<p>"); $("#pro-productnum").html(p.item?"<p>#"+p.item+" "+NF.esc(p.code)+"<p>":"<p><p>");
   $("#Wishlist_btn a").attr("class",NF.inWish(p.id)?"link23 red":"link23").css("color",NF.inWish(p.id)?"red":"");
   $("#Product_Smallimage").html(' <a aria-selected="true" class="active mb-10 small-imgicon" data-toggle="tab" href="#pro-details1" role="tab"> <img alt="'+NF.esc(p.name.toLowerCase())+'" '+NF.src(p)+'/> </a>');
   /* picZoomer markup as the live page renders it (its zoom image has no usable src there either) */

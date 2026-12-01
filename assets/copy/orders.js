@@ -1,7 +1,7 @@
 (function(){
 var NF=window.NF;
-var TRACK=["Order Placed","Picked","Out for delivery","Completed"];
-function total(o){ return o.lines.reduce(function(s,l){ return s+l[1]*l[2]; },0); }
+var TRACK=["Order Placed","Picked","Out For Delivery","Completed"];
+function total(o){ if(o.subtotal!=null) return o.subtotal; return o.lines.reduce(function(s,l){ return s+l[1]*l[2]; },0); }
 function row(o){
   var done=o.status==="Order Completed";
   /* same markup and whitespace as the rows the live page renders */
@@ -25,6 +25,11 @@ function find(id){ return NF.orders().filter(function(o){return o.presale===Stri
 $(function(){
   if(!NF.get("auth")) return;
   render();
+  /* As captured: on load the Orders Placed table lists every order (shots/orderlist-page.png); clicking a tab reloads
+     that table by its status (data-statusid 10 = placed, 30 = completed), so Orders Placed then shows No Data Found. */
+  $(document).on("click","a[data-statusid]",function(){ var st=this.dataset.statusid==="10"?"Order Placed":"Order Completed", tb=this.dataset.tbodyid;
+    var L=NF.orders().slice().reverse().filter(function(o){return o.status===st;});
+    $("#"+tb).html(L.map(row).join("")||'<tr><td colspan="5" style="text-align: center;">No Data Found</td></tr>'); });
   $(document).on("click","#filter",function(){ $(".isc-order-list").eq(2).toggle(); });
   $(document).on("click",".isc-order-list thead th",function(){ var i=$(this).index(); if(i>3) return; sort.dir=sort.col===i?-sort.dir:1; sort.col=i; render(); });
   $(document).on("click","[data-vieworderid]",function(){ var o=find(this.dataset.vieworderid); if(!o) return; var C=NF.CUSTOMER, t=total(o);
@@ -32,7 +37,7 @@ $(function(){
     $("#oi_custname").html(NF.esc(C.store)); $("#oi_phone").html("-"); $("#oi_billaddress").html(NF.esc(C.address)); $("#oi_shipaddress").html(NF.esc(C.address)).attr("title",C.address);
     $("#oi_deliverynotes").html(""); $("#oi_subtotal").html("$"+NF.fmt(t)); $("#oi_shipcharges").html("$0.00"); $("#oi_discount").html("- $0.00"); $("#oi_custtax").html("$0.00"); $("#oi_deposit").html("$0.00"); $("#oi_total").html("$"+NF.fmt(t));
     $(".Surchargeorderfee_htag,.Minimumorderfee_htag,#thead_orderitemsaction,#btn_cancelorder,#btn_updateorder,#Btn_Addproduct,#DownloadInvoice").hide(); $("#discount, #tax").show();
-    $("#oi_orderitemstbl").html(o.lines.map(function(l){ var p=NF.byId(l[0]); return '<tr class="active"><td>'+NF.esc(NF.apiCase(p?p.name:l[0]))+'</td><td>$'+NF.fmt(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td><td>$'+NF.fmt(l[1]*l[2])+'</td></tr>'; }).join("")); });
+    $("#oi_orderitemstbl").html(o.lines.map(function(l){ var p=NF.byId(l[0]); return '<tr class="active"><td>'+NF.esc(l[3]||NF.apiCase(p?p.name:l[0]))+'</td><td>$'+NF.fmt(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td><td>$'+NF.fmt(l[1]*l[2])+'</td></tr>'; }).join("")); });
   $(document).on("click","[data-trackorderid]",function(){ var o=find(this.dataset.trackorderid); if(!o) return;
     $("#trackorder_lst").html(o.track.map(function(t,i){ return '<li class="box"><span></span><div class="title">'+TRACK[i]+'</div><div class="info">'+NF.fmtTrack(t[0])+'</div><div class="time"><span>'+(i+1)+'</span><span></span></div></li>'; }).join("")); });
   $(document).on("click",".isc-repeat-order",function(e){ e.preventDefault(); var o=find(this.dataset.orderid); if(!o) return; var c=NF.cart();

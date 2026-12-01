@@ -22,14 +22,15 @@ NF.apiCase = function(n){ return n.replace(/\b([A-Za-z])([A-Za-z]+)\b/g,function
 
 /* drawn carton fallback when a hotlinked photo can't load */
 NF.fallback = function(p){
-  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#fff"/><rect x="40" y="120" width="220" height="80" rx="12" fill="#f1efe9" stroke="#c9c4b8"/><rect x="50" y="95" width="200" height="55" rx="10" fill="#fff" stroke="#cfcfcf"/><rect x="62" y="104" width="60" height="36" rx="5" fill="#2e8b57"/><text x="92" y="127" font-size="11" fill="#fff" text-anchor="middle" font-family="Arial">SAMPLE</text><text x="190" y="122" font-size="14" fill="#333" text-anchor="middle" font-family="Arial" font-weight="bold">#'+p.num+'</text><text x="190" y="138" font-size="9" fill="#2e8b57" text-anchor="middle" font-family="Arial">photo unavailable</text></svg>';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#fff"/><rect x="40" y="120" width="220" height="80" rx="12" fill="#f1efe9" stroke="#c9c4b8"/><rect x="50" y="95" width="200" height="55" rx="10" fill="#fff" stroke="#cfcfcf"/><rect x="62" y="104" width="60" height="36" rx="5" fill="#2e8b57"/><text x="190" y="122" font-size="14" fill="#333" text-anchor="middle" font-family="Arial" font-weight="bold">#'+p.num+'</text><text x="190" y="138" font-size="9" fill="#2e8b57" text-anchor="middle" font-family="Arial">photo unavailable</text></svg>';
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
 };
 NF.src = function(p){ return 'src="'+NF.esc(p.photo||NF.fallback(p))+'" data-pid="'+p.id+'" referrerpolicy="no-referrer"'; };
 document.addEventListener("error",function(e){ var t=e.target; if(!t||t.tagName!=="IMG"||!t.dataset.pid||t.dataset.fb) return; var p=NF.byId(t.dataset.pid); if(!p) return; t.dataset.fb="1"; t.src=NF.fallback(p); },true);
 
 /* state */
-if(!NF.get("seeded3")){ if(NF.get("wish")==null) NF.set("wish",["101","102","201"]); if(NF.get("cart")==null) NF.set("cart",{}); if(NF.get("orders")==null) NF.set("orders",NF.SEED_ORDERS); NF.set("seeded3",1); }
+/* seeded4: the live account's data (earlier copies used sample data and other product ids, so it is replaced once) */
+if(!NF.get("seeded4")){ NF.set("wish",NF.SEED_WISH.slice()); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded4",1); try{ localStorage.removeItem("nfcopy:seeded3"); }catch(e){} }
 NF.cart = function(){ return NF.get("cart",{}); };
 NF.setCart = function(c){ NF.set("cart",c); NF.renderCartPanel(); };
 NF.cartCount = function(){ var c=NF.cart(),n=0; for(var k in c) n+=c[k]; return n; };
@@ -52,8 +53,8 @@ NF.toast = function(type,msg,title){
 
 NF.fmtDate = function(d){ d=new Date(d); return ("0"+(d.getMonth()+1)).slice(-2)+"/"+("0"+d.getDate()).slice(-2)+"/"+d.getFullYear(); };
 NF.fmtTrack = function(s){ var d=new Date(s), days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var h=d.getHours(), m=("0"+d.getMinutes()).slice(-2), ap=h>=12?"pm":"am"; h=h%12||12;
-  return days[d.getDay()]+" "+NF.fmtDate(d)+" at "+("0"+h).slice(-2)+":"+m+" "+ap; };
+  var h=d.getHours(), m=("0"+d.getMinutes()).slice(-2), ap=h>=12?"Pm":"Am"; h=h%12||12;
+  return days[d.getDay()]+" "+NF.fmtDate(d)+" At "+("0"+h).slice(-2)+":"+m+" "+ap; };
 
 NF.requireLogin = function(){ if(!NF.get("auth")){ location.replace("login.html"); return false; } return true; };
 
@@ -90,7 +91,7 @@ NF.initHeader = function(){
   $(".myprofile_btn,.orders_btn,.mainsignout_btn,.wishlist_btn").show(); $(".mainsignin_btn,.admin_btn").hide();
   $("#ProductGuide_Icon").hide(); $(".ChangePassword_Btn").hide(); $("#switchuser").hide();
   /* user dropdown */
-  $("#User_Icon").on("click",function(e){ e.preventDefault(); $("#LoggedInUser").text("SAMPLE MARKET"); $(".isc-logout-dropdown").toggleClass("isc-logout-dropdown-show"); });
+  $("#User_Icon").on("click",function(e){ e.preventDefault(); $("#LoggedInUser").text(NF.CUSTOMER.store); $(".isc-logout-dropdown").toggleClass("isc-logout-dropdown-show"); });
   $(document).on("mouseup",function(e){ var $m=$(".isc-logout-dropdown"); if(!$m.is(e.target)&&$m.has(e.target).length===0&&!$(e.target).closest("#User_Icon").length) $m.removeClass("isc-logout-dropdown-show");
     var $n=$("#noticationarea"); if($n.is(":visible")&&!$n.is(e.target)&&$n.has(e.target).length===0&&!$(e.target).closest("#shownotifications_btn").length) $n.hide(); });
   $(document).on("click",".Signout_Header_Btn a,.mainsignout_btn a",function(e){ e.preventDefault(); NF.set("auth",0); location.href="login.html"; });

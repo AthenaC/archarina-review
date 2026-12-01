@@ -57,7 +57,7 @@ function sidebar(){
   [["PG_New","fa-gift","New Products"],["PG_BestSeller","fa-star","Best Sellers"],["PG_OnSpecial","fa-usd","On Special"],["PG_Seasonal","fa-globe","Seasonal"]].forEach(function(x){
     s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="products.html?splCateg='+x[0]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+'</span></a></li>'; });
   $("#category-list").html(s);
-  var c=""; NF.CATEGORIES.forEach(function(x){ c+='<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(NF.qs("CategoryId")===x.id?' active':'')+'" title="'+NF.esc(x.name)+'" data-categoryid="'+x.id+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'" alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; });
+  var c=""; NF.CATEGORIES.forEach(function(x){ c+='<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(NF.qs("CategoryId")===x.id?' active':'')+'" title="'+NF.esc(x.name)+'" data-categoryid="'+x.id+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; });
   $("#homepage_categories").html(c);
   /* suggestion preview: highlight the current special category (the live page never manages to) */
   if(NF.sugOn&&NF.sugOn("cat-active")){ var cur=all?"All":spl; if(cur) $('#category-list li[data-splcat="'+cur+'"]').addClass("active"); }
