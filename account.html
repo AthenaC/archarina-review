@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="account">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div class="acct"><button id="mp"><span class="ic" id="i1"></span><span><b>Manage Profile</b><small>Manage Your Profile Information</small></span><span class="go">&#9654;</span></button><a href="orders.html"><span class="ic" id="i2"></span><span><b>My Orders</b><small>Check Your Order Status</small></span><span class="go">&#9654;</span></a></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){ NF.chrome({});
+document.getElementById("i1").innerHTML=NF.ICON.user.replace('<svg','<svg width="20"'); document.getElementById("i2").innerHTML=NF.ICON.box;
+document.getElementById("mp").onclick=function(){NF.toast("On the real site, Manage Profile does nothing when clicked.");}; }
+</script>
+</body></html>

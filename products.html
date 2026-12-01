@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="catalog">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div class="wrap" id="wrap"></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){
+NF.chrome({title:"Products"});
+var cat=NF.qs("cat"), sp=NF.qs("special"), q=(NF.qs("q")||"").toLowerCase();
+var st={sort:NF.qs("sort")||"position", show:+(NF.qs("show")||50), page:+(NF.qs("p")||1), view:NF.get("view","grid")};
+var wrap=document.getElementById("wrap");
+wrap.innerHTML=NF.sidebar(cat?"c:"+cat:"s:"+(sp||"all"))+'<section class="content" id="content"></section>';
+function list(){
+  var L=NF.PRODUCTS.filter(function(p){
+    if(cat&&p.cat!==cat) return false;
+    if(sp==="new"&&p.flags.indexOf("n")<0) return false;
+    if(sp==="best"&&p.flags.indexOf("b")<0) return false;
+    if(sp==="special"&&p.flags.indexOf("s")<0) return false;
+    if(sp==="seasonal"&&p.flags.indexOf("z")<0) return false;
+    if(q&&p.name.toLowerCase().indexOf(q)<0&&p.code.toLowerCase().indexOf(q)<0) return false;
+    return true;});
+  var f={position:function(a,b){return a.position-b.position;},name:function(a,b){return a.name.localeCompare(b.name);},
+    priceAsc:function(a,b){return a.price-b.price;},priceDesc:function(a,b){return b.price-a.price;}};
+  return L.sort(f[st.sort]||f.position);
+}
+function countdown(){
+  var n=NF.nextDelivery(), now=new Date();
+  if(!n.beforeCutoff) return 'Today\'s cutoff has passed. Orders placed now deliver <b>'+n.date.toDateString()+'</b>.';
+  var ms=n.cutoff-now, h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4);
+  return 'Order in <b>'+h+'h '+m+'m</b> for delivery <b>'+n.date.toDateString()+'</b>.';
+}
+function render(){
+  var L=list(), pages=Math.max(1,Math.ceil(L.length/st.show)); if(st.page>pages) st.page=pages;
+  var slice=L.slice((st.page-1)*st.show, st.page*st.show);
+  var title=cat?NF.CATEGORIES.filter(function(c){return c.id===cat;})[0].name:sp?NF.SPECIALS.filter(function(s){return s.id===sp;})[0].name:"";
+  var h='<div class="info3"><div><h5>ORDER SCHEDULING</h5>Please submit your orders by <b>2:30 PM</b> for next-day delivery.<br>For Monday deliveries, orders must be submitted by <b>2:30 PM</b> on Friday.<br><span class="cutoff" title="Proposed change, not on the real site">PROPOSED: '+countdown()+'</span></div>'+
+    '<div><h5>INVENTORY AVAILABILITY</h5>Inventory availability is updated daily, Monday through Friday, by 9:30 AM.</div>'+
+    '<div><h5>CUSTOMER SUPPORT</h5>If you have any questions or need assistance, please contact us:<br>Phone: '+NF.COMPANY.phone+'<br>Email: <a href="#" onclick="return false">'+NF.COMPANY.email+'</a></div></div>';
+  h+='<div class="toolbar"><div class="found">'+slice.length+' Products Found <span>of</span> '+L.length+(title?' <span>in '+NF.esc(title)+'</span>':'')+(q?' <span>for "'+NF.esc(q)+'"</span>':'')+'</div>'+
+    '<div class="viewtg">VIEW: <button data-v="grid" class="'+(st.view==="grid"?"on":"")+'">&#9638; Grid</button> <button data-v="table" class="'+(st.view==="table"?"on":"")+'">&#9776; Table</button></div></div>';
+  h+='<div class="toolbar" style="justify-content:flex-end"><div class="ctrls">Sort By : <select id="sort"><option value="position">Position</option><option value="name">Name</option><option value="priceAsc">Price: Low to High</option><option value="priceDesc">Price: High to Low</option></select>'+
+    ' Show : <input id="show" type="number" min="1" value="'+st.show+'"> items <span class="pg"><button data-p="1">First</button> <button data-p="'+(st.page-1)+'">Prev</button> ';
+  for(var i=1;i<=pages;i++) h+='<button data-p="'+i+'" class="'+(i===st.page?"on":"")+'">'+i+'</button> ';
+  h+='<button data-p="'+(st.page+1)+'">Next</button> <button data-p="'+pages+'">Last</button></span></div></div>';
+  if(!slice.length) h+='<p style="background:#fff;padding:30px;text-align:center">No products found.</p>';
+  else if(st.view==="grid") h+='<div class="grid">'+slice.map(NF.card).join("")+'</div>';
+  else h+='<table class="tbl"><tr><th></th><th>Item</th><th>Product</th><th>Availability</th><th>Price</th><th></th><th></th></tr>'+slice.map(function(p){var w=NF.wish().indexOf(p.id)>=0;
+    return '<tr><td><img src="'+NF.img(p)+'" style="height:30px"></td><td>'+p.item+' '+p.code+'</td><td><a href="product.html?id='+p.id+'">'+NF.esc(p.name)+'</a></td><td><span class="stock '+(p.inStock?'in">In Stock':'out">Out of Stock')+'</span></td><td style="color:#1a73c9;font-weight:700">'+NF.money(p.price)+'</td><td><button class="btn-dark" data-add="'+p.id+'"'+(p.inStock?'':' disabled')+'>ADD TO CART</button></td><td><button class="heart'+(w?' on':'')+'" style="position:static" data-wish="'+p.id+'">'+(w?'&#9829;':'&#9825;')+'</button></td></tr>';}).join("")+'</table>';
+  var c=document.getElementById("content"); c.innerHTML=h;
+  c.querySelector("#sort").value=st.sort;
+  c.querySelector("#sort").onchange=function(){st.sort=this.value;st.page=1;render();};
+  c.querySelector("#show").onchange=function(){st.show=Math.max(1,+this.value||50);st.page=1;render();};
+  c.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var p=+b.dataset.p;if(p>=1&&p<=pages){st.page=p;render();}};});
+  c.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){st.view=b.dataset.v;NF.set("view",st.view);render();};});
+}
+NF.bindCards(document.getElementById("wrap")); render(); setInterval(function(){var el=document.querySelector(".cutoff");if(el)el.innerHTML="PROPOSED: "+countdown();},30000);
+}
+</script>
+</body></html>

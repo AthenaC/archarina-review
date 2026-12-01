@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="orders">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div class="wrap"><aside class="side slim"><a href="orders.html" id="tPlaced">Orders Placed</a><a href="orders.html?tab=completed" id="tDone">Completed Orders</a></aside><section class="content"><div style="text-align:right;padding-right:110px"><button id="flt" style="border:0;background:none;width:20px"></button></div><div id="ot"></div></section></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){
+NF.chrome({title:"Orders"});
+var tab=NF.qs("tab"), sortK="orderDate", dir=-1, filterOn=false;
+document.getElementById(tab==="completed"?"tDone":"tPlaced").classList.add("active");
+document.getElementById("flt").innerHTML=NF.ICON.filter;
+document.getElementById("flt").onclick=function(){filterOn=!filterOn;render();};
+function totals(o){var s=0;o.lines.forEach(function(l){s+=l[1]*l[2];});return s;}
+function render(){
+  var L=NF.orders().filter(function(o){return tab==="completed"?o.status==="Order Completed":true;});
+  L.sort(function(a,b){return (a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*dir;});
+  var h=filterOn?'<div style="width:80%;margin:10px auto 0;background:#fff;padding:10px;font-size:12px">Filter (copy): status <select id="fs"><option value="">All</option><option>Order Placed</option><option>Order Completed</option></select></div>':'';
+  var fs=window._fs||""; if(fs) L=L.filter(function(o){return o.status===fs;});
+  h+='<table class="orders"><tr><th data-s="presale">&#8661;Presale #</th><th data-s="orderDate">&#8661;Order Date</th><th data-s="deliveryDate">&#8661;Delivery Date</th><th data-s="status">&#8661;Order Status</th><th style="cursor:default">Action</th></tr>';
+  if(!L.length) h+='<tr><td colspan="5" style="text-align:center">No orders.</td></tr>';
+  L.forEach(function(o){h+='<tr><td>'+o.presale+'</td><td>'+NF.fmtDate(o.orderDate)+'</td><td>'+NF.fmtDate(o.deliveryDate)+'</td><td style="color:#1a73c9">&#9711; '+o.status+'</td><td class="acts"><button title="Reorder" data-re="'+o.presale+'">'+NF.ICON.redo+'</button><button title="View order" data-v="'+o.presale+'">'+NF.ICON.eye+'</button><button title="Track order" data-t="'+o.presale+'">'+NF.ICON.truck+'</button></td></tr>';});
+  document.getElementById("ot").innerHTML=h+'</table>';
+  var sel=document.getElementById("fs"); if(sel){sel.value=fs;sel.onchange=function(){window._fs=this.value;render();};}
+}
+function find(n){return NF.orders().filter(function(o){return o.presale===n;})[0];}
+document.getElementById("ot").addEventListener("click",function(e){
+  var th=e.target.closest("th[data-s]"); if(th){ if(sortK===th.dataset.s) dir=-dir; else {sortK=th.dataset.s;dir=1;} render(); return; }
+  var b=e.target.closest("button"); if(!b) return; var d=b.dataset;
+  if(d.re){var o=find(d.re),c=NF.cart();o.lines.forEach(function(l){c[l[0]]=(c[l[0]]||0)+l[1];});NF.set("cart",c);NF.refreshBadge();NF.toast("Order items added to cart (local copy)");}
+  if(d.v){var o=find(d.v),s=totals(o),C=NF.CUSTOMER;
+    NF.modal(o.status,'<div class="boxes"><div><b>Order#</b>'+o.presale+'</div><div><b>Expected Delivery Date</b>'+NF.fmtDate(o.deliveryDate)+'</div><div><b>Status</b>'+o.status+'</div></div>'+
+     '<p style="font-size:13px;margin:12px 0 6px">Order Info</p><div class="oi"><div><dl><dt>Customer Name</dt><dd>'+NF.esc(C.store)+'</dd><dt>Contact Number</dt><dd>-</dd><dt>Shipping Address</dt><dd>'+NF.esc(C.address)+'</dd></dl></div>'+
+     '<div><dl><dt>Sub Total</dt><dd>'+NF.money(s)+'</dd><dt>Shipping Charges ($)</dt><dd>$0.00</dd><dt>Discount Amount</dt><dd>- $0.00</dd><dt>Customer Tax</dt><dd>$0.00</dd><dt>Deposit Amount</dt><dd>$0.00</dd><dt>Total ($)</dt><dd>'+NF.money(s)+'</dd></dl></div></div>'+
+     '<p style="font-size:13px;margin:16px 0 6px">Product Info</p><table class="tbl"><tr><th style="color:#1a73c9;background:#fff">Product</th><th style="color:#1a73c9;background:#fff">Price Per unit</th><th style="color:#1a73c9;background:#fff">Quantity</th><th style="color:#1a73c9;background:#fff">Discount</th><th style="color:#1a73c9;background:#fff">Tax</th></tr>'+
+     o.lines.map(function(l){var p=NF.byId(l[0]);return '<tr><td>'+NF.esc(p?p.name:l[0])+'</td><td>'+NF.money(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td></tr>';}).join("")+'</table>');}
+  if(d.t){var o=find(d.t),steps=["Order Placed","Picked","Out For Delivery","Completed"];
+    NF.modal("Track Your Order",'<ul class="track">'+steps.map(function(s,i){var t=o.track[i];return '<li data-n="'+(i+1)+'"'+(t?'':' class="todo"')+'><b>'+s+'</b><span>'+(t?NF.fmtStamp(t[0]):'Pending')+'</span></li>';}).join("")+'</ul><div style="text-align:right;padding:8px"><button data-close style="border:1px solid #ccc;background:#eee;padding:5px 12px">Close</button></div>');}
+});
+render();
+}
+</script>
+</body></html>

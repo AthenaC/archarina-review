@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review summary | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="review" data-noreview>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div style="max-width:860px;margin:20px auto;background:#fff;padding:20px 26px;border-radius:6px">
+<h2 style="margin:0 0 6px">Review summary: every page</h2><p style="color:#555;font-size:13px;margin:0 0 12px">All feedback items in one list. Changes here are the same answers as in each page's Feedback tab. When you're done, export and send the file to Athena.</p>
+<p><button class="btn-blue" onclick="NF.exportMD()">Export change list (.md)</button> <button class="btn-blue" style="background:#555" onclick="NF.exportCSV()">Export .csv</button>
+<button style="margin-left:14px;border:1px solid #ccc;background:#fff;padding:7px 10px;border-radius:3px" id="reset">Clear all my answers</button> <span id="rvCount" style="font-size:12px;color:#666;margin-left:8px"></span></p>
+<div id="all" style="font-size:13px"></div></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){ NF.chrome({title:"Review summary"}); NF.reviewAll(document.getElementById("all"));
+document.getElementById("reset").onclick=function(){ if(confirm("Clear every Keep/Change/Fix pick, note and added item?")){NF.set("review",{});NF.set("reviewCustom",[]);location.reload();} }; }
+</script>
+</body></html>

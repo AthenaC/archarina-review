@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cart | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="cart">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div class="cartwrap"><div><a href="javascript:history.back()" style="color:#555;font-size:13px">&#8592; Back</a><div class="panel" id="cl" style="margin-top:6px"></div></div><div style="padding-top:24px"><div class="od" id="od"></div></div></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){
+NF.chrome({});
+function render(){
+  var c=NF.cart(), ids=Object.keys(c), sub=0, tax=0, dep=0;
+  var h='';
+  if(!ids.length) h='<p style="letter-spacing:1px;margin:0 0 36px 56px">Your Cart Is Empty!</p>';
+  else { h='<table class="tbl"><tr><th></th><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>';
+    ids.forEach(function(id){var p=NF.byId(id); if(!p) return; var n=c[id]; sub+=p.price*n;
+      h+='<tr><td><img src="'+NF.img(p)+'" style="height:28px"></td><td><a href="product.html?id='+id+'">'+NF.esc(p.name)+'</a></td><td>'+NF.money(p.price)+'</td><td><span class="qty"><button data-d="'+id+'">-</button><input value="'+n+'" data-q="'+id+'"><button data-i="'+id+'">+</button></span></td><td>'+NF.money(p.price*n)+'</td><td><button data-r="'+id+'" style="border:0;background:none;font-size:16px">&times;</button></td></tr>';});
+    h+='</table>'; }
+  h+='<div style="text-align:center;margin-top:20px"><button class="btn-blue" id="buy" style="border-radius:0;padding:11px 10px">PROCEED TO BUY</button></div>';
+  document.getElementById("cl").innerHTML=h;
+  document.getElementById("od").innerHTML='<h4>Order Details</h4><div class="row"><span>Standard Price</span><span>$ '+sub.toFixed(2)+'</span></div><div class="row"><span>Tax</span><span>$ '+tax.toFixed(2)+'</span></div><div class="row"><span>Deposit Amount</span><span>$ '+dep.toFixed(2)+'</span></div><div class="row tot"><b>Total Amount</b><b>$ '+(sub+tax+dep).toFixed(2)+'</b></div>';
+  document.getElementById("buy").onclick=function(){
+    if(!ids.length){NF.toast("Your cart is empty (the real button stays active here too).");return;}
+    var nd=NF.nextDelivery(), O=NF.orders(), num=String(900200+O.length), now=new Date();
+    O.unshift({presale:num, orderDate:now.toISOString(), deliveryDate:nd.date.toISOString(), status:"Order Placed",
+      lines:ids.map(function(id){return [id,c[id],NF.byId(id).price];}), track:[[now.toISOString()]]});
+    NF.set("orders",O); NF.set("cart",{}); NF.refreshBadge(); render();
+    NF.modal("Order placed (sample)",'<div style="background:#fff;padding:20px">Sample order <b>#'+num+'</b> saved in this browser only. Nothing was sent to Natural Foods or bMobile.<br><br>Expected delivery: <b>'+NF.fmtDate(nd.date)+'</b><br><br><a href="orders.html">Go to Orders</a></div>');
+  };
+}
+document.getElementById("cl").addEventListener("click",function(e){var d=e.target.dataset,c=NF.cart();
+  if(d.d){c[d.d]=Math.max(1,c[d.d]-1);} else if(d.i){c[d.i]++;} else if(d.r){delete c[d.r];} else return;
+  NF.set("cart",c);render();});
+document.getElementById("cl").addEventListener("change",function(e){var id=e.target.dataset.q;if(id){var c=NF.cart();c[id]=Math.max(1,+e.target.value||1);NF.set("cart",c);render();}});
+render();
+}
+</script>
+</body></html>

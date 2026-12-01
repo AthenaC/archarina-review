@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="login" class="page-login">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main">
+<form class="login" id="lf" autocomplete="off"><h2>Login</h2>
+<label>Email address <i>*</i></label><input name="email" placeholder="Email address">
+<label>Password <i>*</i></label><input name="pw" type="password" placeholder="Password">
+<button>SIGN IN</button>
+<p style="text-align:right;margin:16px 28px 0 0"><a href="#" id="forgot">Forgot Password</a></p>
+<p style="font-size:11px;color:#888;text-align:center;margin-top:14px">Copy only: any email and password sign you in. Nothing is checked or stored.</p></form></main>
+<div id="ftr"></div>
+<script>
+NF.chrome({loginHeader:true});
+if(NF.qs("signout")) NF.set("auth",0);
+document.getElementById("lf").onsubmit=function(e){e.preventDefault();NF.set("auth",1);location.href="products.html";};
+document.getElementById("forgot").onclick=function(e){e.preventDefault();NF.toast("On the real site Forgot Password goes nowhere.");};
+</script>
+</body></html>

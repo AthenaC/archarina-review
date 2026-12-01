@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
+<body data-page="contact">
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<div id="hdr"></div>
+<main id="main"><div class="contact"><div>
+<div class="cbox"><span class="ci" id="c1"></span><div><b style="font-size:12px">Location</b><br><span id="addr1"></span></div></div>
+<div class="cbox"><span class="ci" id="c2"></span><div><b style="font-size:12px">Phone</b><br><span id="ph"></span></div></div>
+<div class="cbox"><span class="ci" id="c3"></span><div><b style="font-size:12px">Mail</b><br><a href="#" onclick="return false" id="em"></a></div></div></div>
+<form class="cform" id="cf"><h3 style="font-weight:400;margin:0 0 10px">GET IN TOUCH</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><input placeholder="Your Name"><input placeholder="Your Email"></div>
+<input placeholder="Your Title"><textarea rows="5" placeholder="Message"></textarea><button class="btn-dark" style="background:#222;padding:12px 18px">SEND MESSAGE</button></form>
+<div class="mapph">Map placeholder (the real page embeds Google Maps)</div><div style="padding:10px 30px;line-height:1.7;font-size:15px" id="addr2"></div></div></main>
+<div id="ftr"></div>
+<script>
+
+if(NF.requireLogin()){ NF.chrome({title:"Contact Us"});
+document.getElementById("c1").innerHTML=NF.ICON.pin;document.getElementById("c2").innerHTML=NF.ICON.phone;document.getElementById("c3").innerHTML=NF.ICON.mail;
+document.getElementById("addr1").textContent=NF.COMPANY.address.join(" ").replace(", United States","");
+document.getElementById("ph").textContent=NF.COMPANY.phone;document.getElementById("em").textContent=NF.COMPANY.email;
+document.getElementById("addr2").innerHTML=NF.COMPANY.address.join("<br>")+"<br>Ph: "+NF.COMPANY.phone;
+document.getElementById("cf").onsubmit=function(e){e.preventDefault();this.reset();NF.toast("Copy only: message not sent.");}; }
+</script>
+</body></html>
