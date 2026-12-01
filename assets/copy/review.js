@@ -23,12 +23,12 @@ var PAGES = {
  login:{name:"Login", items:[
   ["l-form","el","Login form (email, password, Sign In)",""],
   ["l-forgot","sug","Self-service password reset","Forgot Password only opens a box saying to email accounting@naturalfoodsinc.com. (The first review said it went nowhere; the capture shows it opens this box.)","P2"],
-  ["l-valley","bug","Login page source contains another company's login help text","Hidden text about logging in to a 'Valley Beverage' account, with their phone number and billing email, is in NFI's login page. It's not visible, but it's another vendor client's content and should be removed.","P3"],
+  ["l-valley","bug","Login page source contains another company's login help text","Hidden text about logging in to another company's account, with that company's phone number and billing email, is in NFI's login page. (Left out of this copy; details are in the change list.) It's not visible, but it's another vendor client's content and should be removed.","P3"],
   ["l-errors","sug","Clear message for a wrong email or password","Confirm the real site explains failed sign-ins.","P2"],
   ["l-show","sug","Show-password toggle and 'remember me'","","P3"]]},
  catalog:{name:"Products (catalog)", items:[
   ["c-info","el","Info boxes: Order Scheduling, Inventory Availability, Customer Support",""],
-  ["c-countdown","sug","Live order cutoff countdown and next delivery date","Show 'Order in 2h 10m for delivery Tue 12/01' and enforce the 2:30 PM / Friday cutoff on the server. Shown in this copy as a PROPOSED box.","P1"],
+  ["c-countdown","sug","Live order cutoff countdown and next delivery date","Show 'Order in 2h 10m for delivery Tue 12/01' and enforce the 2:30 PM / Friday cutoff on the server.","P1"],
   ["c-specials","el","Special categories: All, New, Best Sellers, On Special, Seasonal",""],
   ["c-cats","el","Categories list","Only Sunrise Valley and Commodity have images."],
   ["c-active","bug","The sidebar never highlights the special category you're viewing","The page's script tries to mark it (All Products, New Products...) before the list has loaded, so nothing is highlighted.","P3"],

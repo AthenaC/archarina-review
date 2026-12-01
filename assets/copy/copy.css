@@ -1,11 +1,6 @@
 /* Additions for the review copy only. Everything else is the original site's CSS. */
-#nf-sample-badge{position:fixed;left:8px;bottom:6px;z-index:2147483000;background:#f08c00;color:#fff;font:600 10px/1.2 "Open Sans",Arial,sans-serif;padding:4px 8px;border-radius:10px;opacity:.92;pointer-events:auto;letter-spacing:.2px}
-.nf-proposed{font-size:11px;line-height:18px;color:#555;background:#fff3dc;border-radius:3px;padding:0 4px;margin-top:4px;display:inline-block}
-.nf-proposed-tag{background:#f08c00;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;margin-right:4px}
-html[data-theme="dark"] .nf-proposed{background:#2a2216;color:#e8eaed}
 .nf-related-row{display:flex;gap:10px;overflow-x:auto;padding:4px 15px 10px;width:100%}
 .nf-related-row .isc-pl-card{flex:0 0 190px}
-.nf-login-note{font-size:11px;color:#888;margin:10px 0 0;text-align:center}
 .nf-page{max-width:860px;margin:30px auto;padding:0 20px;font-size:13px}
 .nf-page h3{font-size:16px;margin:0 0 8px}
 .nf-disabled{opacity:.5;cursor:not-allowed!important}

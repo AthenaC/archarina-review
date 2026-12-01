@@ -59,18 +59,11 @@ function sidebar(){
   var c=""; NF.CATEGORIES.forEach(function(x){ c+='<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(NF.qs("CategoryId")===x.id?' active':'')+'" title="'+NF.esc(x.name)+'" data-categoryid="'+x.id+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'" alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; });
   $("#homepage_categories").html(c);
 }
-function countdown(){
-  var b=$("#nf-countdown"); if(!b.length){ $("#orderInfoBanner .order-info-banner-section").first().append('<div id="nf-countdown" class="nf-proposed" title="PROPOSED addition, not on the live site"></div>'); b=$("#nf-countdown"); }
-  var d=NF.nextDelivery(), now=new Date(), txt;
-  if(d.beforeCutoff){ var ms=d.cutoff-now, h=Math.floor(ms/36e5), mi=Math.floor(ms%36e5/6e4); txt="Order in the next <strong>"+h+"h "+mi+"m</strong> for delivery on <strong>"+d.date.toDateString().slice(0,10)+"</strong>."; }
-  else txt="Today's cutoff has passed. Orders now deliver <strong>"+d.date.toDateString().slice(0,10)+"</strong>.";
-  b.html('<span class="nf-proposed-tag">PROPOSED</span> '+txt);
-}
 $(function(){
   if(!NF.requireLogin()) return;
   $("#orderInfoBanner").addClass("is-visible");
   $(".isc-loader-heading").closest(".page-block").remove();
-  $("#searchproducts_txt").val(st.q); sidebar(); render(); countdown(); setInterval(countdown,30000);
+  $("#searchproducts_txt").val(st.q); sidebar(); render();
   $(document).on("nf:cart",render);
   /* sidebar open/close (the page's own inline script) */
   function openSB(){ $("#isc-side-bar-close").hide(); $("#isc-side-bar-open").show(); $(".shop-product-wrapper").removeClass("isc-product-cont"); $(".shop-sidebar").removeClass("isc-side-bar-hide"); }

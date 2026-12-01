@@ -119,7 +119,5 @@ NF.initHeader = function(){
   $(document).on("click","#scanproduct",function(){ $("#scaninfo").text("Camera scanning is turned off in this review copy."); });
   /* footer links do nothing on the real site either */
   $(".footer-link a").attr("href","#").on("click",function(e){ e.preventDefault(); });
-  /* sample-data badge */
-  $("body").append('<div id="nf-sample-badge" title="Nothing here orders, saves or sends anything.">REVIEW COPY &middot; sample store, orders &amp; prices</div>');
 };
 })();
