@@ -3,7 +3,7 @@
 <title>Orders | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
 <body data-page="orders">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
 <div id="hdr"></div>
 <main id="main"><div class="wrap"><aside class="side slim"><a href="orders.html" id="tPlaced">Orders Placed</a><a href="orders.html?tab=completed" id="tDone">Completed Orders</a></aside><section class="content"><div style="text-align:right;padding-right:110px"><button id="flt" style="border:0;background:none;width:20px"></button></div><div id="ot"></div></section></div></main>
 <div id="ftr"></div>
@@ -37,7 +37,7 @@ document.getElementById("ot").addEventListener("click",function(e){
      '<p style="font-size:13px;margin:12px 0 6px">Order Info</p><div class="oi"><div><dl><dt>Customer Name</dt><dd>'+NF.esc(C.store)+'</dd><dt>Contact Number</dt><dd>-</dd><dt>Shipping Address</dt><dd>'+NF.esc(C.address)+'</dd></dl></div>'+
      '<div><dl><dt>Sub Total</dt><dd>'+NF.money(s)+'</dd><dt>Shipping Charges ($)</dt><dd>$0.00</dd><dt>Discount Amount</dt><dd>- $0.00</dd><dt>Customer Tax</dt><dd>$0.00</dd><dt>Deposit Amount</dt><dd>$0.00</dd><dt>Total ($)</dt><dd>'+NF.money(s)+'</dd></dl></div></div>'+
      '<p style="font-size:13px;margin:16px 0 6px">Product Info</p><table class="tbl"><tr><th style="color:#1a73c9;background:#fff">Product</th><th style="color:#1a73c9;background:#fff">Price Per unit</th><th style="color:#1a73c9;background:#fff">Quantity</th><th style="color:#1a73c9;background:#fff">Discount</th><th style="color:#1a73c9;background:#fff">Tax</th></tr>'+
-     o.lines.map(function(l){var p=NF.byId(l[0]);return '<tr><td>'+NF.esc(p?p.name:l[0])+'</td><td>'+NF.money(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td></tr>';}).join("")+'</table>');}
+     o.lines.map(function(l){var p=NF.byId(l[0]);return '<tr><td>'+(p?'<img '+NF.pimg(p)+' style="height:26px;vertical-align:middle;margin-right:8px">':'')+NF.esc(p?p.name:l[0])+'</td><td>'+NF.money(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td></tr>';}).join("")+'</table>');}
   if(d.t){var o=find(d.t),steps=["Order Placed","Picked","Out For Delivery","Completed"];
     NF.modal("Track Your Order",'<ul class="track">'+steps.map(function(s,i){var t=o.track[i];return '<li data-n="'+(i+1)+'"'+(t?'':' class="todo"')+'><b>'+s+'</b><span>'+(t?NF.fmtStamp(t[0]):'Pending')+'</span></li>';}).join("")+'</ul><div style="text-align:right;padding:8px"><button data-close style="border:1px solid #ccc;background:#eee;padding:5px 12px">Close</button></div>');}
 });

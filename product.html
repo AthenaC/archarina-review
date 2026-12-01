@@ -3,7 +3,7 @@
 <title>Product | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
 <body data-page="product">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
 <div id="hdr"></div>
 <main id="main"><div class="wrap" id="wrap"></div></main>
 <div id="ftr"></div>
@@ -17,7 +17,7 @@ var wrap=document.getElementById("wrap");
 var w=NF.wish().indexOf(p.id)>=0;
 var rel=NF.PRODUCTS.filter(function(x){return x.id!==p.id;}).slice(0,12);
 wrap.innerHTML=NF.sidebar("c:"+p.cat)+'<section style="flex:1;min-width:0"><div class="crumb">&#9776; &nbsp; <a href="products.html">PRODUCTS</a> &nbsp;/&nbsp; <b>'+cat.name.toUpperCase()+'</b></div><div class="pd">'+
- '<div class="pd-top"><div class="pd-img"><div class="thumb"><img src="'+NF.img(p)+'" style="max-width:54px"></div><div class="big"><img src="'+NF.img(p)+'" style="width:300px"></div></div>'+
+ '<div class="pd-top"><div class="pd-img"><div class="thumb"><img '+NF.pimg(p)+' style="max-width:54px"></div><div class="big"><img '+NF.pimg(p)+' style="width:300px"></div></div>'+
  '<div><h1>'+NF.esc(p.name)+'</h1><div class="lbl">Price</div><div class="price">'+NF.money(p.price)+'</div>'+
  '<div class="lbl" style="margin-bottom:20px">Availability : <span class="stock '+(p.inStock?'in">In Stock':'out">Out of Stock')+'</span></div>'+
  '<div style="display:flex;gap:10px;align-items:center"><span class="qty"><button id="m">-</button><input id="q" value="1"><button id="pl">+</button></span>'+

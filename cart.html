@@ -3,7 +3,7 @@
 <title>Cart | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
 <body data-page="cart">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
 <div id="hdr"></div>
 <main id="main"><div class="cartwrap"><div><a href="javascript:history.back()" style="color:#555;font-size:13px">&#8592; Back</a><div class="panel" id="cl" style="margin-top:6px"></div></div><div style="padding-top:24px"><div class="od" id="od"></div></div></div></main>
 <div id="ftr"></div>
@@ -17,7 +17,7 @@ function render(){
   if(!ids.length) h='<p style="letter-spacing:1px;margin:0 0 36px 56px">Your Cart Is Empty!</p>';
   else { h='<table class="tbl"><tr><th></th><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>';
     ids.forEach(function(id){var p=NF.byId(id); if(!p) return; var n=c[id]; sub+=p.price*n;
-      h+='<tr><td><img src="'+NF.img(p)+'" style="height:28px"></td><td><a href="product.html?id='+id+'">'+NF.esc(p.name)+'</a></td><td>'+NF.money(p.price)+'</td><td><span class="qty"><button data-d="'+id+'">-</button><input value="'+n+'" data-q="'+id+'"><button data-i="'+id+'">+</button></span></td><td>'+NF.money(p.price*n)+'</td><td><button data-r="'+id+'" style="border:0;background:none;font-size:16px">&times;</button></td></tr>';});
+      h+='<tr><td><img '+NF.pimg(p)+' style="height:28px"></td><td><a href="product.html?id='+id+'">'+NF.esc(p.name)+'</a></td><td>'+NF.money(p.price)+'</td><td><span class="qty"><button data-d="'+id+'">-</button><input value="'+n+'" data-q="'+id+'"><button data-i="'+id+'">+</button></span></td><td>'+NF.money(p.price*n)+'</td><td><button data-r="'+id+'" style="border:0;background:none;font-size:16px">&times;</button></td></tr>';});
     h+='</table>'; }
   h+='<div style="text-align:center;margin-top:20px"><button class="btn-blue" id="buy" style="border-radius:0;padding:11px 10px">PROCEED TO BUY</button></div>';
   document.getElementById("cl").innerHTML=h;

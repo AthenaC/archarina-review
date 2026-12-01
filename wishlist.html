@@ -3,7 +3,7 @@
 <title>Wishlist | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
 <body data-page="wishlist">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
 <div id="hdr"></div>
 <main id="main"><div style="padding:16px"><div style="display:flex;justify-content:flex-end;margin-bottom:10px"><input id="ws" placeholder="Search Products..." style="width:470px;padding:12px;border:1px solid #ddd"><button style="width:50px;border:0;background:#d9dde2;color:#1a73c9">&#128269;</button></div><div id="wl"></div></div></main>
 <div id="ftr"></div>
@@ -20,7 +20,7 @@ function render(){
   var h='<table class="tbl"><tr><th>Images</th><th data-s="num" style="cursor:pointer">Product Number &#8645;</th><th data-s="name" style="cursor:pointer">Product &#8645;</th><th data-s="price" style="cursor:pointer;text-align:center">Price &#8645;</th><th style="text-align:center">Quantity</th><th>Total</th><th></th><th></th></tr>';
   if(!L.length) h+='<tr><td colspan="8" style="text-align:center;padding:30px">No products in your wishlist.</td></tr>';
   L.forEach(function(p){var n=qty[p.id]||1;
-    h+='<tr><td><img src="'+NF.img(p)+'" style="height:24px"></td><td>##'+p.item+' '+p.code+'</td><td>'+NF.esc(casing(p.name))+'</td><td style="text-align:center;color:#1a73c9;font-weight:700">'+NF.money(p.price)+'</td>'+
+    h+='<tr><td><img '+NF.pimg(p)+' style="height:24px"></td><td>##'+p.item+' '+p.code+'</td><td>'+NF.esc(casing(p.name))+'</td><td style="text-align:center;color:#1a73c9;font-weight:700">'+NF.money(p.price)+'</td>'+
       '<td style="text-align:center"><span class="qty"><button data-d="'+p.id+'">-</button><input value="'+n+'" data-q="'+p.id+'"><button data-i="'+p.id+'">+</button></span></td><td>'+NF.money(p.price*n)+'</td>'+
       '<td><button class="btn-blue" data-a="'+p.id+'"'+(p.inStock?'':' disabled')+'>Add To Cart</button></td><td><button data-r="'+p.id+'" style="border:0;background:none;font-size:16px">&times;</button></td></tr>';});
   document.getElementById("wl").innerHTML=h+'</table>';

@@ -55,8 +55,14 @@ NF.img = function(p){
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
 };
 
+/* real product photo (hotlinked from the vendor's image server), with the drawn carton as fallback if it fails to load */
+NF.pimg = function(p){ return 'src="'+NF.esc(p.photo||NF.img(p))+'" data-pid="'+p.id+'" loading="lazy" referrerpolicy="no-referrer"'; };
+document.addEventListener("error",function(e){
+  var t=e.target; if(!t||t.tagName!=="IMG"||!t.dataset.pid||t.dataset.fb) return;
+  var p=NF.byId(t.dataset.pid); if(!p) return; t.dataset.fb="1"; t.src=NF.img(p);
+}, true);
 /* state */
-if(!NF.get("seeded")){ NF.set("wish",["101","102","201"]); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded",1); }
+if(!NF.get("seeded2")){ NF.set("wish",["101","102","201"]); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded2",1); }
 NF.cart = function(){ return NF.get("cart",{}); };
 NF.cartCount = function(){ var c=NF.cart(),n=0; for(var k in c) n+=c[k]; return n; };
 NF.addToCart = function(id, q){ var c=NF.cart(); c[id]=(c[id]||0)+(q||1); NF.set("cart",c); NF.refreshBadge(); NF.toast("Added to cart (local copy only)"); };
@@ -140,7 +146,7 @@ NF.requireLogin = function(){ if(!NF.get("auth")){ location.replace("login.html"
 NF.card = function(p){
   var w = NF.wish().indexOf(p.id)>=0;
   return '<div class="card"><button class="heart'+(w?' on':'')+'" data-wish="'+p.id+'" title="Wishlist">'+(w?'&#9829;':'&#9825;')+'</button>'+
-    '<a class="img" href="product.html?id='+p.id+'"><img src="'+NF.img(p)+'" alt=""></a>'+
+    '<a class="img" href="product.html?id='+p.id+'"><img '+NF.pimg(p)+' alt=""></a>'+
     '<span class="stock '+(p.inStock?'in">In Stock':'out">Out of Stock')+'</span>'+
     '<a class="nm" href="product.html?id='+p.id+'">'+NF.esc(p.name)+'</a><div class="pr">'+NF.money(p.price)+'</div>'+
     '<button class="btn-dark" data-add="'+p.id+'"'+(p.inStock?'':' disabled')+'>ADD TO CART</button></div>';

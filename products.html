@@ -3,7 +3,7 @@
 <title>Products | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
 <body data-page="catalog">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site, with sample data only. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
+<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
 <div id="hdr"></div>
 <main id="main"><div class="wrap" id="wrap"></div></main>
 <div id="ftr"></div>
@@ -50,7 +50,7 @@ function render(){
   if(!slice.length) h+='<p style="background:#fff;padding:30px;text-align:center">No products found.</p>';
   else if(st.view==="grid") h+='<div class="grid">'+slice.map(NF.card).join("")+'</div>';
   else h+='<table class="tbl"><tr><th></th><th>Item</th><th>Product</th><th>Availability</th><th>Price</th><th></th><th></th></tr>'+slice.map(function(p){var w=NF.wish().indexOf(p.id)>=0;
-    return '<tr><td><img src="'+NF.img(p)+'" style="height:30px"></td><td>'+p.item+' '+p.code+'</td><td><a href="product.html?id='+p.id+'">'+NF.esc(p.name)+'</a></td><td><span class="stock '+(p.inStock?'in">In Stock':'out">Out of Stock')+'</span></td><td style="color:#1a73c9;font-weight:700">'+NF.money(p.price)+'</td><td><button class="btn-dark" data-add="'+p.id+'"'+(p.inStock?'':' disabled')+'>ADD TO CART</button></td><td><button class="heart'+(w?' on':'')+'" style="position:static" data-wish="'+p.id+'">'+(w?'&#9829;':'&#9825;')+'</button></td></tr>';}).join("")+'</table>';
+    return '<tr><td><img '+NF.pimg(p)+' style="height:30px"></td><td>'+p.item+' '+p.code+'</td><td><a href="product.html?id='+p.id+'">'+NF.esc(p.name)+'</a></td><td><span class="stock '+(p.inStock?'in">In Stock':'out">Out of Stock')+'</span></td><td style="color:#1a73c9;font-weight:700">'+NF.money(p.price)+'</td><td><button class="btn-dark" data-add="'+p.id+'"'+(p.inStock?'':' disabled')+'>ADD TO CART</button></td><td><button class="heart'+(w?' on':'')+'" style="position:static" data-wish="'+p.id+'">'+(w?'&#9829;':'&#9825;')+'</button></td></tr>';}).join("")+'</table>';
   var c=document.getElementById("content"); c.innerHTML=h;
   c.querySelector("#sort").value=st.sort;
   c.querySelector("#sort").onchange=function(){st.sort=this.value;st.page=1;render();};
