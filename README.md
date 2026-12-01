@@ -18,6 +18,10 @@ A clickable, offline copy of the customer ordering site (naturalfoods.archarina.
 - Under **Suggestions** in the Feedback tab are changes we'd suggest that you can see on the page. They're all off at first, so the pages look exactly like the real site.
 - Switch on **Preview** to try one (it stays on as you move between pages, until you switch it off). Hover a suggestion that's on to outline what it changes.
 - Click **Delete** on any you don't want. **Restore deleted suggestions** brings them back.
+**Errors found**
+- Below Suggestions is the list of problems we found on the live site (broken links, inconsistencies, typos, and security and privacy issues, described without any secret details). Hover one to outline it on the page where there is something to see.
+- **Delete** any you don't want sent to bMobile; **Restore deleted errors** brings them back. The errors you keep go into Submit and the exports.
+
 - Suggestions that can't be shown on a page (security fixes, invoices, questions about the order cutoff) are only in `CHANGE-LIST.md`.
 
 **Sending your feedback**

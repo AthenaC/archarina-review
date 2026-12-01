@@ -19,11 +19,13 @@ function download(name, text, type){
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 function cms(){ return NF.allComments?NF.allComments():[]; }
 function sugs(){ return NF.keptSuggestions?NF.keptSuggestions():[]; }
-function data(){ return {C:cms(), S:sugs()}; }
+function errs(){ return NF.keptErrors?NF.keptErrors():[]; }
+function data(){ return {C:cms(), S:sugs(), E:errs()}; }
 NF.exportData = function(){ var D=data();
   return {exported:new Date().toISOString(), source:"Natural Foods ordering site review copy",
     comments:D.C.map(function(c){return {id:c.id,page:c.page,page_name:c.pageName,type:c.selector?"element":"page note",element:c.selector?c.desc:"",selector:c.selector||"",comment:c.text,created:new Date(c.ts).toISOString(),updated:c.updated?new Date(c.updated).toISOString():null};}),
-    suggestions:D.S.map(function(s){return {id:s.id,page:PN[s.page]||s.page,suggestion:s.title,details:s.desc,preview_on:s.preview};})}; };
+    suggestions:D.S.map(function(s){return {id:s.id,page:PN[s.page]||s.page,suggestion:s.title,details:s.desc,preview_on:s.preview};}),
+    errors:D.E.map(function(e){return {id:e.id,page:PN[e.page]||e.page,type:e.type,error:e.title,details:e.desc};})}; };
 NF.exportJSON = function(){ download("owner-feedback-"+today()+".json", JSON.stringify(NF.exportData(),null,2), "application/json"); };
 NF.exportMD = function(){
   var D=data(), d=today(), md="# Natural Foods ordering site: owner's feedback\n\nExported "+d+" from the review copy.\n\n## Your comments\n";
@@ -34,26 +36,31 @@ NF.exportMD = function(){
   md+="\n## Suggestions kept\n\nSuggestions the owner deleted are left out. \"Preview\" is whether the toggle was on at export.\n\n";
   if(!D.S.length) md+="None kept.\n"; else { md+="| Suggestion | Page | Details | Preview |\n|---|---|---|---|\n";
     D.S.forEach(function(s){ var c=function(x){return String(x||"").replace(/\|/g,"/");}; md+="| "+c(s.title)+" | "+c(PN[s.page]||s.page)+" | "+c(s.desc)+" | "+(s.preview?"On":"Off")+" |\n"; }); }
+  md+="\n## Errors found on the live site (kept)\n\n";
+  if(!D.E.length) md+="None kept.\n"; else { md+="| Error | Type | Page | Details |\n|---|---|---|---|\n";
+    D.E.forEach(function(e){ var c=function(x){return String(x||"").replace(/\|/g,"/");}; md+="| "+c(e.title)+" | "+c(e.type)+" | "+c(PN[e.page]||e.page)+" | "+c(e.desc)+" |\n"; }); }
   download("owner-feedback-"+d+".md", md, "text/markdown");
 };
 NF.exportCSV = function(){
   var D=data(), q=function(s){return '"'+String(s==null?"":s).replace(/"/g,'""')+'"';};
   var csv="kind,page,item,details,selector,preview_on,created\n"+
     D.C.map(function(c){return [c.selector?"Comment on element":"Page note",c.pageName,c.text,c.selector?c.desc:"",c.selector||"","",new Date(c.ts).toISOString()].map(q).join(",");}).concat(
-    D.S.map(function(s){return ["Suggestion",PN[s.page]||s.page,s.title,s.desc,"",s.preview?"on":"off",""].map(q).join(",");})).join("\n");
+    D.S.map(function(s){return ["Suggestion",PN[s.page]||s.page,s.title,s.desc,"",s.preview?"on":"off",""].map(q).join(",");})).concat(
+    D.E.map(function(e){return ["Error found ("+e.type+")",PN[e.page]||e.page,e.title,e.desc,"","",""].map(q).join(",");})).join("\n");
   download("owner-feedback-"+today()+".csv", "\ufeff"+csv, "text/csv");
 };
 function noteBox(){ return '<div class="rv-note"><textarea id="rvNote" placeholder="Type a note about this page..." aria-label="Note about this page"></textarea><button type="button" id="rvNoteAdd">Add note</button></div>'; }
-function wire(root, cm, sg){
+function wire(root, cm, sg, er){
   function rcm(){ cm.innerHTML=NF.commentsHTML?NF.commentsHTML():""; }
   function rsg(){ sg.innerHTML=NF.suggestionsHTML?NF.suggestionsHTML(PN):""; }
   if(NF.bindCommentList){ NF.bindCommentList(cm); NF.onCommentsChange(rcm); } rcm();
   if(NF.bindSuggestionList){ NF.bindSuggestionList(sg); NF.onSuggestionsChange(rsg); } rsg();
+  if(er){ var rer=function(){ er.innerHTML=NF.errorsHTML?NF.errorsHTML(PN):""; }; if(NF.bindErrorList){ NF.bindErrorList(er); NF.onErrorsChange(rer); } rer(); }
   var add=root.querySelector("#rvNoteAdd"); if(add) add.onclick=function(){ var t=root.querySelector("#rvNote"); if(NF.addNote(t.value)){ t.value=""; NF.toast("info","Note saved in this browser.","Saved"); } else NF.toast("info","Type a note first."); };
 }
 NF.reviewAll = function(container){
-  container.innerHTML='<div class="nfc-list" id="rvAllCm"></div><div id="rvAllSg"></div>';
-  wire(container, container.querySelector("#rvAllCm"), container.querySelector("#rvAllSg"));
+  container.innerHTML='<div class="nfc-list" id="rvAllCm"></div><div id="rvAllSg"></div><div id="rvAllEr"></div>';
+  wire(container, container.querySelector("#rvAllCm"), container.querySelector("#rvAllSg"), container.querySelector("#rvAllEr"));
 };
 NF.review = function(){
   var pk=document.body.dataset.review||document.body.dataset.page;
@@ -61,9 +68,9 @@ NF.review = function(){
   var d=document.createElement("div"); d.id="rv";
   d.innerHTML='<div class="rv-head"><h3>Feedback: '+NF.esc(PAGES[pk]?PAGES[pk].name:pk)+'</h3><p>Click parts of the page to comment, or type a note. Saved in this browser. Nothing is sent anywhere.</p><button class="x" aria-label="Close">&times;</button>'+
     '<button type="button" id="rvCmToggle" aria-pressed="false"><span class="nfc-tg-sw"></span><span class="nfc-tg-txt">Comment on page</span></button></div>'+
-    '<div class="body">'+noteBox()+'<div class="nfc-list" id="rvCm"></div><div id="rvSg"></div></div><div class="rv-foot"><button class="pri rv-submit" id="rvSubmit">Submit feedback</button><button id="rvMD">Export .md</button><button id="rvCSV">.csv</button><button id="rvJSON">.json</button><a href="review.html">All pages</a></div>';
+    '<div class="body">'+noteBox()+'<div class="nfc-list" id="rvCm"></div><div id="rvSg"></div><div id="rvEr"></div></div><div class="rv-foot"><button class="pri rv-submit" id="rvSubmit">Submit feedback</button><button id="rvMD">Export .md</button><button id="rvCSV">.csv</button><button id="rvJSON">.json</button><a href="review.html">All pages</a></div>';
   document.body.appendChild(d);
-  wire(d, d.querySelector("#rvCm"), d.querySelector("#rvSg"));
+  wire(d, d.querySelector("#rvCm"), d.querySelector("#rvSg"), d.querySelector("#rvEr"));
   btn.onclick=function(){d.classList.add("open");}; d.querySelector(".x").onclick=function(){d.classList.remove("open"); NF.unhighlight&&NF.unhighlight();};
   d.querySelector("#rvSubmit").onclick=function(){ NF.submitFeedback&&NF.submitFeedback(); };
   d.querySelector("#rvMD").onclick=NF.exportMD; d.querySelector("#rvCSV").onclick=NF.exportCSV; d.querySelector("#rvJSON").onclick=NF.exportJSON;
