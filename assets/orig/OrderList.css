@@ -1,0 +1,2555 @@
+﻿
+.shop-product-wrapper {
+    float: left;
+    width: 89%;
+    margin-left: 155px;
+    padding-left: 0px;
+}
+
+/* Centered orders rail. The filter button is pinned to the rail's right edge
+   and does not reserve a row, so the table sits under the header until the filter opens. */
+.isc-order-list .col-xs-12.col-lg-12 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 175px);
+    min-height: 0;
+    padding-top: 44px;
+    box-sizing: border-box;
+}
+
+.isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list .isc-tc-container {
+    float: none;
+    width: 750px;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child {
+    position: absolute;
+    top: 10px;
+    right: max(12px, calc((100% - 750px) / 2));
+    width: auto;
+    margin: 0;
+    text-align: right;
+    z-index: 6;
+}
+
+.isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child .shop-page-wrapper.shop-wrapper-pd {
+    float: none;
+    width: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+}
+
+.isc-order-list .shop-product-wrapper,
+.isc-order-list .shop-bar-area {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.isc-order-list .shop-found-selector {
+    display: none;
+}
+
+.isc-order-list .shop-tab a {
+    margin-left: 0;
+    display: inline-block;
+    line-height: 1;
+}
+
+.isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list .col-lg-12.col-sm-6 {
+    width: 100%;
+    float: none;
+}
+
+.isc-order-list #filter-content.isc-entity-filter-container {
+    position: relative;
+    float: none;
+    width: 100%;
+    margin: 0 0 8px !important;
+    padding: 8px 8px 8px 0;
+    box-sizing: border-box;
+}
+
+.isc-order-list .isc-close-action {
+    position: absolute;
+    top: 12px;
+    right: 28px;
+    left: auto;
+    float: none;
+    line-height: 1;
+    z-index: 2;
+}
+
+.isc-order-list .col-xs-12.col-lg-12 > .tab-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+}
+
+.isc-order-list .tab-pane.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+}
+
+.isc-order-list .tab-pane.active > .container {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.isc-order-list .tab-pane.active > .container > .row,
+.isc-order-list .tab-pane.active .col-md-12 {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.isc-order-list .tab-pane.active .isc-table-container {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+}
+
+@media (min-width: 992px) {
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list .isc-tc-container {
+        width: 970px;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child {
+        right: max(12px, calc((100% - 970px) / 2));
+    }
+}
+
+@media (min-width: 1200px) {
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list .isc-tc-container {
+        width: 1170px;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child {
+        right: max(12px, calc((100% - 1170px) / 2));
+    }
+}
+
+
+
+
+input#orderedDate {
+    cursor: pointer;
+}
+
+input#deliveryDate {
+    cursor: pointer;
+}
+
+table.table {
+    margin-top: 0;
+}
+
+a#searchFilter:focus {
+    color: black;
+}
+
+a#resetFilter:focus {
+    color: black;
+}
+
+
+.shop-page-wrapper.shop-wrapper-pd {
+    float: left;
+    width: 100%;
+    padding-bottom: 0px;
+    padding-top: 8px;
+}
+
+.isc-breadcrumb-myinvoice {
+    background-position: center;
+    padding: 5px 0;
+    height: auto;
+    border: 1px solid #f3f3f3;
+    background: #808080;
+    overflow: hidden;
+    text-align: center;
+    margin-top: 0 !important;
+}
+
+.isc-breadcrumb-myinvoice .breadcrumb-content h2 {
+    font-size: 20px;
+    color: white;
+    padding: 0;
+    margin: 0;
+}
+
+.row.isc-order-list {
+    margin-top: 0;
+}
+
+.shop-bar.pb-60 {
+    padding-bottom: 0;
+}
+
+.header-space {
+    height: var(--isc-header-height, 70px);
+}
+
+.col-xs-3.col-lg-3 {
+    float: left;
+    width: 15% !important;
+    border-right: 1px solid #CED0CF;
+    height: calc(100vh - 115px);
+    overflow-y: auto;
+}
+
+.col-xs-12.col-lg-12 {
+    float: right;
+    width: 85%;
+}
+
+.isc-height1 {
+    height: calc(100vh - 261px) !important;
+}
+
+
+.isc-ol-top-right h5 {
+    color: #888888;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5 !important;
+}
+
+.isc-ol-top-right h4 {
+    color: #6c6c6c;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.5 !important;
+}
+
+
+.header-area {
+    height: var(--isc-header-height, 70px);
+}
+
+.isc-tc-container {
+    float: none;
+    margin: 0 auto;
+    max-width: 98%;
+}
+
+
+.tabs-left > li {
+    float: none;
+    margin: 10px 0px 10px 0px;
+}
+
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+    color: #555;
+    cursor: default;
+    background-color: inherit;
+    border: none !important;
+    /* border-bottom-color: transparent; */
+
+    font-weight: 700;
+}
+
+.sideways li a {
+    color: #337ab7 !important;
+    font-weight: 600 !important;
+}
+
+.nav {
+    display: block !important;
+}
+
+.tabs-left li a {
+    border-bottom-color: #ddd;
+    border-right-color: transparent;
+    /* background: #f90; */
+    border: none;
+    border-radius: 0px;
+    margin: 0px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.nav-tabs {
+    border-bottom: none !important;
+}
+
+    .nav-tabs > li > a:hover {
+        border-color: none !important;
+    }
+
+.nav > li > a:focus, .nav > li > a:hover {
+    text-decoration: none;
+    background-color: none !important;
+}
+
+.isc-new-tab-section {
+    float: left;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.shop-selector select {
+    -moz-appearance: none;
+    background: rgba(0, 0, 0, 0) none no-repeat scroll right 0 center;
+    border: medium none;
+    box-shadow: none;
+    color: #090909;
+    font-size: 18px;
+    height: inherit;
+    line-height: 1;
+    padding-left: 0;
+    width: 150px;
+    -webkit-appearance: none;
+    -ms-appearance: none;
+    margin-left: -3px;
+}
+
+.col-lg-12.col-sm-6.isc-tc-section {
+    background: #f9f9f9;
+    float: left;
+    /* width: 100%; */
+    padding-top: 0px;
+    padding-bottom: 35px;
+}
+
+.tab-pane {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.nav > li > a:focus, .nav > li > a:hover {
+    background-color: unset !important;
+    text-decoration: underline;
+    color: #333 !important;
+    font-weight: 500 !important;
+}
+
+
+
+.tab-pane p {
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 1rem 0 2.5rem 0;
+    margin-bottom: 2.5rem;
+    word-break: break-word;
+    font-weight: 500;
+    text-align: justify;
+}
+
+.col-xs-9.col-lg-9 {
+    border-left: 1px solid #CED0CF;
+}
+
+.table .table-header {
+    background: #e9e9e9;
+    color: #333;
+}
+
+    .table .table-header .cell {
+        padding: 15px;
+    }
+
+@media screen and (max-width: 640px) {
+    table {
+        overflow-x: auto;
+        /*display: block;*/
+    }
+
+    .table .table-header .cell {
+        padding: 20px 5px;
+    }
+}
+
+td.isc-new-order {
+    color: #1589ee;
+}
+
+.table > tbody > tr > td {
+    padding: 15px;
+    line-height: 1.42857143;
+    vertical-align: middle;
+    border-top: 1px solid #ddd;
+}
+
+
+.base-timeline__summary-text1 {
+    position: absolute;
+    bottom: 0em;
+    left: 0px;
+    top: 55px;
+    font-size: 12px;
+    color: #1589EE;
+    font-weight: 600;
+    width: 75%;
+    text-align: left;
+    word-spacing: 0px !important;
+}
+
+.isc-orderlist-secone {
+    float: left;
+    width: 100%;
+    text-align: center;
+    background: inherit;
+    /* padding-bottom: 35px; */
+    /* padding: 0px 15px 0px 15px; */
+}
+
+.base-timeline__summary-text {
+    position: absolute;
+    bottom: -2em;
+    left: 0px;
+    top: 35px;
+    font-size: 12px;
+    color: #a0a1a0;
+    font-weight: 600;
+}
+
+.isc-baseline::before {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    counter-increment: number;
+    content: counter(number) '';
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: #e8ebed;
+    color: #a5a5a5;
+    font-weight: bold;
+    transition: all 0.6s ease-in-out;
+    box-sizing: border-box;
+}
+
+.base-timeline__item:hover::before {
+    background-color: #1589EE;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+div#myDIV5 {
+    display: none;
+}
+
+div#myDIV1 {
+    display: none;
+}
+
+div#myDIV2 {
+    display: none;
+}
+
+div#myDIV3 {
+    display: none;
+}
+
+div#myDIV4 {
+    display: none;
+}
+
+.isc-baseline:hover::before {
+    background-color: #efefef !important;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+.isc-ol-top-left h5 {
+    color: #1371d3;
+    /*font-size: 15px;*/
+    font-weight: 600;
+    /*line-height: 1;*/
+    /*added by siva*/
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.isc-ol-top-left h4 {
+    color: #1371d3;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn-secondary a {
+    color: white;
+}
+
+.isc-orderl-sec-top-last {
+    float: right;
+    width: 70%;
+    text-align: center;
+    padding: 10px 0px 10px 0px;
+}
+
+.isc-orderlist-secthree h4 {
+    color: #6c6c6c;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    text-align: left;
+    padding: 10px 0px 10px 0px;
+}
+
+.isc-orderlist-sectwoo {
+    float: left;
+    width: 50%;
+    text-align: center;
+}
+
+.isc-orderlist-sectwoos {
+    float: right;
+    width: 48%;
+    margin-top: 37px;
+}
+
+    .isc-orderlist-sectwoos h4 {
+        padding: 10px 0px 10px 0px;
+    }
+
+.isc-ol-top-left {
+    float: left;
+    /*width: 38%;*/
+    text-align: left;
+    padding-left: 20px;
+    /*added by siva*/
+    width: 46%;
+}
+
+.isc-ol-top-right1 {
+    float: right;
+    width: 54%;
+    text-align: left;
+}
+
+    .isc-ol-top-right1 h5 {
+        color: #888888;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5 !important;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .isc-ol-top-right1 h4 {
+        color: #888888;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5 !important;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.isc-ol {
+    float: left;
+    width: 100%;
+    text-align: center;
+    background: white;
+    margin-top: 0px;
+    height: 53vh;
+    text-transform: capitalize;
+}
+
+button.btn.btn-default {
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.isc-orderl-sec-top-left {
+    float: left;
+    width: 20%;
+    text-align: center;
+    border: 1px solid #dbdbdb;
+    padding: 10px 0px 10px 0px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.isc-orderl-sec-top-last {
+    float: left;
+    width: 30%;
+    text-align: center;
+    padding: 10px 0px 10px 0px;
+    border: 1px solid #dbdbdb;
+    background-color: white;
+    margin-left: 10px;
+    border-radius: 10px;
+}
+
+.isc-orderl-sec-top {
+    float: left;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+
+.isc-orderl-sec-top-last h4 {
+    text-align: left;
+    text-indent: 32px;
+}
+
+.isc-orderl-sec-top-middle {
+    float: left;
+    width: 20%;
+    text-align: center;
+    border: 1px solid #dbdbdb;
+    padding: 10px 0px 10px 0px;
+    background-color: white;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+.isc-cta {
+    background-color: #1589ee;
+    border: 1px solid #1589ee;
+    padding: 0px 5px 0px 5px;
+    height: auto;
+    color: white;
+    width: 48%;
+}
+
+.modal-header {
+    display: -ms-flexbox;
+    display: unset;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid #e9ecef;
+    border-top-left-radius: 0.3rem;
+    border-top-right-radius: 0.3rem;
+}
+
+.isc-orderl-sec-last {
+    float: left;
+    width: 100%;
+    text-align: center;
+    border-top: none;
+    background: white;
+    height: 40vh;
+    overflow: hidden;
+    margin-top: -50px;
+    overflow-y: auto;
+}
+
+.container-new {
+    padding: 0 25px;
+    margin: 0 60px;
+    margin-top: 40px;
+}
+
+    .container-new ul {
+        position: relative;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+
+
+        .container-new ul:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -20px;
+            height: 0;
+            border: 1px dashed #aaa;
+        }
+
+.box {
+    margin: 50px 0;
+    padding: 10px 20px;
+    background: inherit;
+    width: 400px;
+    position: relative;
+    letter-spacing: 0px;
+    border-radius: 0px;
+    box-sizing: border-box;
+    box-shadow: none;
+    border: none;
+}
+
+    .box > span {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -21px;
+        height: 100%;
+        border: none;
+        opacity: 1;
+    }
+
+        .box > span:before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            background: #01579B;
+            border-radius: 100%;
+        }
+
+        .box > span:after {
+            content: "";
+            position: absolute;
+            left: -5px;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #ccc;
+            background: #01579B;
+            border-radius: 100%;
+            opacity: 0;
+        }
+
+        .box > span:before {
+            top: -12px;
+        }
+
+        .box > span:after {
+            top: 100%;
+        }
+
+    .box .title {
+        font-size: 1rem;
+        text-transform: capitalize;
+        margin-top: 10px;
+        font-weight: 600;
+        color: #526aef;
+        word-spacing: 0;
+        letter-spacing: 0;
+        text-align: left;
+        margin-top: -20px;
+    }
+
+    .box .sub-title {
+        font-size: 0.6rem;
+        color: #aaa;
+    }
+
+    .box .info {
+        margin: 0px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: #646464;
+        text-align: justify;
+        text-transform: capitalize;
+        word-spacing: 0;
+        letter-spacing: 0;
+    }
+
+    .box .time span:first-child {
+        top: -9px;
+        left: -23px;
+    }
+
+    .box .time span {
+        position: absolute;
+        font-size: 0.65rem;
+        color: white;
+        font-weight: 700;
+    }
+
+        .box .time span:last-child {
+            top: 95%;
+            left: -85px;
+        }
+
+.isc-orderlist-secone h5 {
+    color: #1371d3;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.table .table-header .cell {
+    padding: 15px;
+    color: #1371d3;
+}
+
+.isc-orderlist-sectwo {
+    float: left;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+.isc-entity-filter-container {
+    background-color: #fff;
+    margin-top: 20px;
+    float: left;
+    width: 95.5%;
+    padding-left: 0px;
+}
+
+.isc-close-action {
+    float: right;
+    position: relative;
+    top: 8px;
+    right: 0;
+    left: 32px;
+    cursor: pointer;
+}
+
+.isc-split-screen {
+    display: flex;
+}
+
+.isc-filter-options:first-child {
+    padding: 15px;
+    padding-bottom: 10px;
+}
+
+.isc-filter-options {
+    display: flex;
+}
+
+.shop-tab a {
+    color: #6c6c6c;
+    font-size: 23px;
+    line-height: 1;
+    margin-left: 30px;
+}
+
+.isc-filter-item {
+    width: 30% !important;
+    margin-right: 20px;
+}
+
+.isc-order-list .isc-split-screen {
+    align-items: flex-end;
+    width: 100%;
+}
+
+.isc-order-list .isc-80 {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.isc-order-list .isc-20 {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.isc-order-list .isc-filter-options {
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.isc-order-list .isc-filter-item {
+    flex: 1 1 0;
+    width: auto !important;
+    margin-right: 0;
+    min-width: 0;
+}
+
+.isc-order-list .isc-filter-label {
+    min-height: 18px;
+    line-height: 18px;
+    margin-bottom: 4px;
+}
+
+.isc-order-list .isc-filter-details input,
+.isc-order-list .isc-filter-details select,
+.isc-order-list input[type="date"].isc-form-control1 {
+    width: 100% !important;
+    max-width: 100%;
+    height: 32px !important;
+    min-height: 32px;
+    margin: 0;
+    padding: 0 8px;
+    box-sizing: border-box;
+    line-height: 30px;
+    vertical-align: middle;
+}
+
+.isc-order-list .isc-filter-details .fs-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.isc-order-list .isc-filter-details .fs-label-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 32px !important;
+    min-height: 32px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.isc-order-list .isc-filter-details .fs-label {
+    display: block;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 22px 0 8px !important;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.isc-order-list .isc-filter-details .fs-arrow {
+    position: absolute !important;
+    top: 50% !important;
+    right: 8px !important;
+    left: auto !important;
+    margin-top: -2px !important;
+}
+
+.isc-order-list .isc-filter-act-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    margin: 0;
+}
+
+.isc-order-list .isc-filter-act-btn a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.isc-filter-label {
+    font-size: 14px;
+    color: #525252;
+    margin-bottom: 4px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.isc-filter-details select {
+    width: 100px;
+    border: 1px solid #dadada;
+    padding: 2px 2px;
+    font-size: 13px;
+    color: #525252;
+    height: 26px;
+    background-color: white;
+}
+
+.isc-form-control1 {
+    height: 25px !important;
+    border: 1px solid #ddd !important;
+    background-color: white;
+}
+
+
+
+.reportrange {
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    padding: 5px 0px 5px 5px;
+    border: 1px solid #ccc;
+    margin-left: 0;
+    width: 170px;
+    font-size: 13px;
+    height: 25px;
+}
+/* added by Sivabalan */
+
+/***Pagination***/
+.isc-pagination-sec-s1 {
+    padding: 20px;
+    float: right;
+    position: relative;
+    margin-top: -30px;
+    margin-bottom: 15px;
+    padding-bottom: 45px;
+}
+
+.isc-page-count-s1 {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-right: 4px;
+    border-radius: 3px;
+    border: solid 1px #c0c0c0;
+    font-size: .875em;
+    font-weight: 500;
+    text-decoration: none;
+    color: #000;
+}
+
+    .isc-page-count-s1.active {
+        border: none;
+        background: #1589ee;
+        color: #f0f0f0 !important;
+    }
+
+/*****end Pagination***/
+
+/* filter content */
+
+#filter-content {
+    margin-top: 0px !important;
+}
+
+.isc-80 {
+    width: 80%;
+}
+
+.isc-20 {
+    width: 20%;
+}
+
+.isc-filter-row {
+    margin-left: 0px;
+}
+
+    .isc-filter-row .fs-dropdown {
+        position: absolute;
+        width: 14%;
+    }
+
+.isc-filter-act-btn {
+    margin-top: 35px;
+    display: flex;
+}
+
+    .isc-filter-act-btn a {
+        margin-right: 10px;
+    }
+
+.isc-btn-s1:hover {
+    background-color: #fff;
+    color: #13a840;
+    border: 1px solid #13a840;
+}
+
+.isc-btn-s1 {
+    display: inline-block;
+    color: #ffffff;
+    margin: 0px 0px 0px 0px;
+    font-size: 14px;
+    padding: 4px 10px;
+    font-weight: 400;
+    float: left;
+    background-color: #13a840;
+    position: relative;
+    border: 1px solid #efefef;
+    border-radius: 4px;
+}
+
+.isc-btn-s3 {
+    display: inline-block;
+    color: #525252;
+    margin: 0px 0px 0px 0px;
+    font-size: 14px;
+    padding: 4px 10px;
+    font-weight: 400;
+    float: left;
+    background-color: #f3f2f2;
+    position: relative;
+    border: 1px solid #efefef;
+    border-radius: 4px;
+}
+
+.isc-filter-act-btn1 .isc-btn-s3 {
+    margin-right: 10px;
+}
+
+/* end */
+
+/*added by siva*/
+.isc-billing-text {
+    margin-top: 0px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 812px) {
+    #myModal .modal-content {
+        margin-right: 18px;
+    }
+
+    .isc-filter-item {
+        width: 100% !important;
+    }
+
+    .isc-order-list .isc-filter-item {
+        margin-top: 10px;
+    }
+
+    .isc-tc-container {
+        width: 95% !important;
+    }
+
+    .isc-order-list {
+        margin: 0px 10px;
+    }
+
+    .isc-filter-row .fs-dropdown {
+        position: absolute;
+        width: 75%;
+    }
+
+    .isc-ol {
+        height: auto;
+    }
+
+    .col-lg-12.col-sm-6.isc-tc-section {
+        padding-bottom: 5px;
+    }
+
+    .col-lg-12.col-sm-6.isc-tc-section {
+        padding-top: 0px;
+        padding-bottom: 5px;
+        padding-left: 0px;
+        padding-right: 0px !IMPORTANT;
+        margin: 0px;
+    }
+}
+
+/*.isc-order-list-footer {
+    position: unset;
+    width: 100%;
+    bottom: 0;
+    z-index: 999;
+}
+
+.footer-area {
+    padding: 0px 0px 0px 0px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}*/
+
+/*added by yuvaraj for reorder img*/
+.isc-repeat-order-img {
+    width: 7%;
+    margin-top: -10px;
+}
+
+.footer-area {
+    padding: 0px 0px 0px 0px;
+    text-align: center;
+    position: unset;
+    bottom: 0;
+    width: 100%;
+}
+
+
+@media only screen and (min-width: 2160px) and (max-width: 3840px) {
+    .footer-area {
+        padding: 0px 0px 0px 0px;
+        text-align: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .footer-area {
+        padding: 0px 0px 0px 0px;
+        text-align: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+}
+
+
+@media only screen and (min-width: 768px) and (max-width: 1366px) {
+    .footer-area {
+        padding: 0px 0px 0px 0px;
+        text-align: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 414px) and (max-width: 736px) {
+    .isc-filter-row .fs-dropdown {
+        position: absolute;
+        width: 80%;
+    }
+
+    .footer-area {
+        padding: 0px 0px 0px 0px;
+        text-align: center;
+        position: fixed !important;
+        bottom: 0 !important;
+        width: 100%;
+    }
+}
+
+
+h5#oi_shipaddress {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre-wrap;
+    height: calc(15vh - 20px);
+    text-align: left;
+    padding-right: 2px;
+    float: left;
+    width: 100%;
+}
+
+h5#oi_billaddress {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre-wrap;
+    height: calc(15vh - 20px);
+    text-align: left;
+    padding-right: 2px;
+    float: left;
+    width: 100%;
+}
+
+.isc-split-screen .isc-btn-s1:hover {
+    background-color: #13a840;
+    color: #fff !important;
+    border: 0px !important;
+    -webkit-appearance: none;
+}
+
+.fa-sort {
+    cursor: pointer;
+}
+
+#Modaladdproduct {
+    top: -50px;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    position: fixed;
+    right: 0px;
+    width: 100%;
+    float: left;
+    left: 50px;
+}
+
+    #Modaladdproduct .modal-content {
+        max-height: unset !important;
+        overflow-y: auto;
+        height: calc(100vh - 150px);
+        overflow-x: hidden;
+    }
+
+    #Modaladdproduct .modal-body {
+        display: block !important;
+        padding: 0px;
+        float: left;
+        width: 100%;
+        background: #f3f3f3;
+    }
+
+.table thead th {
+    border-bottom: unset;
+}
+
+input[type="checkbox"] {
+    width: 13px;
+    float: left;
+    margin-left: 5px;
+    height: 15px;
+    margin-left: 0;
+}
+
+.table > tbody > tr > td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.isc-orderl-table {
+    table-layout: fixed;
+}
+
+.presalenum {
+    cursor: pointer;
+    color: #805dca !important;
+}
+
+.isc-table-container {
+    height: calc(100vh - 190px);
+    overflow-y: auto;
+}
+
+    .isc-table-container.filter-height {
+        height: calc(100vh - 300px);
+        overflow-y: auto;
+    }
+
+.sticky-header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+    .sticky-header-table thead th {
+        position: static;
+        top: auto;
+        background-color: #f8f8f8;
+        z-index: 2;
+    }
+
+.filterheight {
+    height: calc(100vh - 330px);
+}
+
+.isc-pagination-sec-s1 {
+    width: 100%;
+    background-color: #fff;
+    margin: 0px;
+    padding-top: 8px;
+}
+
+table.dataTable {
+    float: left;
+    width: 100%;
+}
+
+.dataTable thead th {
+    position: static;
+    top: auto;
+    z-index: 9;
+    background-color: #f6f6f6;
+    border-bottom: 1px solid #e9ecef;
+}
+
+    .dataTable thead th i {
+        margin-left: 10px;
+    }
+
+.dataTable thead th {
+    cursor: pointer;
+}
+
+.dataTable thead th {
+    vertical-align: bottom;
+    border-bottom: 1px solid #e9ecef;
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dataTable td, .dataTable th {
+    padding: 7px;
+    vertical-align: top;
+    border-top: 1px solid #e9ecef;
+    vertical-align: middle;
+    text-transform: capitalize;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+    .isc-order-list .nav {
+        display: block !important;
+    }
+
+    .col-xs-3.col-lg-3 {
+        height: auto;
+        border-right: unset !important;
+    }
+
+    .isc-table-container {
+        height: auto;
+    }
+
+    .footer-area {
+        position: unset !important;
+    }
+
+    .isc-pagination-sec-s1 {
+        position: unset !important;
+        padding-left: 0px !important;
+    }
+
+    html, body {
+        overflow-y: auto !important;
+    }
+
+    .isc-order-list .shop-page-wrapper.shop-wrapper-pd {
+        padding-top: 0px;
+        margin-top: 0px !important;
+    }
+
+    .mar-top-70 {
+        margin-top: 40px !important;
+    }
+
+    /*  */
+    .dataTable td, .dataTable th {
+        white-space: nowrap;
+    }
+
+    .isc-filter-options {
+        padding: 0px !important;
+    }
+
+    .isc-filter-act-btn {
+        margin-bottom: 0;
+        margin-top: 0;
+    }
+
+    .isc-order-list .isc-close-action {
+        top: 12px !important;
+        right: 28px !important;
+        left: auto !important;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12 {
+        display: block;
+        height: auto;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child {
+        position: absolute;
+        top: 10px;
+        right: 8px;
+        width: auto;
+        margin: 0;
+    }
+
+    .isc-order-list .tab-pane.active .isc-table-container {
+        height: auto;
+    }
+
+    .isc-order-list .isc-filter-options {
+        flex-wrap: wrap;
+    }
+
+    .isc-order-list .isc-filter-item {
+        flex: 1 1 45%;
+    }
+
+    .isc-order-list {
+        margin: 0px 0px;
+    }
+}
+
+@media screen and (min-width: 320px) and (max-width: 768px) {
+    .isc-order-list .isc-table-container table th, .isc-order-list .isc-table-container table td {
+        font-size: 13px !important;
+    }
+
+    .isc-order-list .isc-pagination-sec-s1 {
+        padding-top: 20px;
+    }
+
+    .isc-order-list .isc-filter-label {
+        font-size: 13px !important;
+    }
+
+    .isc-filter-act-btn {
+        margin-left: 0 !important;
+    }
+
+    .isc-order-list .isc-filter-options input {
+        font-size: 13px;
+    }
+}
+
+@media only screen and (min-width: 813px) and (max-width: 1112px) {
+    .isc-order-list .col-xs-3.col-lg-3 {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12 {
+        display: flex !important;
+        flex-direction: column;
+        width: 100% !important;
+        float: left !important;
+        height: auto;
+        min-height: calc(100vh - 220px);
+    }
+
+    .isc-order-list .isc-table-container,
+    .isc-order-list .isc-table-container.filter-height {
+        height: auto;
+        overflow: auto;
+    }
+
+    html, body {
+        overflow-y: auto !important;
+    }
+}
+
+.isc-order-list-footer .container .row {
+    display: flex;
+    align-items: center;
+}
+
+.isc-order-list-footer .footer-widget {
+    margin-top: 0;
+}
+
+.isc-order-list-footer .footer-logo {
+    margin-top: 8px;
+}
+
+.isc-order-list-footer .footer-link {
+    margin: 0;
+    padding: 0;
+}
+
+.isc-order-list-footer .footer-link li {
+    padding-top: 0;
+    vertical-align: middle;
+}
+
+.isc-order-list-footer .footer-link li a {
+    margin: 0 10px 0 0;
+}
+
+.isc-order-list-footer .footer-widget-r-content {
+    margin-top: 0;
+}
+
+.isc-order-list-footer .footer-widget-r-content li {
+    margin-bottom: 0;
+}
+
+/* Phone / tablet: remove forced viewport heights that leave blank space under short lists */
+@media only screen and (max-width: 991px) {
+    .isc-order-list .col-xs-12.col-lg-12,
+    .isc-order-list .col-xs-3.col-lg-3,
+    .col-xs-3.col-lg-3,
+    .isc-height1,
+    .isc-table-container,
+    .isc-table-container.filter-height,
+    .filterheight {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+    }
+
+    .isc-table-container,
+    .isc-table-container.filter-height {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .isc-table-container table,
+    .isc-table-container.filter-height table {
+        min-width: 680px;
+        width: 100%;
+        table-layout: auto !important;
+    }
+
+    .isc-table-container table th,
+    .isc-table-container table td {
+        white-space: nowrap;
+    }
+
+    .isc-pagination-sec-s1 {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+/*
+  Order Details popup — stay inside viewport on all desktop sizes.
+  Beat style.css / responsive.css: max-height:unset !important and fixed heights
+  (e.g. height:calc(100vh - 150px), 65vh on 2160px+).
+*/
+#largeModals.isc-order-list-modal.modal,
+#largeModals.isc-order-list-modal.modal.show,
+#largeModals.isc-order-list-modal {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    position: fixed !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    /* Above sticky page title banner (theme z-index ~9980) */
+    z-index: 10050 !important;
+}
+
+body.modal-open .isc-breadcrumb-myinvoice,
+body.modal-open #isc-breadcrumb-orders-res,
+body.modal-open .breadcrumb-area {
+    z-index: 1030 !important;
+}
+
+body.modal-open .modal-backdrop {
+    z-index: 10040 !important;
+}
+
+#largeModals.isc-order-list-modal.modal.show {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    /* Clear fixed header (70) + sticky Orders banner (~40) */
+    padding: calc(var(--isc-header-height, 70px) + var(--isc-banner-height, 40px) + 12px) 12px 12px !important;
+    box-sizing: border-box !important;
+}
+
+#largeModals.isc-order-list-modal .modal-dialog.modal-lg,
+#largeModals.isc-order-list-modal .modal-dialog {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    float: none !important;
+    width: calc(100vw - 24px) !important;
+    max-width: min(800px, calc(100vw - 24px)) !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 24px) !important;
+    max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 24px) !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+#largeModals.isc-order-list-modal .modal-content,
+#largeModals.isc-order-list-modal .isc-order-list-modal-body-contents {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 24px) !important;
+    max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 24px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    left: auto !important;
+    float: none !important;
+}
+
+#largeModals.isc-order-list-modal .modal-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+    padding: 12px 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#largeModals.isc-order-list-modal .modal-header .close,
+#largeModals.isc-order-list-modal .modal-header button.close {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    padding: 4px 8px;
+    opacity: 1;
+    z-index: 2;
+    float: none;
+}
+
+#largeModals.isc-order-list-modal .modal-header .modal-title,
+#largeModals.isc-order-list-modal .modal-header h4 {
+    margin: 0;
+    padding-right: 36px;
+}
+
+#largeModals.isc-order-list-modal .modal-body,
+#largeModals.isc-order-list-modal .modal-body.isc-order-list-modal-body-content {
+    flex: 1 1 auto !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    max-height: none !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    -webkit-overflow-scrolling: touch;
+    background: #f3f3f3;
+    display: block !important;
+}
+
+#largeModals.isc-order-list-modal .isc-order-list-modal-body,
+#largeModals.isc-order-list-modal .modal-container-new {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#largeModals.isc-order-list-modal .isc-orderlist-secone,
+#largeModals.isc-order-list-modal .isc-orderl-sec-top {
+    float: none !important;
+    width: 100% !important;
+}
+
+#largeModals.isc-order-list-modal .isc-orderlist-secthree {
+    clear: both !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding-bottom: 8px;
+}
+
+/* Page list uses .isc-table-container { height: calc(100vh - 190px) } — that must NOT apply inside the popup */
+#largeModals.isc-order-list-modal .isc-table-container,
+#largeModals.isc-order-list-modal .isc-table-container.filter-height,
+#largeModals.isc-order-list-modal .isc-orderlist-secthree .isc-table-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(280px, 36vh) !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    margin: 0;
+}
+
+#largeModals.isc-order-list-modal .isc-ol {
+    height: auto !important;
+    max-height: min(240px, 32vh) !important;
+}
+
+#largeModals.isc-order-list-modal .isc-orderl-table {
+    float: none !important;
+    width: 100%;
+    min-width: 640px;
+    margin: 0;
+    table-layout: auto !important;
+    height: auto !important;
+}
+
+@media only screen and (min-width: 768px) {
+    /* Match Invoice Details: equal-width cards; scroll when content is long */
+    #largeModals.isc-order-list-modal .isc-order-sec {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto minmax(160px, min(240px, 32vh));
+        grid-template-areas:
+            "ordTitle ."
+            "ordLeft ordRight";
+        column-gap: 16px;
+        row-gap: 8px;
+        width: 100% !important;
+        float: none !important;
+        margin: 0 0 12px 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        align-items: stretch;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo {
+        display: contents !important;
+        float: none !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo h4 {
+        grid-area: ordTitle;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.4;
+        text-align: left;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo .isc-ol {
+        grid-area: ordLeft;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoos {
+        grid-area: ordRight;
+        display: block !important;
+        float: none !important;
+        width: auto !important;
+        max-width: none !important;
+        height: 100% !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        text-align: left;
+        box-sizing: border-box;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo .isc-ol,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoos .isc-ol {
+        float: none !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 160px !important;
+        max-height: min(240px, 32vh) !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important; /* keep Billing / Delivery Notes reachable */
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box !important;
+        background: #fff;
+        border: 1px solid #dbdbdb;
+        border-radius: 8px;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top-left h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-right h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-left .isc-billing-name,
+    #largeModals.isc-order-list-modal .isc-ol-top-right .isc-billing-name,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 .isc-billing-name {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-left,
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-middle,
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-last {
+        float: none !important;
+        flex: 1 1 140px;
+        width: auto !important;
+        max-width: 220px;
+        margin-left: 0 !important;
+        box-sizing: border-box;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-last h4 {
+        text-indent: 0 !important;
+        text-align: center !important;
+    }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    #largeModals.isc-order-list-modal.modal.show {
+        padding: calc(var(--isc-header-height, 70px) + var(--isc-banner-height, 40px) + 12px) 20px 16px !important;
+        align-items: flex-start;
+    }
+
+    #largeModals.isc-order-list-modal .modal-dialog.modal-lg,
+    #largeModals.isc-order-list-modal .modal-dialog {
+        max-width: min(800px, calc(100vw - 40px)) !important;
+        width: auto !important;
+        max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 28px) !important;
+        max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 28px) !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-content,
+    #largeModals.isc-order-list-modal .isc-order-list-modal-body-contents {
+        max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 28px) !important;
+        max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 28px) !important;
+        height: auto !important;
+    }
+}
+
+/* Ultra-wide / large monitors: beat responsive.css 65vh fixed height */
+@media only screen and (min-width: 1600px) {
+    #largeModals.isc-order-list-modal.modal.show {
+        padding: 78px 24px 24px !important;
+        align-items: safe center;
+    }
+
+    #largeModals.isc-order-list-modal .modal-dialog.modal-lg,
+    #largeModals.isc-order-list-modal .modal-dialog {
+        max-width: min(860px, calc(100vw - 48px)) !important;
+        max-height: calc(100vh - 102px) !important;
+        max-height: calc(100dvh - 102px) !important;
+        height: auto !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-content,
+    #largeModals.isc-order-list-modal .isc-order-list-modal-body-contents {
+        max-height: calc(100vh - 102px) !important;
+        max-height: calc(100dvh - 102px) !important;
+        height: auto !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-body,
+    #largeModals.isc-order-list-modal .modal-body.isc-order-list-modal-body-content {
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* Phone + small tablet: fit viewport width; stack Order Info cards */
+@media only screen and (max-width: 991px) {
+    #largeModals.isc-order-list-modal.modal.show {
+        padding: calc(var(--isc-header-height, 70px) + var(--isc-banner-height, 40px) + 10px) 8px 8px !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-dialog.modal-lg,
+    #largeModals.isc-order-list-modal .modal-dialog {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 20px) !important;
+        max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 20px) !important;
+        margin: 0 auto !important;
+        height: auto !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-content,
+    #largeModals.isc-order-list-modal .isc-order-list-modal-body-contents {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 20px) !important;
+        max-height: calc(100dvh - var(--isc-header-height, 70px) - var(--isc-banner-height, 40px) - 20px) !important;
+        height: auto !important;
+        left: auto !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-body,
+    #largeModals.isc-order-list-modal .isc-order-list-modal-body,
+    #largeModals.isc-order-list-modal .modal-container-new,
+    #largeModals.isc-order-list-modal .isc-order-sec,
+    #largeModals.isc-order-list-modal .isc-orderlist-secthree,
+    #largeModals.isc-order-list-modal .isc-orderlist-secone,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoos {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #largeModals.isc-order-list-modal .modal-body {
+        padding: 10px !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: stretch;
+        float: none !important;
+        width: 100% !important;
+        margin-bottom: 12px;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-left,
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-middle,
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-last {
+        float: none !important;
+        flex: 1 1 calc(50% - 8px);
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        box-sizing: border-box !important;
+        text-align: center;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderl-sec-top-last h4 {
+        text-indent: 0 !important;
+        text-align: center !important;
+        padding: 0 8px;
+        word-break: break-word;
+    }
+
+    /* Force single-column Order Info on narrow widths (override 768px+ grid) */
+    #largeModals.isc-order-list-modal .isc-order-sec {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+        gap: 12px;
+        width: 100% !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoos {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        text-align: left;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoo .isc-ol,
+    #largeModals.isc-order-list-modal .isc-orderlist-sectwoos .isc-ol {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin-top: 0 !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+        border-radius: 8px;
+        padding: 12px !important;
+        border: 1px solid #dbdbdb;
+        background: #fff;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top {
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 10px;
+        float: none !important;
+        width: 100% !important;
+        padding: 4px 0;
+        box-sizing: border-box !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top-left,
+    #largeModals.isc-order-list-modal .isc-ol-top-right,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 {
+        float: none !important;
+        width: auto !important;
+        max-width: none !important;
+        padding-left: 0 !important;
+        text-align: left !important;
+        box-sizing: border-box !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top-left {
+        flex: 0 0 110px;
+        width: 110px !important;
+        max-width: 40%;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top-right,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-ol-top-left h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-right h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 h5,
+    #largeModals.isc-order-list-modal .isc-ol-top-left .isc-billing-name,
+    #largeModals.isc-order-list-modal .isc-ol-top-right .isc-billing-name,
+    #largeModals.isc-order-list-modal .isc-ol-top-right1 .isc-billing-name {
+        margin-top: 0 !important;
+        margin-bottom: 8px !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        font-size: 13px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-secthree .isc-table-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: min(220px, 36vh) !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        margin: 0;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        box-sizing: border-box !important;
+    }
+
+    #largeModals.isc-order-list-modal .isc-orderlist-secthree .isc-table-container table,
+    #largeModals.isc-order-list-modal .isc-orderl-table {
+        float: none !important;
+        width: 100% !important;
+        min-width: 480px !important;
+        margin: 0;
+    }
+}
+
+/* ===== Orders page layout: title, tabs, filters ===== */
+#isc-breadcrumb-orders-res.isc-breadcrumb-myinvoice,
+#isc-breadcrumb-orders-res {
+    display: block !important;
+    text-align: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#isc-breadcrumb-orders-res .container-fluid {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 auto !important;
+}
+
+#isc-breadcrumb-orders-res .breadcrumb-content,
+#isc-breadcrumb-orders-res .isc-breadcrumb-left {
+    float: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+#isc-breadcrumb-orders-res .breadcrumb-content h2 {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+/* Keep tabs level when nav is flexed by responsive.css */
+.isc-order-list .nav.nav-tabs.tabs-left.sideways {
+    align-items: center;
+}
+
+.isc-order-list .tabs-left > li {
+    display: block;
+}
+
+.isc-order-list .tabs-left > li > a {
+    line-height: 1.25;
+    vertical-align: middle;
+}
+
+/* Tablet + phone: full-width content (no 750px rail / empty right gutter) */
+@media only screen and (max-width: 1112px) {
+    .isc-order-list {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .isc-order-list > .isc-tc-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 12px !important;
+        box-sizing: border-box;
+    }
+
+    .isc-order-list > .isc-tc-container > .isc-tc-section {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        float: none !important;
+        clear: both !important;
+        padding: 0 0 16px !important;
+        box-sizing: border-box;
+    }
+
+    .isc-order-list .col-xs-3.col-lg-3,
+    .isc-order-list > .isc-tc-container > .isc-tc-section > .col-xs-3 {
+        float: none !important;
+        clear: both !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border-right: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 2;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12,
+    .isc-order-list > .isc-tc-container > .isc-tc-section > .col-xs-12 {
+        float: none !important;
+        clear: both !important;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 32px 0 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        position: relative !important;
+    }
+
+    /* Pin filter icon to the content edge — not the old 750px rail calc */
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list:first-child {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        z-index: 6;
+    }
+
+    .isc-order-list ul.nav.nav-tabs.tabs-left.sideways,
+    .isc-order-list .nav.nav-tabs.tabs-left.sideways,
+    .isc-order-list .nav.nav-tabs.tabs-left {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 0 20px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 8px 0 10px !important;
+        border: none !important;
+        border-bottom: 1px solid #e5e5e5 !important;
+        box-sizing: border-box;
+    }
+
+    .isc-order-list .tabs-left > li,
+    .isc-order-list ul.nav-tabs.tabs-left > li {
+        float: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: none !important;
+        vertical-align: middle !important;
+    }
+
+    .isc-order-list .tabs-left li a,
+    .isc-order-list ul.nav-tabs.tabs-left > li > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        float: none !important;
+        margin: 0 !important;
+        padding: 8px 0 !important;
+        line-height: 1.25 !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        white-space: nowrap;
+        border: none !important;
+        border-radius: 0 !important;
+        border-bottom: 2px solid transparent !important;
+        background: transparent !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .isc-order-list ul.nav-tabs.tabs-left > li.active > a,
+    .isc-order-list ul.nav-tabs.tabs-left > li.active > a:focus,
+    .isc-order-list ul.nav-tabs.tabs-left > li.active > a:hover,
+    .isc-order-list .tabs-left > li.active > a {
+        border: none !important;
+        border-bottom: 2px solid #337ab7 !important;
+        background: transparent !important;
+        font-weight: 700 !important;
+    }
+
+    .isc-order-list .shop-product-wrapper,
+    .isc-order-list .shop-page-wrapper.shop-wrapper-pd,
+    .isc-order-list .shop-bar-area {
+        float: none !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Kill fixed 750/970px filter rail — use full content width */
+    .isc-order-list .col-xs-12.col-lg-12 > .row.isc-order-list .isc-tc-container {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .isc-order-list .isc-split-screen {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+        grid-template-columns: none !important;
+    }
+
+    .isc-order-list .isc-80,
+    .isc-order-list .isc-20 {
+        float: none !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .isc-order-list .isc-filter-options {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: flex-end !important;
+        gap: 12px 16px !important;
+        width: 100% !important;
+        padding: 0 !important;
+        grid-template-columns: none !important;
+    }
+
+    .isc-order-list .isc-filter-item {
+        float: none !important;
+        flex: 1 1 calc(50% - 16px) !important;
+        width: auto !important;
+        min-width: 180px !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        margin-right: 0 !important;
+        margin-top: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .isc-order-list .isc-filter-label {
+        display: block !important;
+        width: 100% !important;
+        min-height: 18px;
+        margin-bottom: 4px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+    }
+
+    .isc-order-list .isc-filter-details {
+        width: 100% !important;
+        position: relative !important;
+    }
+
+    .isc-order-list .isc-filter-details .fs-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .isc-order-list .isc-filter-details .fs-label-wrap {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .isc-order-list .isc-filter-details .fs-arrow {
+        position: absolute !important;
+        right: 8px !important;
+        left: auto !important;
+    }
+
+    .isc-order-list .isc-filter-row .fs-dropdown,
+    .isc-order-list .fs-dropdown {
+        position: absolute !important;
+        left: 0 !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        z-index: 20;
+    }
+
+    .isc-order-list .isc-filter-act-btn,
+    .isc-order-list .isc-20 .isc-filter-act-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+        float: none !important;
+    }
+
+    .isc-order-list .isc-filter-act-btn a,
+    .isc-order-list .isc-btn-s1,
+    .isc-order-list .isc-btn-s3 {
+        position: static !important;
+        float: none !important;
+        margin: 0 !important;
+    }
+
+    .isc-order-list #filter-content,
+    .isc-order-list #filter-content.isc-entity-filter-container,
+    .isc-order-list .isc-entity-filter-container {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 8px 0 !important;
+        padding: 10px 0 !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Table + bootstrap .container: fill the content column */
+    .isc-order-list .col-xs-12.col-lg-12 > .tab-content,
+    .isc-order-list .tab-content,
+    .isc-order-list .tab-pane,
+    .isc-order-list .tab-pane.active,
+    .isc-order-list .tab-pane.active > .container,
+    .isc-order-list .tab-pane .container,
+    .isc-order-list .tab-pane.active > .container > .row,
+    .isc-order-list .tab-pane.active .col-md-12 {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .isc-order-list .isc-table-container,
+    .isc-order-list .tab-pane.active .isc-table-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .isc-order-list .isc-table-container table,
+    .isc-order-list .isc-table-container .table {
+        width: 100% !important;
+        min-width: 640px;
+        margin: 0 !important;
+        table-layout: auto !important;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .isc-order-list > .isc-tc-container {
+        padding: 0 10px !important;
+    }
+
+    .isc-order-list .isc-filter-options {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .isc-order-list .isc-filter-item {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .isc-order-list .col-xs-12.col-lg-12,
+    .isc-order-list > .isc-tc-container > .isc-tc-section > .col-xs-12 {
+        padding-top: 36px !important;
+    }
+
+    .isc-order-list .tabs-left li a,
+    .isc-order-list ul.nav-tabs.tabs-left > li > a {
+        font-size: 13px !important;
+    }
+
+    .isc-order-list .isc-filter-act-btn {
+        justify-content: flex-start !important;
+    }
+
+    .isc-order-list .isc-table-container table,
+    .isc-order-list .isc-table-container .table {
+        min-width: 560px;
+    }
+}
+
+/* Keep view / edit / track / reorder action icons visible (do not clip last column) */
+.isc-order-list .isc-table-container,
+.isc-order-list .isc-table-container.filter-height {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.isc-order-list .isc-table-container table td:last-child,
+.isc-order-list .isc-table-container .table td:last-child {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    min-width: 110px;
+    vertical-align: middle;
+}
+
+.isc-order-list .isc-table-container table td:last-child .fa,
+.isc-order-list .isc-table-container .table td:last-child .fa,
+.isc-order-list .isc-table-container table td:last-child .isc-repeat-order {
+    display: inline-block;
+    visibility: visible;
+}

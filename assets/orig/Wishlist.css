@@ -1,0 +1,984 @@
+﻿/*.quantity__minus:link, .quantity__plus:link {
+    color: white !important;
+}*/
+
+.header-space {
+    height: var(--isc-header-height, 70px);
+}
+
+.header-area {
+    height: var(--isc-header-height, 70px);
+}
+
+/*.table-content table td input {
+    background: #e5e5e5 none repeat scroll 0 0;
+    border: medium none;
+    border-radius: 3px;
+    color: #6f6f6f;
+    font-size: 14px;
+    font-weight: normal;
+    height: 40px;
+    padding: 0px 5px 0 5px;
+    width: 50px;
+    height: 4.9vh;
+}*/
+
+th.product-no {
+    width: 5%;
+}
+
+.isc-wishlist-top {
+    float: left;
+    width: 20%;
+    padding-top: 20px;
+    padding-left: 20px;
+}
+
+.cart-main-area {
+    float: left;
+    width: 100%;
+    padding-bottom: 96px;
+    box-sizing: border-box;
+}
+
+.isc-wishlist .isc-wishlist-bottom-section {
+    margin-bottom: 24px;
+}
+
+.isc-wishlist .cell-right,
+.isc-wishlist .isc-pagination-sec-s1 {
+    margin-bottom: 80px;
+}
+
+footer.footer-area.gray-bg {
+    float: left;
+    width: 100%;
+}
+
+.isc-wishlist-main {
+    float: left;
+    width: 100%;
+}
+
+.isc-wishlist-right {
+    float: left;
+    width: 11%;
+    text-align: right;
+    padding-right: 0px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    display: none;
+}
+
+.sidebar-widget.mb-45 {
+    margin-top: -45px;
+}
+
+.modal-body h4 {
+    font-size: 15px;
+    float: left;
+    width: 100%;
+    color: black;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.isc-input-fields {
+    float: left;
+    width: 85%;
+}
+
+#exampleModal .modal-body {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: block;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 50px;
+}
+
+#exampleModal .modal-content {
+    border-radius: 10px;
+    width: 100%;
+    float: none;
+    max-width: 50%;
+    margin: 0 auto;
+}
+
+input.isc-list-name {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #dddddd;
+}
+
+input.isc-list-name {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 2px;
+    height: 8vh;
+    margin-top: 10px;
+}
+
+#exampleModal .close {
+    color: black;
+    float: right;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 1;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+    position: absolute;
+    right: 10px;
+    text-shadow: 0 1px 0 #fff;
+    top: 10px;
+    -webkit-transition: all .3s ease 0s;
+    transition: all .3s ease 0s;
+    cursor: pointer;
+}
+
+.table-content table td {
+    border-top: medium none;
+    padding: 4px 6px;
+    vertical-align: middle;
+    font-size: 12px;
+    width: unset;
+    white-space: nowrap;
+    text-align: left;
+}
+
+button#button {
+    border: 1px solid #1589ee;
+    background-color: #1589ee;
+    color: white;
+    text-transform: capitalize;
+    font-weight: 600;
+    border-radius: 5px;
+    width: 90px;
+    height: 28px;
+    font-size: 12px;
+    padding: 0 6px;
+    cursor: pointer;
+}
+
+.table-content table td.product-name a {
+    color: #6f6f6f;
+    font-size: 15px;
+    margin-left: 0;
+    text-transform: capitalize;
+    cursor: default;
+}
+
+button#button2 {
+    border: 1px solid #1589ee;
+    background-color: #1589ee;
+    color: white;
+    text-transform: capitalize;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+button#button3 {
+    border: 1px solid #1589ee;
+    background-color: #1589ee;
+    color: white;
+    text-transform: capitalize;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.isc-table-section {
+    margin-top: -145px;
+    margin-left: 40px;
+}
+
+.col-lg-10 {
+    -ms-flex: 0 0 83.333333%;
+    flex: 0 0 78.333333%;
+    max-width: 78.333333%;
+}
+
+.table-content table {
+    background: #fff none repeat scroll 0 0;
+    border-color: #e5e5e5;
+    border-radius: 0;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    margin: 0 0 50px;
+    text-align: center;
+    width: 100%;
+    border: none;
+    border: 1px solid #dddd;
+}
+
+.isc-sale-product:hover .isc-product-text {
+    display: block;
+}
+
+.isc-product-text {
+    display: none;
+}
+
+.ribbon {
+    font-size: 13px !important;
+    width: 14%;
+    position: absolute;
+    background: #1589ee;
+    color: #fff;
+    text-align: center;
+    padding: 0.15em 0.25em;
+    margin-top: 5px !important;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+/*.quantity__minus, .quantity__plus {
+    display: block;
+    width: 35px;
+    height: 31px;
+    margin: 0;
+    text-decoration: none;
+    text-align: center;
+    line-height: 28px;
+    background: #1589ee;
+}*/
+
+/*    .quantity__minus:visited, .quantity__plus:visited {
+        color: white;
+    }*/
+
+button#button1 {
+    border: 1px solid #1589ee;
+    background-color: #1589ee;
+    color: white;
+    text-transform: capitalize;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+/*.table-content table td input {
+    background: #1589ee none repeat scroll 0 0;
+    border: medium none;
+    border-radius: 3px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    height: 40px;
+    padding: 0px 5px 0 5px;
+    width: 50px;
+    height: 4.9vh;
+}*/
+
+/*.quantity__minus:hover, .quantity__plus:hover {
+    background: #c3cdd7;
+    color: #3e3e3e;
+    font-weight: 800;
+}*/
+
+/*.table-content table td input:hover {
+    background: #c3cdd7;
+    color: #3e3e3e;
+}*/
+
+.sidebar-categories li {
+    margin-bottom: 25px;
+    margin-top: 25px;
+    margin-left: 0px;
+}
+
+.quantity {
+    display: flex;
+}
+
+.table-content table td input {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    color: #6f6f6f;
+    font-size: 14px;
+    font-weight: normal;
+    height: 31px;
+    padding: 0 5px 0 10px;
+    width: 60px;
+}
+
+.product-thumbnail img {
+    width: 100% !important;
+    cursor: default;
+    max-inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    object-position: center;
+    height: 40px;
+    max-height: 40px;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.table td, .table th {
+    padding: 0.35rem 0.4rem;
+    vertical-align: top;
+    border-top: 1px solid #e9ecef;
+    vertical-align: middle;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+/* Density + readable Product Guide table — keep existing theme colors */
+.isc-wishlist .isc-wishlist-table .dataTable thead th {
+    background: #f5f5f5;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3e3e3e;
+    padding: 6px 6px;
+    white-space: nowrap;
+}
+
+.isc-wishlist .isc-wishlist-table .dataTable tbody tr td {
+    padding: 4px 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    color: #3e3e3e;
+    vertical-align: middle;
+}
+
+.isc-wishlist .isc-wishlist-table .dataTable tbody tr:nth-child(even) td {
+    background: #fafafa;
+}
+
+.isc-wishlist .quantity__minus,
+.isc-wishlist .quantity__plus {
+    width: 28px;
+    height: 26px;
+    line-height: 24px;
+}
+
+.isc-wishlist .quantity__input {
+    width: 36px;
+    height: 26px;
+    font-size: 12px;
+}
+
+.isc-wishlist .isc-wishlist-table .dataTable thead th.product-num,
+.isc-wishlist .isc-wishlist-table .dataTable thead th.product-name,
+.isc-wishlist .isc-wishlist-table .dataTable tbody td.product-num,
+.isc-wishlist .isc-wishlist-table .dataTable tbody td.product-name {
+    text-align: left !important;
+    vertical-align: middle;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.isc-wishlist .isc-wishlist-table .dataTable thead th.product-num .sorting,
+.isc-wishlist .isc-wishlist-table .dataTable thead th.product-name .sorting,
+.isc-wishlist .isc-wishlist-table .dataTable thead th.product-price .sorting {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: auto;
+    max-width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    gap: 6px;
+}
+
+.isc-wishlist .isc-wishlist-table .dataTable thead th .sorting::before,
+.isc-wishlist .isc-wishlist-table .dataTable thead th span.sorting::before {
+    order: 2;
+    float: none !important;
+    position: static !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    line-height: 1;
+    display: inline-block;
+}
+
+.isc-wishlist .product-name div,
+.isc-wishlist .product-num div {
+    font-size: 12px;
+    line-height: 1.3;
+    max-height: 2.6em;
+    overflow: hidden;
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.isc-wishlist .product-price .amount {
+    font-weight: 700;
+    color: #1589ee;
+    font-size: 13px;
+}
+
+.isc-wishlist .product-thumbnail {
+    width: 52px;
+}
+
+.isc-wishlist .sidebar-searchs {
+    margin-bottom: 8px;
+}
+
+.quantity {
+    display: flex;
+    margin-left: 0;
+}
+
+.isc-wishlist-left-section {
+    float: left;
+    width: 30%;
+}
+
+.isc-wishlist-right-section {
+    float: right;
+    width: 70%;
+}
+
+
+/*Wishlist*/
+
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .isc-table-section {
+        margin-top: 0;
+        margin-left: 0;
+    }
+
+    .isc-wishlist-right-section {
+        float: left;
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 320px) and (max-width: 812px) {
+    .isc-table-section {
+        margin-top: 0;
+        margin-left: 0;
+    }
+
+    .isc-wishlist-right-section {
+        float: left;
+        width: 100%;
+    }
+
+    .isc-wishlist-left-section {
+        float: left;
+        width: 100%;
+    }
+}
+
+.isc-wishlist-top-section {
+    float: left;
+    width: 100%;
+}
+
+.isc-wishlist-top-right {
+    float: right;
+    width: 40%;
+}
+
+.isc-wishlist-top-right-list {
+    float: left;
+    width: 100%;
+}
+
+#addtocart_bulkupdate {
+    float: left !important;
+}
+
+.sidebar-search {
+    position: relative;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    float: right;
+    width: 50%;
+    margin-left: 0;
+}
+
+    .sidebar-search form {
+        position: relative;
+    }
+
+        .sidebar-search form input {
+            background: white;
+            border: medium none;
+            box-shadow: none;
+            color: #8e8d8d;
+            font-size: 13px;
+            padding-left: 15px;
+            padding-right: 55px;
+            border: 1px solid #ddd !important;
+        }
+
+            .sidebar-search form input:focus,
+            .sidebar-search form input:focus-visible {
+                outline: none;
+                box-shadow: none;
+                border: 1px solid #ddd !important;
+            }
+
+        .sidebar-search form > button {
+            background-color: #dedede;
+            border: medium none;
+            color: #1589ee;
+            cursor: pointer;
+            font-size: 24px;
+            height: 45px;
+            line-height: 45px;
+            padding: 0 16px;
+            position: absolute;
+            right: 0;
+            top: 0;
+            -webkit-transition: all 0.3s ease 0s;
+            transition: all 0.3s ease 0s;
+        }
+
+.isc-wishlist-top-right-list li {
+    display: contents;
+    list-style-type: none;
+    margin: 0px 10px 0px 10px;
+}
+
+a#filter1 {
+    display: inline-block;
+    color: #16325c;
+    margin: 16px 5px 0px 10px;
+    font-size: 15px;
+    padding: 0px 7px;
+    font-weight: 400;
+    border-radius: 0px !important;
+    float: left;
+    line-height: 27px;
+    background-color: #fff;
+    position: relative;
+    border: 1px solid #dadada;
+    border-radius: 4px !important;
+    position: absolute;
+    cursor: pointer;
+}
+
+.isc-split-screen {
+    display: flex;
+}
+
+.isc-80 {
+    width: 80%;
+}
+
+.isc-filter-options:first-child {
+    padding: 15px 15px 15px 0px;
+    padding-bottom: 10px;
+}
+
+.isc-filter-options {
+    display: flex;
+}
+
+.isc-filter-item {
+    margin-left: 0 !important;
+}
+
+.isc-filter-item {
+    width: 27%;
+    margin-right: 20px;
+}
+
+.isc-filter-label {
+    font-size: 14px;
+    color: #525252;
+    margin-bottom: 4px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.isc-20 {
+    width: 20%;
+    margin: 0px 20px 0px 0px;
+    margin-top: 0px;
+    padding-top: 10px;
+    text-align: right;
+}
+
+.isc-filter-act-btn {
+    margin-top: 25px;
+}
+
+    .isc-filter-act-btn a {
+        margin-right: 10px;
+    }
+
+.isc-btn-s1 {
+    display: inline-block;
+    color: #ffffff;
+    margin: 0px 0px 0px 0px;
+    font-size: 14px;
+    padding: 4px 10px;
+    font-weight: 400;
+    float: left;
+    background-color: #13a840;
+    position: relative;
+    border: 1px solid #efefef;
+    border-radius: 4px;
+}
+
+.isc-btn-s1 {
+    color: white !important;
+}
+
+.isc-btn-s3 {
+    display: inline-block;
+    color: #525252;
+    margin: 0px 0px 0px 0px;
+    font-size: 14px;
+    padding: 4px 10px;
+    font-weight: 400;
+    float: left;
+    background-color: #f3f2f2;
+    position: relative;
+    border: 1px solid #efefef;
+    border-radius: 4px;
+}
+
+.isc-btn-s3 {
+    color: #525252 !important;
+}
+
+.isc-screen-row {
+    float: left;
+    width: 100%;
+}
+
+.isc-wishlist-bottom-section {
+    float: left;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.table thead th {
+    vertical-align: middle;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+    .table thead th:first-child {
+        width: unset !important;
+    }
+/***Pagination***/
+.isc-pagination-sec-s1 {
+    padding: 20px;
+    float: right;
+    padding-top: 0;
+}
+
+.isc-page-count-s1 {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-right: 4px;
+    border-radius: 3px;
+    border: solid 1px #c0c0c0;
+    font-size: .875em;
+    font-weight: 500;
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+}
+
+    .isc-page-count-s1.active {
+        border: none;
+        background: #1589ee;
+        color: #f0f0f0 !important;
+    }
+
+/*****Pagination***/
+
+.isc-row {
+    float: left;
+    width: 100%;
+}
+
+table.dataTable {
+    float: left;
+    width: 100%;
+}
+
+.dataTable th span::before {
+    content: "\f15d";
+    font-family: FontAwesome;
+    float: right;
+    position: unset;
+    width: auto;
+    margin-left: 10px;
+    font-weight: 100;
+}
+
+.product-price > span {
+    color: #686868;
+    font-weight: inherit;
+}
+
+.sorting_asc::before {
+    color: blue;
+}
+
+.sorting_desc::before {
+    content: "\f15e" !important;
+    font-family: FontAwesome;
+    float: right;
+    position: absolute;
+    width: 2%;
+    color: red;
+    font-weight: 100;
+}
+
+.dataTable th span::before {
+    content: "\f15d";
+    font-family: FontAwesome;
+    float: right;
+    position: unset;
+    width: auto;
+    margin-left: 10px;
+    font-weight: 100;
+}
+
+.quantity__input {
+    height: 31px;
+}
+
+.quantity {
+    display: inline-flex;
+}
+
+.breadcrumb-content li a {
+    cursor: text;
+}
+
+.isc-wishlist-table tr th:first-child {
+    display: none;
+}
+
+.isc-wishlist-table tr td:first-child {
+    display: none;
+}
+
+.isc-pointer {
+    cursor: pointer;
+    display: inline-block;
+}
+
+.breadcrumb-area.isc-breadcrumb-myinvoice,
+.isc-breadcrumb-myinvoice {
+    background-position: center;
+    padding: 5px 0;
+    height: auto;
+    border: 1px solid #f3f3f3;
+    background: #808080;
+    overflow: hidden;
+    text-align: center;
+    margin-top: 0 !important;
+}
+
+.isc-breadcrumb-myinvoice .breadcrumb-content {
+    text-align: center;
+}
+
+.isc-breadcrumb-myinvoice .breadcrumb-content h2 {
+    font-size: 20px;
+    color: #ffffff;
+    padding: 0;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#multiple_cartupdate {
+    border: 1px solid #1589ee;
+    background-color: #1589ee;
+    color: white;
+    text-transform: capitalize;
+    font-weight: 600;
+    border-radius: 5px;
+    width: 115px;
+    cursor: pointer;
+    height: 30px;
+}
+
+#addtocart_bulkupdate {
+    float: right;
+    margin-right: 15px;
+    margin-top: 25px;
+}
+
+@media only screen and (min-width: 100px) and (max-width: 812px) {
+    .dataTable {
+        table-layout: unset !important;
+    }
+
+    .isc-wishlist-table {
+        overflow-x: auto !important;
+    }
+}
+
+@media screen and (min-width: 320px) and (max-width: 768px) {
+
+    .isc-wishlist-bottom-section {
+        overflow-x: auto;
+    }
+
+    .isc-wishlist .product-thumbnail img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .isc-wishlist-bottom-section .dataTable {
+        table-layout: unset !important;
+    }
+
+    .isc-wishlist-top-right {
+        width: 100%;
+    }
+
+        .isc-wishlist-top-right .sidebar-search {
+            width: 100%;
+            margin-top: 6px;
+            margin-bottom: 17px;
+        }
+
+    .isc-wishlist .isc-pagination-sec-s1 {
+        position: unset !important;
+        padding-top: 20px;
+    }
+
+    .isc-wishlist .table td, .isc-wishlist .table th {
+        font-size: 13px !important;
+    }
+
+    .isc-wishlist .dataTable th span::before {
+        margin-left: 0 !important;
+        order: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .sorting {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .sorting:before {
+        order: 2;
+        margin-left: 5px !important;
+    }
+}
+
+.isc-wishlist .isc-wishlist-table thead th.check,
+.isc-wishlist .table.dataTable thead th.check,
+.isc-wishlist-table thead th.check {
+    vertical-align: middle !important;
+    text-align: center !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+}
+
+.isc-wishlist .isc-wishlist-table thead th.check .selectall,
+.isc-wishlist-table thead th.check .selectall {
+    margin: 0 auto !important;
+    vertical-align: middle !important;
+    float: none !important;
+    position: static !important;
+    top: auto !important;
+}
+
+/* Phone / tablet: reduce large bottom gaps under wishlist lists */
+@media only screen and (max-width: 991px) {
+    .cart-main-area {
+        padding-bottom: 16px !important;
+    }
+
+    .isc-wishlist .cell-right,
+    .isc-wishlist .isc-pagination-sec-s1,
+    .isc-wishlist .isc-wishlist-bottom-section {
+        margin-bottom: 12px !important;
+    }
+
+    /* Keep First/Prev/pages/Next/Last on one row */
+    .isc-wishlist .cell-right {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100%;
+        clear: both;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .isc-wishlist .isc-pagination-sec-s1 {
+        float: none !important;
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 0 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .isc-wishlist .isc-pagination-inner-sec-s1,
+    .isc-wishlist #ul-pagination {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 4px;
+        width: max-content;
+        min-width: 100%;
+        white-space: nowrap;
+        float: none !important;
+        text-align: left;
+    }
+
+    .isc-wishlist .isc-page-count-s1 {
+        flex: 0 0 auto;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        margin-right: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.3;
+        white-space: nowrap;
+    }
+}
+
+    .isc-wishlist .isc-wishlist-table,
+    .isc-wishlist .isc-wishlist-bottom-section,
+    .isc-wishlist .table-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .isc-wishlist .isc-wishlist-table .dataTable,
+    .isc-wishlist .dataTable {
+        min-width: 680px;
+        width: 100%;
+        table-layout: auto !important;
+    }
+
+    .isc-wishlist .dataTable th,
+    .isc-wishlist .dataTable td {
+        white-space: nowrap;
+    }
+}
+

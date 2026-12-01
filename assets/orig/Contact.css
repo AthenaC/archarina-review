@@ -1,0 +1,359 @@
+﻿
+.header-space {
+    height: var(--isc-header-height, 70px);
+}
+
+.header-area {
+    height: var(--isc-header-height, 70px);
+}
+
+.isc-breadcrumb-myinvoice {
+    background-position: center;
+    padding: 5px 0;
+    height: auto;
+    border: 1px solid #f3f3f3;
+    background: #808080;
+    overflow: hidden;
+    text-align: center;
+    margin-top: 0 !important;
+}
+
+.isc-breadcrumb-myinvoice .breadcrumb-content h2 {
+    font-size: 20px;
+    color: white;
+    padding: 0;
+    margin: 0;
+}
+
+#map {
+    margin: 0 auto;
+    width: 100%;
+    height: 450px;
+    float: left;
+}
+
+.isc-contact-para {
+    float: left;
+    width: 90%;
+    padding-left: 5%;
+}
+
+    .isc-contact-para p {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1.7;
+        text-align: justify;
+        margin: 8px auto;
+        color: #444;
+    }
+
+.isc-contact-page {
+    float: left;
+    width: 100%;
+    background: white;
+    padding: 16px 20px 12px;
+    box-sizing: border-box;
+}
+
+.isc-contact-page-left-one {
+    float: left;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    background: #fafafa;
+    box-sizing: border-box;
+}
+
+.isc-contact-page-left-one-left {
+    float: none;
+    width: auto;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.isc-contact-page-left-one-right {
+    float: none;
+    width: auto;
+    flex: 1 1 auto;
+}
+
+.isc-contact-page-left-one .contact-info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbcbcb;
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.isc-contact-page-left-one .contact-info-icon i {
+    border: none !important;
+    border-radius: 0 !important;
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 22px !important;
+    color: #1589ee !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.isc-contact-page-left-one .contact-info-icon i:before {
+    display: block;
+    line-height: 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+.isc-contact-page-left-one .contact-info-content p {
+    margin: 0;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.isc-contact-page-left-one .contact-info-content strong {
+    color: #333;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+}
+
+.isc-contact-page-left-one .contact-info-content a {
+    color: #1589ee;
+    text-decoration: none;
+}
+
+.isc-contact-page-left-one .contact-info-content a:hover {
+    text-decoration: underline;
+}
+
+.isc-contact-page-right {
+    float: right;
+    width: 50%;
+}
+
+.isc-contact-page-left {
+    float: left;
+    width: 50%;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
+
+.isc-contact-page .contact-title {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 22px;
+    color: #333;
+}
+
+/*Added by yuvaraj*/
+.red-col {
+    color: red !important;
+    font-size: 11px !important;
+    padding-left: 1px !important;
+    padding-bottom: 0;
+    position: absolute;
+    float: left;
+    text-align: left;
+    left: 15px;
+    z-index: 0;
+    top: 25px;
+    padding-top: 0px;
+}
+
+.contact-form-style input, .contact-form-style textarea {
+    -moz-border-bottom-colors: none;
+    -moz-border-left-colors: none;
+    -moz-border-right-colors: none;
+    -moz-border-top-colors: none;
+    background: transparent none repeat scroll 0 0;
+    border-color: currentcolor currentcolor #c1c1c1;
+    -o-border-image: none;
+    border-image: none;
+    border-style: none none solid;
+    border-width: 0 0 1px;
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 18px;
+    padding: 0 20px 12px 0;
+}
+
+body {
+    overflow-y: hidden;
+}
+
+.isc-scroll-body-cont {
+    overflow-y: auto;
+    height: calc(100vh - 185px);
+    margin-top: 0;
+    box-sizing: border-box;
+    /* Clear fixed site footer so map address / phone are not covered */
+    padding-bottom: 72px;
+}
+
+.isc-contact-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.isc-contact-footer .container .row {
+    display: flex;
+    align-items: center;
+}
+
+.isc-contact-footer .footer-widget {
+    margin-top: 0;
+}
+
+.isc-contact-footer .footer-logo {
+    margin-top: 8px;
+}
+
+.isc-contact-footer .footer-link {
+    margin: 0;
+    padding: 0;
+}
+
+.isc-contact-footer .footer-link li {
+    padding-top: 0;
+    vertical-align: middle;
+}
+
+.isc-contact-footer .footer-link li a {
+    margin: 0 10px 0 0;
+}
+
+.isc-contact-footer .footer-widget-r-content {
+    margin-top: 0;
+}
+
+.isc-contact-footer .footer-widget-r-content li {
+    margin-bottom: 0;
+}
+
+.responsive-map {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    padding-bottom: 56.25%;
+    position: relative;
+    height: 0;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+    .responsive-map iframe {
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        border: 0;
+    }
+
+@media only screen and (min-width: 2160px) and (max-width: 3840px) {
+    .isc-contact-footer {
+        position: fixed !important;
+        bottom: 0 !important;
+        width: 100%;
+        left: 0;
+        right: 0;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1112px) {
+    .isc-contact-page .contact-form-style {
+        position: relative;
+    }
+
+    .isc-contact-page .red-col {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        float: none !important;
+        display: block;
+        padding-left: 0 !important;
+        margin-top: -45px;
+        margin-bottom: 12px;
+    }
+
+    .isc-contact-page .contact-font-four .red-col {
+        margin-top: -50px !important;
+        margin-bottom: 12px;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .isc-scroll-body-cont {
+        height: calc(100vh - 160px);
+        padding-bottom: 96px;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+    }
+
+    .isc-contact-page {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .isc-contact-page-left,
+    .isc-contact-page-right {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+        overflow: hidden;
+    }
+
+    .responsive-map {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto;
+    }
+
+    .responsive-map iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .isc-contact-para {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-bottom: 12px;
+        margin-bottom: 8px;
+        box-sizing: border-box;
+    }
+
+}

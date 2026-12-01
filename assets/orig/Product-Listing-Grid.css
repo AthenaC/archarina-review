@@ -1,0 +1,1233 @@
+/* Compact product listing grid — original site palette only
+   Colors: #666666 ATC, #1589ee accents, #13a840 in-stock, #f30606 out,
+           #ffa220 limited, #e7e7e7 borders, #5d5d5d/#3e3e3e text, red wishlist */
+
+.isc-products #homepage_productlist.isc-product-grid,
+.isc-products .isc-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 8px 0 56px;
+    float: none;
+    align-items: stretch;
+}
+
+.isc-products .isc-product-grid::before,
+.isc-products .isc-product-grid::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Card — content-driven height, equal stretch in row */
+.isc-pl-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 0;
+    margin: 0 !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    transition: box-shadow 0.2s ease;
+}
+
+.isc-pl-card.isc-pl-clickable {
+    cursor: pointer;
+}
+
+.isc-pl-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.isc-pl-card:focus {
+    outline: none;
+}
+
+.isc-pl-card:focus-visible {
+    outline: 2px solid #1589ee;
+    outline-offset: 2px;
+}
+
+/* Heart — overlay, no layout space */
+.isc-pl-wish {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #dddddd;
+    background: #fff;
+    color: #808080;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.isc-pl-wish i {
+    font-size: 10px;
+    line-height: 1;
+}
+
+.isc-pl-wish.is-on,
+.isc-pl-wish.is-on i {
+    color: red;
+}
+
+.isc-pl-wish:focus-visible {
+    outline: 2px solid #1589ee;
+    outline-offset: 1px;
+}
+
+/* Image — fixed short box, no tall square / dead space */
+.isc-pl-img {
+    height: 110px;
+    min-height: 110px;
+    max-height: 110px;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 0 6px;
+    flex: 0 0 110px;
+}
+
+.isc-pl-img img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    float: none !important;
+    margin: 0 auto !important;
+}
+
+/* Badges — original stock colors */
+.isc-pl-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 4px;
+    min-height: 0;
+}
+
+.isc-stock-badge,
+.isc-volume-badge,
+.isc-offer-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin: 0;
+    border: 1px solid transparent;
+}
+
+/* Stock pills — site stock colors with tinted fills */
+.isc-stock-in,
+.borderBoxSuccess.isc-stock-badge {
+    color: #13a840 !important;
+    background: rgba(19, 168, 64, 0.12) !important;
+    border-color: rgba(19, 168, 64, 0.35);
+    padding: 2px 7px;
+}
+
+.isc-stock-out,
+.borderBoxDanger.isc-stock-badge {
+    color: #f30606 !important;
+    background: rgba(243, 6, 6, 0.1) !important;
+    border-color: rgba(243, 6, 6, 0.3);
+    padding: 2px 7px;
+}
+
+.isc-stock-limited,
+.borderBoxWarning.isc-stock-badge {
+    color: #c47a00 !important;
+    background: rgba(255, 162, 32, 0.18) !important;
+    border-color: rgba(255, 162, 32, 0.45);
+    padding: 2px 7px;
+}
+
+.isc-volume-badge {
+    color: #1589ee;
+    background: transparent;
+    padding: 0;
+    font-weight: 600;
+}
+
+.isc-offer-badge {
+    background: #1590F1;
+    color: #fff;
+}
+
+/* Text */
+.isc-pl-name {
+    margin: 0 0 2px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #5d5d5d;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+}
+
+.isc-pl-sku,
+.isc-pl-cat {
+    font-size: 11px;
+    color: #686868;
+    margin: 2px 0;
+    line-height: 1.2;
+}
+
+.isc-pl-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1589ee;
+    margin: 4px 0 8px;
+    line-height: 1.2;
+}
+
+.isc-pl-unit {
+    font-size: 11px;
+    font-weight: 500;
+    color: #686868;
+    margin-top: 2px;
+}
+
+.isc-pl-pack {
+    width: 100%;
+    height: 28px;
+    margin-bottom: 6px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-size: 11px;
+    padding: 0 6px;
+    background: #fff;
+    color: #3e3e3e;
+}
+
+/* Actions — one row, 32px, directly under price (not pinned to card bottom) */
+.isc-pl-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    margin-top: 4px;
+    width: 100%;
+}
+
+/* Not in cart / OOS: Add to cart fills card action row (grid) */
+.isc-pl-card .isc-pl-actions--atc-only .isc-pl-btn {
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+/* In-cart (grid): compact qty control — do not stretch full card width */
+.isc-pl-card .isc-pl-actions--incart {
+    justify-content: stretch;
+}
+
+.isc-pl-card .isc-pl-actions--incart .isc-qty-stepper {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.isc-pl-card .isc-pl-actions--incart .isc-qty-stepper .quantity__input,
+.isc-pl-card .isc-pl-actions--incart .isc-qty-stepper .isc-card-qty-input {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 36px;
+}
+
+.isc-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    width: 96px;
+    min-width: 96px;
+    height: 32px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    box-sizing: border-box;
+    float: none !important;
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Kill legacy .product-categori / .isc-add-categori sizing inside listing steppers */
+.isc-pl-card .isc-qty-stepper.product-categori,
+.isc-pl-row .isc-qty-stepper.product-categori,
+.isc-pl-card .isc-qty-stepper.isc-add-categori,
+.isc-pl-row .isc-qty-stepper.isc-add-categori {
+    background: #fff !important;
+    border: 1px solid #dddddd !important;
+    width: auto !important;
+    float: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.isc-qty-placeholder {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.isc-qty-stepper .quantity__minus,
+.isc-qty-stepper .quantity__plus,
+.isc-qty-dec,
+.isc-qty-inc {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    height: 32px;
+    margin: 0;
+    border: 0;
+    background: #f1f1f1;
+    color: #3e3e3e;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0;
+    line-height: 1;
+}
+
+.isc-qty-stepper .quantity__minus span,
+.isc-qty-stepper .quantity__plus span,
+.isc-qty-dec span,
+.isc-qty-inc span {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.isc-qty-stepper .quantity__input,
+.isc-card-qty-input {
+    width: 36px !important;
+    height: 32px !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    color: #3e3e3e;
+    box-shadow: none !important;
+}
+
+/* ATC — original dark gray bar colors */
+.isc-pl-btn {
+    flex: 1 1 auto;
+    height: 32px;
+    border: 1px solid #666666;
+    border-radius: 4px;
+    background: #666666;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 6px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.isc-pl-btn:hover {
+    color: #fff;
+    background: #555555;
+}
+
+.isc-pl-btn:focus-visible {
+    outline: 2px solid #1589ee;
+    outline-offset: 1px;
+}
+
+.isc-pl-btn-disabled,
+.isc-pl-btn:disabled {
+    background: #c0c0c0 !important;
+    border-color: #c0c0c0 !important;
+    color: #fff !important;
+    cursor: not-allowed;
+}
+
+/* Details — secondary outline control (Product360) */
+.isc-pl-btn-details {
+    flex: 0 0 auto;
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
+    height: 28px;
+    border: 1px solid #1589ee;
+    background: #fff;
+    color: #1589ee;
+    padding: 0 8px;
+}
+
+.isc-pl-btn-details:hover {
+    background: #1589ee;
+    color: #fff;
+    border-color: #1589ee;
+}
+
+.isc-pl-card .product-action,
+.isc-pl-card .middle,
+.isc-pl-card .isc-text-out {
+    display: none !important;
+}
+
+.isc-pl-card .product-categori {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.isc-pl-card .product-categori > a {
+    color: #3e3e3e !important;
+}
+
+.isc-pl-card .product-categori > a i {
+    color: #3e3e3e !important;
+}
+
+/* Empty + skeleton — neutral grays only */
+.isc-pl-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 16px;
+    color: #686868;
+}
+
+.isc-pl-empty p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #3e3e3e;
+    margin: 0 0 6px;
+}
+
+.isc-pl-empty span {
+    font-size: 13px;
+}
+
+.isc-pl-skeleton {
+    pointer-events: none;
+}
+
+.isc-pl-skel-img {
+    height: 110px;
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    animation: isc-pl-pulse 1.2s ease-in-out infinite;
+}
+
+.isc-pl-skel-line {
+    height: 10px;
+    background: #f1f1f1;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    animation: isc-pl-pulse 1.2s ease-in-out infinite;
+}
+
+.isc-pl-skel-line.short { width: 55%; }
+.isc-pl-skel-line.price { width: 35%; height: 14px; margin-top: 6px; }
+
+.isc-pl-skel-actions {
+    height: 32px;
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin-top: 4px;
+    animation: isc-pl-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes isc-pl-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Categories: wrap 2 lines, no ellipsis */
+.isc-products #homepage_categories .isc-s2-tab-label,
+.isc-products #homepage_categories .isc-s1-tab-label,
+.isc-products #homepage_categories .isc-var-11,
+.isc-products #homepage_categories .isc-var-11 span,
+.isc-products #homepage_categories .isc-category-label {
+    white-space: normal !important;
+    text-overflow: unset !important;
+    max-width: none !important;
+    width: auto !important;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden !important;
+    color: #0f3c7a;
+}
+
+.isc-products #homepage_productlist.isc-product-grid .isc-pl-card.single-product {
+    display: flex !important;
+    flex-direction: column !important;
+    border: 1px solid #e7e7e7 !important;
+    padding: 10px !important;
+    background: #fff !important;
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 1920px) {
+    .isc-products #homepage_productlist.isc-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    }
+}
+
+@media (max-width: 1366px) {
+    .isc-products #homepage_productlist.isc-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .isc-products #homepage_productlist.isc-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .isc-pl-card {
+        padding: 8px;
+    }
+
+    .isc-pl-img {
+        height: 96px;
+        min-height: 96px;
+        max-height: 96px;
+        flex-basis: 96px;
+    }
+
+    .isc-pl-btn {
+        font-size: 11px;
+        padding: 0 4px;
+    }
+}
+
+/* ===== Table view ===== */
+/* Horizontal scroll lives on the table list only — not on shop-product-wrapper.
+   overflow-x:auto on the wrapper makes overflow-y compute to auto and traps
+   vertical touch/wheel scroll on tablet views. */
+.isc-products #homepage_productlist.isc-product-table,
+.isc-products .isc-product-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 0 56px;
+    float: none;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+.isc-products .isc-product-table::before,
+.isc-products .isc-product-table::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Shared column track: image | product (flex) | price | actions (Details + ATC + heart)
+   minmax(220px, 1fr) keeps name/stock readable; min-width forces side-scroll instead of clipping */
+.isc-pl-table-head,
+.isc-pl-row {
+    display: grid;
+    grid-template-columns: 100px minmax(220px, 1fr) 110px 320px;
+    column-gap: 15px;
+    align-items: center;
+    width: 100%;
+    min-width: 860px;
+    box-sizing: border-box;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.isc-pl-table-head {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1589ee;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid #e7e7e7;
+}
+
+.isc-pl-th-img,
+.isc-pl-th-info {
+    justify-self: start;
+    text-align: left;
+}
+
+.isc-pl-th-price {
+    justify-self: end;
+    align-self: center;
+    width: 100%;
+    text-align: right;
+}
+
+/* Same width + right edge as .isc-pl-row-actions so the label lines up with the buttons */
+.isc-pl-th-actions {
+    justify-self: end;
+    align-self: center;
+    width: 300px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.isc-pl-row {
+    position: relative;
+    row-gap: 0;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin: 0 !important;
+    float: none !important;
+    max-width: none !important;
+    min-height: 0;
+}
+
+/* .single-product sets cursor:pointer site-wide. Table rows are not clickable;
+   only Details, Add to cart, and Wishlist keep the pointer. */
+.isc-products .isc-product-table .isc-pl-row.single-product {
+    cursor: default;
+}
+
+.isc-pl-row:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.isc-pl-row:focus {
+    outline: none;
+}
+
+.isc-pl-row:focus-visible {
+    outline: 2px solid #1589ee;
+    outline-offset: 2px;
+}
+
+.isc-pl-row-img {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.isc-pl-row-img img {
+    width: 85px;
+    height: 85px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.isc-pl-row-info {
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+}
+
+.isc-pl-row-info .isc-pl-name {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #3e3e3e;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.isc-pl-row-info .isc-pl-sku,
+.isc-pl-row-info .isc-pl-cat {
+    margin: 0;
+    font-size: 11px;
+    color: #808080;
+    text-align: left;
+}
+
+.isc-pl-row-info .isc-pl-badges {
+    margin: 2px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.isc-pl-row-info .isc-pl-badges:empty {
+    display: none;
+    margin: 0;
+}
+
+.isc-pl-row-price {
+    justify-self: end;
+    align-self: center;
+    width: 100%;
+    text-align: right;
+}
+
+.isc-pl-row-price .isc-pl-price {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1589ee;
+}
+
+.isc-pl-row-price .isc-pl-unit {
+    font-size: 11px;
+    font-weight: 400;
+    color: #808080;
+}
+
+.isc-pl-row-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+    width: 300px;
+    max-width: 300px;
+    min-width: 300px;
+    box-sizing: border-box;
+}
+
+.isc-pl-row-actions .isc-pl-btn-details {
+    height: 28px;
+}
+
+.isc-pl-row-actions .isc-pl-pack {
+    display: none;
+}
+
+/* Fixed-width ATC / qty slot so Add and quantity states don't shift layout */
+.isc-pl-row-actions .isc-pl-actions {
+    margin-top: 0;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    flex: 0 0 140px;
+    justify-content: stretch;
+}
+
+.isc-pl-row-actions .isc-pl-actions--atc-only .isc-pl-btn {
+    flex: 1 1 auto;
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 10px;
+}
+
+.isc-pl-row-actions .isc-pl-actions--incart .isc-qty-stepper {
+    flex: 1 1 auto;
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    height: 28px;
+}
+
+.isc-pl-row-actions .isc-pl-wish {
+    position: static;
+    top: auto;
+    right: auto;
+    box-shadow: none;
+    flex: 0 0 auto;
+}
+
+.isc-pl-row-actions .isc-qty-stepper .quantity__minus,
+.isc-pl-row-actions .isc-qty-stepper .quantity__plus {
+    flex: 0 0 28px;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    font-size: 17px;
+}
+
+.isc-pl-row-actions .isc-qty-stepper .quantity__minus span,
+.isc-pl-row-actions .isc-qty-stepper .quantity__plus span {
+    font-size: 17px;
+}
+
+.isc-pl-row-actions .isc-qty-stepper .quantity__input,
+.isc-pl-row-actions .isc-qty-stepper .isc-card-qty-input {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 36px;
+    height: 28px !important;
+    font-size: 13px;
+}
+
+.isc-pl-row-wish {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.isc-pl-row .isc-pl-wish {
+    position: static;
+    top: auto;
+    right: auto;
+    box-shadow: none;
+}
+
+/* Phone / tablet: compact bottom spacing (fixed footer already clears via .wrapper) */
+@media (max-width: 991px) {
+    .isc-products #homepage_productlist.isc-product-grid,
+    .isc-products .isc-product-grid,
+    .isc-products #homepage_productlist.isc-product-table,
+    .isc-products .isc-product-table {
+        padding-bottom: 12px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .isc-pl-table-head,
+    .isc-pl-row {
+        grid-template-columns: 80px minmax(200px, 1fr) 90px 280px;
+        column-gap: 12px;
+        min-width: 780px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .isc-pl-row-img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .isc-pl-row-img img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .isc-pl-th-actions,
+    .isc-pl-row-actions {
+        width: 280px;
+        max-width: 280px;
+        min-width: 280px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .isc-pl-table-head,
+    .isc-pl-row {
+        grid-template-columns: 60px minmax(160px, 1fr) 80px 260px;
+        column-gap: 10px;
+        min-width: 700px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .isc-pl-row-img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .isc-pl-row-img img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .isc-pl-row-info .isc-pl-name {
+        -webkit-line-clamp: 2;
+    }
+
+    .isc-pl-th-actions,
+    .isc-pl-row-actions {
+        width: 260px;
+        max-width: 260px;
+        min-width: 260px;
+    }
+
+    .isc-pl-row-actions {
+        gap: 6px;
+    }
+
+    .isc-pl-row-actions .isc-pl-btn-details {
+        width: 72px;
+        min-width: 72px;
+        max-width: 72px;
+        padding: 0 4px;
+        font-size: 9px;
+    }
+
+    .isc-pl-row-actions .isc-pl-actions,
+    .isc-pl-row-actions .isc-pl-actions--atc-only .isc-pl-btn,
+    .isc-pl-row-actions .isc-pl-actions--incart .isc-qty-stepper {
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+        flex-basis: 120px;
+    }
+}
+
+/* ===== Product360 related — fixed 148px cards, 10px gap, left-aligned ===== */
+#Related_Product_div.product-collection-area,
+#TagRelated_Product_div.product-collection-area {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box;
+}
+
+#Product_Categoryrelatedlist,
+#Product_Tagrelatedlist {
+    position: relative;
+    padding: 0 28px;
+    box-sizing: border-box;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav,
+#Product_Tagrelatedlist.owl-carousel .owl-nav {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-prev,
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-next,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-prev,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-next {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    width: 28px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 1px solid #3e3e3e !important;
+    background: #3e3e3e !important;
+    color: #fff !important;
+    z-index: 5;
+    float: none !important;
+    font-size: 0 !important;
+    line-height: 36px !important;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-prev,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-prev {
+    left: 0 !important;
+    right: auto !important;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-next,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-next {
+    right: 0 !important;
+    left: auto !important;
+    margin-left: 0 !important;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-prev::before,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-prev::before {
+    content: "\f104";
+    font-family: 'FontAwesome';
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 600;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    padding: 0 !important;
+    display: inline-block;
+    line-height: 36px;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-nav .owl-next::before,
+#Product_Tagrelatedlist.owl-carousel .owl-nav .owl-next::before {
+    content: "\f105";
+    font-family: 'FontAwesome';
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 600;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    padding: 0 !important;
+    display: inline-block;
+    line-height: 36px;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-stage,
+#Product_Tagrelatedlist.owl-carousel .owl-stage {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-item,
+#Product_Tagrelatedlist.owl-carousel .owl-item {
+    display: flex !important;
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+#Product_Categoryrelatedlist .isc-pl-card,
+#Product_Tagrelatedlist .isc-pl-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex: 0 0 148px;
+    width: 148px !important;
+    max-width: 148px !important;
+    min-width: 148px !important;
+    height: auto !important;
+    min-height: 0;
+    margin: 0 !important;
+    float: none !important;
+    text-align: left !important;
+    box-sizing: border-box;
+}
+
+#Product_Categoryrelatedlist .isc-pl-img,
+#Product_Tagrelatedlist .isc-pl-img {
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: 110px !important;
+    flex: 0 0 110px !important;
+    margin: 0 0 6px !important;
+    overflow: hidden;
+}
+
+#Product_Categoryrelatedlist.owl-carousel .owl-item .isc-pl-img img,
+#Product_Tagrelatedlist.owl-carousel .owl-item .isc-pl-img img,
+#Product_Categoryrelatedlist .isc-pl-img img,
+#Product_Tagrelatedlist .isc-pl-img img {
+    height: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: auto !important;
+    block-size: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    float: none !important;
+}
+
+#Product_Categoryrelatedlist .isc-pl-badges,
+#Product_Tagrelatedlist .isc-pl-badges {
+    justify-content: flex-start;
+    margin: 0 0 4px;
+    min-height: 18px;
+}
+
+#Product_Categoryrelatedlist .isc-pl-name,
+#Product_Tagrelatedlist .isc-pl-name {
+    text-align: left;
+    min-height: 2.6em;
+    margin: 0 0 2px;
+}
+
+#Product_Categoryrelatedlist .isc-pl-price,
+#Product_Tagrelatedlist .isc-pl-price {
+    text-align: left;
+    margin: 4px 0 8px;
+}
+
+#Product_Categoryrelatedlist .isc-pl-actions,
+#Product_Tagrelatedlist .isc-pl-actions {
+    display: flex !important;
+    align-items: center !important;
+    margin-top: 4px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    width: 100% !important;
+    float: none !important;
+    position: static !important;
+}
+
+#Product_Categoryrelatedlist .isc-pl-actions--atc-only .isc-pl-btn,
+#Product_Tagrelatedlist .isc-pl-actions--atc-only .isc-pl-btn {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 32px;
+}
+
+#Product_Categoryrelatedlist .isc-pl-actions--incart .isc-qty-stepper,
+#Product_Tagrelatedlist .isc-pl-actions--incart .isc-qty-stepper,
+#Product_Categoryrelatedlist .isc-pl-card .isc-qty-stepper.product-categori,
+#Product_Tagrelatedlist .isc-pl-card .isc-qty-stepper.product-categori,
+#Product_Categoryrelatedlist .isc-pl-card .isc-qty-stepper.isc-add-categori,
+#Product_Tagrelatedlist .isc-pl-card .isc-qty-stepper.isc-add-categori {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    background: #fff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 4px;
+    color: #3e3e3e !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    z-index: 1 !important;
+}
+
+#Product_Categoryrelatedlist .isc-pl-card .product-categori > a,
+#Product_Tagrelatedlist .isc-pl-card .product-categori > a {
+    color: #3e3e3e !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+
+#Product_Categoryrelatedlist:not(.owl-loaded),
+#Product_Tagrelatedlist:not(.owl-loaded) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+#Product_Categoryrelatedlist:not(.owl-loaded) .isc-pl-card,
+#Product_Tagrelatedlist:not(.owl-loaded) .isc-pl-card {
+    flex: 0 0 148px;
+    width: 148px !important;
+    max-width: 148px !important;
+    min-width: 148px !important;
+    margin: 0 !important;
+}
+
+/* Mobile category drawer must stop above the fixed site footer */
+@media only screen and (max-width: 991px) {
+    .isc-products {
+        --isc-header-clearance: 70px;
+        --isc-footer-clearance: 88px;
+    }
+
+    .isc-products .shop-sidebar:not(.isc-side-bar-hide),
+    body.isc-sidebar-drawer-open .isc-products .shop-sidebar:not(.isc-side-bar-hide) {
+        position: fixed !important;
+        top: var(--isc-header-clearance, 70px) !important;
+        left: 0 !important;
+        bottom: var(--isc-footer-clearance, 88px) !important;
+        height: auto !important;
+        max-height: calc(100vh - var(--isc-header-clearance, 70px) - var(--isc-footer-clearance, 88px)) !important;
+        max-height: calc(100dvh - var(--isc-header-clearance, 70px) - var(--isc-footer-clearance, 88px)) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        z-index: 10060 !important;
+        box-sizing: border-box !important;
+    }
+
+    .isc-products .shop-sidebar:not(.isc-side-bar-hide) .sidebar-parent {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .isc-sidebar-drawer-backdrop.is-visible {
+        top: var(--isc-header-clearance, 70px) !important;
+        bottom: var(--isc-footer-clearance, 88px) !important;
+        z-index: 10055 !important;
+    }
+
+    body.isc-sidebar-drawer-open .isc-site-footer,
+    body.isc-sidebar-drawer-open footer.isc-site-footer,
+    body.isc-sidebar-drawer-open footer.footer-area.isc-site-footer {
+        z-index: 10070 !important;
+        position: fixed !important;
+        bottom: 0 !important;
+    }
+}

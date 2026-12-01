@@ -1,22 +1,364 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login | Natural Foods (review copy)</title><link rel="stylesheet" href="assets/app.css">
-<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/review.js"></script></head>
-<body data-page="login" class="page-login">
-<p class="copynote"><b>REVIEW COPY</b> of the Natural Foods ordering site. Products and photos are real; the store, orders and prices are sample data. Nothing you click here orders, saves or sends anything. Use the orange <b>Feedback</b> tab on the right.</p>
-<div id="hdr"></div>
-<main id="main">
-<form class="login" id="lf" autocomplete="off"><h2>Login</h2>
-<label>Email address <i>*</i></label><input name="email" placeholder="Email address">
-<label>Password <i>*</i></label><input name="pw" type="password" placeholder="Password">
-<button>SIGN IN</button>
-<p style="text-align:right;margin:16px 28px 0 0"><a href="#" id="forgot">Forgot Password</a></p>
-<p style="font-size:11px;color:#888;text-align:center;margin-top:14px">Copy only: any email and password sign you in. Nothing is checked or stored.</p></form></main>
-<div id="ftr"></div>
-<script>
-NF.chrome({loginHeader:true});
-if(NF.qs("signout")) NF.set("auth",0);
-document.getElementById("lf").onsubmit=function(e){e.preventDefault();NF.set("auth",1);location.href="products.html";};
-document.getElementById("forgot").onclick=function(e){e.preventDefault();NF.toast("On the real site Forgot Password goes nowhere.");};
-</script>
-</body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-copy-page="login">
+<head><meta charset="utf-8" /><meta http-equiv="x-ua-compatible" content="ie=edge" /><title>Login</title><meta name="description" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/orig/bootstrap.min.css" /><link rel="stylesheet" href="assets/orig/magnific-popup.css" /><link rel="stylesheet" href="assets/orig/animate.css" /><link rel="stylesheet" href="assets/orig/owl.carousel.min.css" /><link rel="stylesheet" href="assets/orig/slinky.min.css" /><link rel="stylesheet" href="assets/orig/meanmenu.min.css" /><link rel="stylesheet" href="assets/orig/slick.css" /><link rel="stylesheet" href="assets/orig/ionicons.min.css" /><link rel="stylesheet" href="assets/orig/bundle.css" /><link rel="stylesheet" href="assets/orig/style.css" /><link rel="stylesheet" href="assets/orig/responsive.css" />
+    <link rel="stylesheet" href="assets/orig/theme.css" />
+    <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/toastr.css" /><link rel="stylesheet" href="assets/orig/DatePicker.css" />
+    <style>
+        /* Page Loader starts */
+        .page-block {
+            z-index: 99999999999;
+            border: none;
+            height: 100vh;
+            width: 100%;
+            cursor: wait;
+            top: 0px;
+            left: 0px;
+            position: fixed;
+            opacity: 1;
+            background-color: #FFF;
+        }
+        .loader-area {
+            min-width: 175px;
+            height: auto;
+            text-align: center;
+            z-index: 999999;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .isc-loader-heading {
+            color: #ccc;
+            margin: 0;
+            font: 1em verdana;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding-top: 10px;
+        }
+        .loading span {
+            display: inline-block;
+            vertical-align: middle;
+            width: 8px;
+            height: 8px;
+            margin: 2px;
+            background: #007DB6;
+            border-radius: 50% !important;
+            animation: loading 1s infinite alternate;
+        }
+        @keyframes loading {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        .loading span:nth-of-type(2) {
+            background: #008FB2;
+            animation-delay: 0.2s;
+        }
+        .loading span:nth-of-type(3) {
+            background: #009B9E;
+            animation-delay: 0.4s;
+        }
+        .loading span:nth-of-type(4) {
+            background: #00A77D;
+            animation-delay: 0.6s;
+        }
+        .loading span:nth-of-type(5) {
+            background: #00B247;
+            animation-delay: 0.8s;
+        }
+        .loading span:nth-of-type(6) {
+            background: #5AB027;
+            animation-delay: 1.0s;
+        }
+        .loading span:nth-of-type(7) {
+            background: #A0B61E;
+            animation-delay: 1.2s;
+        }
+        .loader-area .text {
+            font-size: 14px;
+            color: #71b7e6;
+            display: block;
+        }
+        /* Page Loader ends */
+        .main-menu nav > ul > li > ul {
+            padding: 20px 20px;
+        }
+        .notifyjs-corner {
+            z-index: 999999999999 !important;
+            top: 15px !important;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/orig/select2.min.css" />
+    <link rel="stylesheet" href="assets/orig/fSelect.css" />
+    <link rel="stylesheet" href="assets/orig/Login.css" />
+<link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+<body data-page="login">
+    <form onsubmit="return false" novalidate>
+        <div class="wrapper isc-ecommerce">
+            <header class="intelligent-header header">
+                <div class="header-area header-area-2" id="header-sroll">
+                    <div class="container-fluid isc-container-fluid">
+                        <div class="row no-gutters isc-add-height">
+                            <div class="col-lg-3 col-md-6 col-6  isc-product360-header">
+                                <div class="logo heading-hide">
+                                    <a>
+                                        <img src="assets/orig/naturalfoodslogo.png" class="img-logo" />
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="login-theme-toggle-wrap">
+                                <button type="button" class="theme-toggle-btn" data-theme-toggle title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
+                                    <i class="fa fa-moon-o theme-icon theme-icon-moon" aria-hidden="true"></i>
+                                    <i class="fa fa-sun-o theme-icon theme-icon-sun" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="header-space"></div>
+            <div class="page-block" id="pageLoader" style="display:none">
+                <div class="loader-area">
+                    <div class="loading">
+                        <h2 class="isc-loader-heading">Processing...</h2>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <br>
+                    <span class="text" style="font-size: 22px;">eCommerce</span>
+                    <span class="text" style="font-size: 12px;">Powered by Natural Foods Inc</span>
+                </div>
+            </div>
+    <div class="about-story ptb-100 isc-login">
+        <div class="container isc-log-container">
+            <div class="row">
+                <div class="isc-form-sec">
+                    <div class="card" style="border-radius: 15px;">
+                        <div class="card-body p-5">
+                            <div class="form" id="loginform">
+                                <h2 class="log-header">Login</h2>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label loginlabelname" for="form2Example1"> <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="useremail_txt" placeholder="" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="useremail-error"></span>
+                                </div>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label" for="form2Example1">Password <sup class="isc-red">*</sup></label>
+                                    <input type="password" id="userpassword_txt" placeholder="Password" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="userpassword-error"></span>
+                                </div>
+                                <div class="btn-container">
+                                    <button type="button" id="signin_btn" class="btn btn-primary btn-block mb-4">Sign in</button>
+                                    <p class="isc-requestalogin cell-left"><a href="#">Request a Login</a></p>
+                                    <p class="isc-forgot cell-right"><a href="#">Forgot Password</a></p>
+                                </div>
+                                <br />
+                                <div class="isc-button-signup signup">
+                                    <hr class="isc-line-p1">
+                                    <p>OR</p>
+                                </div>
+                                <br />
+                                <p class="isc-para signup">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
+                            </div>
+                            <div class="form" id="forgetpwdform" style="display: none;">
+                                <h2 class="log-header">Forgot Password</h2>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label loginlabelname" for="form2Example1"> <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="frg_useremail_txt" placeholder="" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="frg-useremail-error"></span>
+                                </div>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label" for="form2Example1">Account Number<sup class="isc-red">*</sup></label>
+                                    <input type="text" id="frg_accountnum_txt" placeholder="Account Number" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="frg-accountnum-error"></span>
+                                </div>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label" for="form2Example1">New Password <sup class="isc-red">*</sup></label>
+                                    <input type="password" id="frg_newuserpassword_txt" placeholder="New Password" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="frg-userpassword-error"></span>
+                                </div>
+                                <div class="form-outline mb-4">
+                                    <label class="form-label" for="form2Example1">Confirm Password <sup class="isc-red">*</sup></label>
+                                    <input type="password" id="frg_confirmuserpassword_txt" placeholder="Confirm Password" class="form-control form2Example1" />
+                                    <span class="isc-red1" data-span="frg-confrimpassword-error"></span>
+                                </div>
+                                <div class="btn-container">
+                                    <button type="button" id="frg_rest_btn" class="btn btn-primary btn-block mb-4">Reset</button>
+                                    <p class="isc-forgot cell-right" id="frg_back_btn"><a href="#">Back to Login</a></p>
+                                </div>
+                                <br />
+                                <div class="isc-button-signup signup">
+                                    <hr class="isc-line-p1">
+                                    <p>OR</p>
+                                </div>
+                                <br />
+                                <p class="isc-para signup">Need an Account? <a  href="#" class="signupbutton">SIGNUP</a></p>
+                            </div>
+                            <div class="form" id="signupform" style="display: none;">
+                                <h2 class="log-header">Signup</h2>
+                                <div class="form-outlines mb-4">
+                                    <label class="form-label" for="form2Example1">Account number <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="accountid_txt" placeholder="Account number" class="form-control form2Example1" />
+                                    <span class="isc-red" data-span="accountid-error"></span>
+                                </div>
+                                <div class="form-outlines mb-4">
+                                    <label class="form-label" for="form2Example1">Email address <sup class="isc-red">*</sup></label>
+                                    <input type="email" id="email_txt" placeholder="Email address" class="form-control form2Example1" />
+                                    <span class="isc-red" data-span="email-error"></span>
+                                </div>
+                                <div class="btn-container">
+                                    <button type="button" id="signup_btn" class="btn btn-primary btn-block mb-4">SUBMIT</button>
+                                </div>
+                                <br />
+                                <div class="isc-button-signup signup">
+                                    <hr class="isc-line-p1">
+                                    <p>OR</p>
+                                </div>
+                                <br />
+                                <p class="isc-para signup">Already a User? <a href="#" id="signup_back_btn">LOGIN</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-outline text-left login-details" style="display:none">
+                                  <p class="heading_login"><b>Existing Customers</b>
+<p>🔑 Log in using the email address on your Valley Beverage account.</p>
+<p>🔑 Your password is your account number.
+</p>
+            <hr />
+            <p class="heading_login"><b>Need Help Logging In?</b></p>
+<p>📞 Call us at <b>803-754-2826</b></p>
+<p>📧 Email us at <b>billing@valleyspringh2o.com</b></p>
+   <hr />
+            <p class="heading_login"><b>New Customers</b></p>
+            <p>✨ Want to open a Valley Beverage account?</p>
+<p>📧 Email <b>billing@valleyspringh2o.com</b> to get started.</p>
+     </div>
+    </div>
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered isc-modal-one" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Forgot Password</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-body-contents">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <label for="isc-product-name" class="isc-products-label" id="forgotpassworddetail">
+                                    Kindly reach out to our system administrator at the email address <a style="color: #2d2dd8;" id="adminMailid" href="#"></a> in order to update your login password.</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="childAccModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered isc-modal-one" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Choose Customer</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-body-contents">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <select class="select2" id="slt_childacc">
+                                    <option>child 1</option>
+                                    <option>child 2</option>
+                                    <option>child 3</option>
+                                    <option>child 4</option>
+                                </select>
+                                <span class="isc-red1" data-span="childacc-error"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary isc-cart-button-checkout1" id="btn_childsignin">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ <div class="modal fade" id="notificationModal" tabindex="-1" role="dialog" aria-labelledby="notificationModalLabel" aria-hidden="true">
+     <div class="modal-dialog" role="document">
+         <div class="modal-content isc-barcode-modal-content">
+             <div class="modal-header">
+                 <h4 id="notify_header"></h4>
+                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
+                     <span aria-hidden="true">&times;</span>
+                 </button>
+             </div>
+             <div class="modal-body isc-barcode-modal-body">
+                 <div class="container">
+                     <div class="isc-screen-row">
+                         <p id="notify_txt">
+                         </p>
+                     </div>
+                 </div>
+             </div>
+             <div class="modal-footer">
+                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+             </div>
+         </div>
+     </div>
+ </div>
+            <footer class="footer-area gray-bg isc-site-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-12">
+                            <div class="footer-link-sec">
+                                <ul class="footer-link">
+                                    <li><a>Terms Of Service</a></li>
+                                    <li><a>Privacy Note</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-4 col-12">
+                            <div class="footer-widget">
+                                <div class="footer-widget-m-content text-center">
+                                    <div class="footer-logo">
+                                        <a>
+                                            <img src="assets/orig/naturalfoodslogo.png" class="img-logo-footer" alt="" />
+                                        </a>
+                                    </div>
+                                    <p>Copyright © Natural Foods Inc. All rights reserved.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-12">
+                            <div class="footer-widget f-right">
+                                <div class="footer-widget-r-content">
+                                    <ul>
+                                        <li><span>Phone :</span> (718) 673-0900</li>
+                                        <li><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </form>
+<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/login.js"></script><script src="assets/copy/review.js"></script><script>$(function(){NF.initHeader();});</script></body>
+</html>
