@@ -8,7 +8,7 @@ function saveAll(a){ NF.set("comments",a); }
 function file(){ var f=location.pathname.split("/").pop()||"index.html"; return f; }
 function pageKey(){ var f=file(), pid=NF.qs("productid"); return f + (pid ? "?productid="+pid : ""); }
 function pageName(){ var pk=document.body.dataset.page, P=NF.REVIEW_PAGES||{}; return (P[pk]&&P[pk].name) || document.title || file(); }
-function mine(){ var k=pageKey(); return all().filter(function(c){return c.page===k;}).sort(function(a,b){return a.ts-b.ts;}); }
+function mine(){ var k=pageKey(); return all().filter(function(c){return c.page===k&&c.selector;}).sort(function(a,b){return a.ts-b.ts;}); }
 function isUI(el){ return !!(el && el.closest && el.closest("."+UI+",#rv,#rv-btn")); }
 
 /* ---------- selector + description ---------- */
@@ -30,6 +30,7 @@ function describe(el){
   var s=snippet(el); return s ? d+' "'+s+'"' : d;
 }
 function find(c){
+  if(!c.selector) return null;
   var el=null; try{ el=document.querySelector(c.selector); }catch(e){}
   if(el) return el;
   var m=/^([a-z0-9]+)[^"]*(?:"(.*)")?$/i.exec(c.desc||""); if(!m||!m[2]) return null;
@@ -98,10 +99,24 @@ function save(text){
   var a=all(), now=Date.now();
   if(editing && editing.id){ a.forEach(function(c){ if(c.id===editing.id){ c.text=text; c.updated=now; } }); }
   else a.push({id:"cm-"+now.toString(36)+Math.random().toString(36).slice(2,6), page:pageKey(), pageName:pageName(), selector:cssSel(sel), desc:describe(sel), text:text, ts:now});
+  var tgt=sel, cid=editing&&editing.id?editing.id:a[a.length-1].id;
   saveAll(a); clearSel(); pins(); refreshLists(); NF.toast("info","Comment saved in this browser.","Saved");
+  if(NF.captureCrop && tgt) setTimeout(function(){ NF.captureCrop(cid,tgt); },350);
 }
 function remove(id){ saveAll(all().filter(function(c){return c.id!==id;})); clearSel(); pins(); refreshLists(); }
 NF.deleteComment=remove;
+/* typed note for this page, not tied to an element (selector null, no pin) */
+NF.addNote=function(text,page,name){ text=(text||"").trim(); if(!text) return false; var a=all(), now=Date.now();
+  a.push({id:"nt-"+now.toString(36)+Math.random().toString(36).slice(2,6), page:page||pageKey(), pageName:name||pageName(), selector:null, desc:"Note for the whole page", text:text, ts:now});
+  saveAll(a); refreshLists(); return true; };
+/* orange outline over element(s) while the owner hovers a drawer row */
+function hlBoxes(){ return [].slice.call(document.querySelectorAll(".nfc-hl")); }
+NF.unhighlight=function(){ hlBoxes().forEach(function(b){ b.remove(); }); NF._hlEls=null; };
+NF.highlight=function(els,scroll){ NF.unhighlight(); els=[].slice.call(els||[]).filter(function(e){ var r=e.getBoundingClientRect(); return r.width||r.height; }); if(!els.length) return 0;
+  if(scroll!==false){ var r0=els[0].getBoundingClientRect(); if(r0.top<60||r0.bottom>innerHeight-20) els[0].scrollIntoView({block:"center"}); }
+  NF._hlEls=els; els.slice(0,40).forEach(function(){ var b=document.createElement("div"); b.className=UI+" nfc-hl"; document.body.appendChild(b); }); hlLayout(); return els.length; };
+function hlLayout(){ var E=NF._hlEls; if(!E) return; var B=hlBoxes(); E.slice(0,40).forEach(function(e,i){ var r=e.getBoundingClientRect(), b=B[i]; if(!b) return; b.style.left=(r.left-4)+"px"; b.style.top=(r.top-4)+"px"; b.style.width=(r.width+8)+"px"; b.style.height=(r.height+8)+"px"; }); }
+NF.commentEl=function(id){ var c=all().filter(function(x){return x.id===id;})[0]; return c&&c.page===pageKey()?find(c):null; };
 
 /* ---------- pins ---------- */
 function pins(){
@@ -123,6 +138,7 @@ function layout(){
     p.style.display="flex"; p.style.left=Math.min(innerWidth-26,Math.max(2,r.right-11))+"px"; p.style.top=Math.max(2,r.top-11)+"px";
     var o=document.getElementById("nfc-pin-o-"+c.id);
   });
+  hlLayout();
   if(hoverEl && on) place(document.getElementById("nfc-hover"), hoverEl.getBoundingClientRect(), 2);
   positionBox();
 }
@@ -150,19 +166,24 @@ setInterval(layout,400); /* content that the page re-renders (product lists, pan
 function groups(){ var g={}, order=[]; all().sort(function(a,b){return a.ts-b.ts;}).forEach(function(c){ if(!g[c.page]){ g[c.page]=[]; order.push(c.page);} g[c.page].push(c); }); return {g:g,order:order}; }
 NF.commentsHTML=function(){
   var G=groups(), cur=pageKey(), order=G.order.slice().sort(function(a,b){ return (b===cur)-(a===cur); });
-  var h='<h4 class="nfc-list-h">Comments on page elements ('+all().length+')</h4>';
-  if(!order.length) return h+'<p class="nfc-empty">None yet. Turn on <b>Comment on page</b>, then click any part of the page.</p>';
+  var h='<h4 class="nfc-list-h">Your comments ('+all().length+')</h4>';
+  if(!order.length) return h+'<p class="nfc-empty">None yet. Turn on <b>Comment on page</b> and click any part of the page, or type a note above.</p>';
   order.forEach(function(k){
     var L=G.g[k]; h+='<div class="nfc-grp"><div class="nfc-grp-h">'+NF.esc(L[0].pageName)+(k===cur?' <span>(this page)</span>':' <span>'+NF.esc(k)+'</span>')+'</div>';
-    L.forEach(function(c,i){
-      h+='<div class="nfc-row" data-cid="'+c.id+'"><span class="nfc-num">'+(i+1)+'</span><div class="nfc-body"><div class="nfc-txt">'+NF.esc(c.text)+'</div><div class="nfc-desc">'+NF.esc(c.desc)+'</div>'+
-         '<div class="nfc-acts">'+(k===cur?'<a href="#" data-cshow="'+c.id+'">Show</a>':'<a href="'+NF.esc(k)+(k.indexOf("?")<0?"?":"&")+'nfc='+c.id+'">Open page</a>')+' · <a href="#" data-cdel="'+c.id+'">Delete</a></div></div></div>';
+    var pinN=0; L.forEach(function(c){ if(c.selector){ pinN++; c._n=pinN; } });
+    L.forEach(function(c,i){ i=(c._n||0)-1;
+      var note=!c.selector, here=k===cur;
+      h+='<div class="nfc-row'+(note?' is-note':'')+'" data-cid="'+c.id+'" data-here="'+(here?1:0)+'"'+(here||note?'':' title="On another page. Click Open page to go there and see it outlined."')+'><span class="nfc-num">'+(note?'&#9998;':(i+1))+'</span><div class="nfc-body"><div class="nfc-txt">'+NF.esc(c.text)+'</div><div class="nfc-desc">'+NF.esc(c.desc)+'</div>'+
+         '<div class="nfc-acts">'+(note?(here?'':'<a href="'+NF.esc(k)+'">Open page</a> · '):(here?'<a href="#" data-cshow="'+c.id+'">Show</a> · ':'<a href="'+NF.esc(k)+(k.indexOf("?")<0?"?":"&")+'nfc='+c.id+'">Open page</a> · '))+'<a href="#" data-cdel="'+c.id+'">Delete</a></div></div></div>';
     });
     h+='</div>';
   });
   return h;
 };
 NF.bindCommentList=function(root){
+  root.addEventListener("mouseover",function(e){ var row=e.target.closest(".nfc-row"); if(!row||row===root._hov) return; root._hov=row;
+    if(row.dataset.here!=="1"){ NF.unhighlight(); return; } var el=NF.commentEl(row.dataset.cid); if(el) NF.highlight([el]); else NF.unhighlight(); });
+  root.addEventListener("mouseleave",function(){ root._hov=null; NF.unhighlight(); });
   root.addEventListener("click",function(e){
     var s=e.target.closest("[data-cshow]"), d=e.target.closest("[data-cdel]");
     if(s){ e.preventDefault(); showComment(s.dataset.cshow); }

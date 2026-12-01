@@ -50,14 +50,6 @@ NF.toast = function(type,msg,title){
   t.querySelector("button").onclick=kill; setTimeout(kill,2000);
 };
 
-/* delivery date per the posted rule (2:30 PM cutoff; Monday needs Friday 2:30 PM; no Sunday delivery) */
-NF.nextDelivery = function(now){
-  now=now||new Date(); var d=new Date(now), cut=new Date(now); cut.setHours(14,30,0,0);
-  var day=now.getDay(), add;
-  if(day===6||day===0) add=day===6?3:2; else if(day===5) add=now<cut?1:4; else add=now<cut?1:2;
-  d.setDate(d.getDate()+add); d.setHours(0,0,0,0);
-  return {date:d, cutoff:cut, beforeCutoff: now<cut && day!==6 && day!==0};
-};
 NF.fmtDate = function(d){ d=new Date(d); return ("0"+(d.getMonth()+1)).slice(-2)+"/"+("0"+d.getDate()).slice(-2)+"/"+d.getFullYear(); };
 NF.fmtTrack = function(s){ var d=new Date(s), days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var h=d.getHours(), m=("0"+d.getMinutes()).slice(-2), ap=h>=12?"pm":"am"; h=h%12||12;

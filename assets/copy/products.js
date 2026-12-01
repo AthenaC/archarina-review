@@ -23,7 +23,8 @@ function actions(p){
     '<a href="#" class="quantity__minus minus" data-pid="'+p.id+'" aria-label="Decrease quantity"><span>-</span></a>'+
     '<label class="sr-only" for="qty-cart-'+p.id+'">Quantity</label><input id="qty-cart-'+p.id+'" name="quantity" maxlength="3" type="text" class="quantity__input input isc-card-qty-input" data-pid="'+p.id+'" value="'+c[p.id]+'" aria-label="Quantity">'+
     '<a href="#" class="quantity__plus plus" data-pid="'+p.id+'" aria-label="Increase quantity"><span>+</span></a></div></div>';
-  return '<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn Add_cart" data-id="'+p.id+'" aria-label="Add to cart">Add to cart</button></div>';
+  var q=(NF.sugOn&&NF.sugOn("card-qty")&&!$("#homepage_productlist").hasClass("isc-product-table"))?'<div class="sg-cardqty">Qty <input type="number" min="1" value="1" class="sg-qty" aria-label="Quantity"></div>':'';
+  return q+'<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn Add_cart" data-id="'+p.id+'" aria-label="Add to cart">Add to cart</button></div>';
 }
 function render(){
   var all=list(), n=all.length, pages=Math.max(1,Math.ceil(n/st.size)); if(st.page>pages) st.page=pages;
@@ -58,12 +59,14 @@ function sidebar(){
   $("#category-list").html(s);
   var c=""; NF.CATEGORIES.forEach(function(x){ c+='<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(NF.qs("CategoryId")===x.id?' active':'')+'" title="'+NF.esc(x.name)+'" data-categoryid="'+x.id+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'" alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; });
   $("#homepage_categories").html(c);
+  /* suggestion preview: highlight the current special category (the live page never manages to) */
+  if(NF.sugOn&&NF.sugOn("cat-active")){ var cur=all?"All":spl; if(cur) $('#category-list li[data-splcat="'+cur+'"]').addClass("active"); }
 }
 $(function(){
   if(!NF.requireLogin()) return;
   $("#orderInfoBanner").addClass("is-visible");
   $("#searchproducts_txt").val(st.q); sidebar(); render();
-  $(document).on("nf:cart",render);
+  $(document).on("nf:cart",render); $(document).on("nf:suggest",function(){ sidebar(); render(); });
   /* sidebar open/close (the page's own inline script) */
   function openSB(){ $("#isc-side-bar-close").hide(); $("#isc-side-bar-open").show(); $(".shop-product-wrapper").removeClass("isc-product-cont"); $(".shop-sidebar").removeClass("isc-side-bar-hide"); }
   function closeSB(){ $("#isc-side-bar-close").show(); $("#isc-side-bar-open").hide(); $(".shop-sidebar").addClass("isc-side-bar-hide"); $(".shop-product-wrapper").addClass("isc-product-cont"); }
@@ -79,7 +82,7 @@ $(function(){
   $("#searchproducts_btn").on("click",go); $("#searchproducts_txt").on("keyup",function(e){ if(e.key==="Enter") go(); });
   $(document).on("click",".categories_lst",function(){ history.replaceState(null,"","products.html?CategoryId="+this.dataset.categoryid); $(".categories_lst").removeClass("active"); $(this).addClass("active"); $("#category-list li").removeClass("active"); st.page=1; render(); });
   $(document).on("click",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if($(e.target).closest(".Add_cart,.isc-pl-wish,.isc-pl-actions,.isc-qty-stepper").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; location.href=this.dataset.prodRedirect; });
-  $(document).on("click",".Add_cart",function(e){ e.stopPropagation(); NF.addToCart(this.dataset.id,1); });
+  $(document).on("click",".Add_cart",function(e){ e.stopPropagation(); var sq=$(this).closest(".isc-pl-card").find(".sg-qty"); NF.addToCart(this.dataset.id, sq.length?Math.max(1,parseInt(sq.val(),10)||1):1); });
   $(document).on("click",".isc-pl-wish",function(e){ e.stopPropagation(); var on=NF.toggleWish(this.dataset.id); $(this).toggleClass("is-on",on); NF.toast("success",on?"Product added to wishlist":"Product removed from wishlist","Success"); });
   $(document).on("click",".isc-qty-stepper .plus,.isc-qty-stepper .minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.pid,c=NF.cart(),q=(c[id]||0)+($(this).hasClass("plus")?1:-1); if(q<=0){ delete c[id]; NF.toast("success","Product removed from cart","Success"); } else c[id]=q; NF.setCart(c); });
   $(document).on("change",".isc-card-qty-input",function(){ var c=NF.cart(),q=parseInt(this.value,10)||0; if(q<=0) delete c[this.dataset.pid]; else c[this.dataset.pid]=q; NF.setCart(c); });

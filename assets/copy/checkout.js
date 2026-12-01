@@ -10,23 +10,22 @@ function render(){
       '<input name="quantity" maxlength="3" type="text" class="quantity__input input1" data-pid="'+id+'" value="'+q+'"><a href="#" class="quantity__plus plus1" data-pid="'+id+'"><span>+</span></a></div></div></div></div></li>'; });
   if(!h) h="<p>Your Cart is Empty!</p>";
   $("#OrderSummary").html(h);
+  var off=!Object.keys(c).length&&NF.sugOn&&NF.sugOn("cart-empty"); $("#ProceedToBuy_btn").toggleClass("sg-disabled",!!off).prop("disabled",!!off);
   $("#Total_ProductPrice").text("$ "+NF.fmt(total)); $("#discount-div").hide();
   $("#taxamount").text("$ "+NF.fmt(0)); $("#Deposit_Amount").text("$ "+NF.fmt(0)); /* as rendered on the live page: zero tax and zero deposit lines show, discount hidden */ $("#Grand_Total").text("$ "+NF.fmt(total));
 }
 $(function(){
   if(!NF.get("auth")) return;
-  render(); $(document).on("nf:cart",render);
+  render(); $(document).on("nf:cart nf:suggest",render);
   $(".Checkout1_Backbtn").on("click",function(e){ e.preventDefault(); history.length>1?history.back():location.href="products.html?splProd=All"; });
   $(document).on("click",".plus1,.minus1",function(e){ e.preventDefault(); var id=this.dataset.pid,c=NF.cart(); c[id]=Math.max(1,(c[id]||1)+($(this).hasClass("plus1")?1:-1)); NF.setCart(c); });
   $(document).on("change",".input1",function(){ var c=NF.cart(); c[this.dataset.pid]=Math.max(1,parseInt(this.value,10)||1); NF.setCart(c); });
   $(document).on("click",".isc-order-close",function(){ var c=NF.cart(); delete c[this.dataset.remove1]; NF.setCart(c); NF.toast("success","Product removed from cart","Success"); });
   /* copied bug: the button stays active with an empty cart. The real one goes on to CheckoutInformation.aspx (not captured). */
   $("#ProceedToBuy_btn").on("click",function(e){ e.preventDefault(); var c=NF.cart(), ids=Object.keys(c);
+    if($(this).prop("disabled")) return;
     if(!ids.length){ NF.toast("error","Your Cart is Empty!","Error"); return; }
-    var o=NF.orders(), now=new Date(), d=NF.nextDelivery(now), id=String(900150+o.length);
-    o.push({presale:id, orderDate:now.toISOString().slice(0,10), deliveryDate:d.date.toISOString().slice(0,10), status:"Order Placed",
-      lines:ids.map(function(k){ return [k,c[k],NF.byId(k).price]; }), track:[[now.toISOString().slice(0,16)]]});
-    NF.set("orders",o); NF.setCart({}); NF.toast("success","Sample order #"+id+" placed. Nothing was sent.","Success");
-    setTimeout(function(){ location.href="orders.html"; },1200); });
+    /* the next step (CheckoutInformation.aspx) isn't in the capture, so the copy stops here and places nothing */
+    NF.toast("info","The next checkout step wasn't captured, so this copy stops here. Nothing was ordered.","Proceed To Buy"); });
 });
 })();
