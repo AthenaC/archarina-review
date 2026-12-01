@@ -76,6 +76,21 @@ NF.review = function(){
   d.querySelector("#rvMD").onclick=NF.exportMD; d.querySelector("#rvCSV").onclick=NF.exportCSV; d.querySelector("#rvJSON").onclick=NF.exportJSON;
   d.querySelector("#rvCmToggle").onclick=function(){ if(NF.commentMode) NF.commentMode(this.getAttribute("aria-pressed")!=="true"); };
   if(NF.qs("feedback")==="open") d.classList.add("open");
+  /* close on a click/tap outside the drawer or on Esc. The closing gesture is swallowed (capture phase) so it doesn't
+     also press whatever is underneath. The tab, comment boxes, pins and outlines count as inside. */
+  var swallow=false, swT=0;
+  function inside(t){ return !!(t&&t.closest&&t.closest("#rv,#rv-btn,.nfc-ui,#toast-container")); }
+  function close(){ d.classList.remove("open"); NF.unhighlight&&NF.unhighlight(); }
+  function startGesture(e){ if(!d.classList.contains("open")||inside(e.target)) return;
+    close(); swallow=true; clearTimeout(swT); swT=setTimeout(function(){ swallow=false; },700);
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+  function eat(e){ if(!swallow) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if(e.type==="click"){ swallow=false; clearTimeout(swT); } }
+  window.addEventListener("pointerdown",startGesture,true);
+  window.addEventListener("touchstart",function(e){ if(swallow) eat(e); else startGesture(e); },{capture:true,passive:false});
+  window.addEventListener("mousedown",function(e){ if(swallow) eat(e); else startGesture(e); },true);
+  ["pointerup","mouseup","touchend","click","dblclick","contextmenu"].forEach(function(t){ window.addEventListener(t,eat,t.indexOf("touch")===0?{capture:true,passive:false}:true); });
+  window.addEventListener("keydown",function(e){ if(e.key==="Escape"&&d.classList.contains("open")){ close(); e.stopPropagation(); } },true);
+  NF.closeFeedback=close;
 };
 NF.submitStatus=function(opened, cut, stem){
   var box=document.getElementById("rvSubmitted"); if(!box){ box=document.createElement("div"); box.id="rvSubmitted"; var b=document.querySelector("#rv .body")||document.getElementById("all"); if(!b) return; b.insertBefore(box,b.firstChild); }
