@@ -29,7 +29,7 @@ function showConfirm(order){
   $("#nfCheckoutMain").html('<div class="nf-card nf-confirm"><h2>Order Confirmation</h2><p>Thank you. Your wholesale order is in.</p><p class="nf-order-no">Order #'+NF.esc(order.presale)+'</p>'+
     "<p>Expected delivery: <strong>"+NF.fmtDate(order.deliveryDate+"T12:00")+"</strong></p>"+
     "<p>Order Total: <strong>$"+NF.fmt(NF.orderTotal(order))+"</strong></p>"+
-    '<p><a class="nf-btn nf-btn-primary" href="account.html#orders">View Previous Orders</a> <a class="nf-btn nf-btn-outline" href="products.html?splProd=All">Continue shopping</a></p></div>');
+    '<p><a class="nf-btn nf-btn-primary" href="account.html#orders">Reorder</a> <a class="nf-btn nf-btn-outline" href="products.html?splProd=All">Continue shopping</a></p></div>');
 }
 $(function(){
   if(!NF.requireLogin()) return;

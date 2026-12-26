@@ -110,6 +110,9 @@ body.nf-ux{background:#f6f8fb}
 .nf-orders-table button.nf-order-link:hover{color:#083d6b;text-decoration:underline}
 .nf-orders-table button.nf-order-link:focus{outline:none}
 .nf-orders-table button.nf-order-link:focus-visible{outline:2px solid #0b5f9a;outline-offset:2px;border-radius:2px}
+.nf-orders-table tbody tr.nf-order-row{cursor:pointer}
+.nf-orders-table tbody tr.nf-order-row:hover td{background:#f3f8fd}
+.nf-orders-table tbody tr.nf-order-row:hover button.nf-order-link{color:#083d6b}
 .nf-order-actions{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
 .nf-order-actions button{white-space:nowrap;flex:0 0 auto}
 .nf-order-actions button{border:1px solid #c5d7ea;background:#fff;color:#0f3c7a;border-radius:4px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
@@ -256,6 +259,8 @@ html[data-theme="dark"] .nf-page-lead,html[data-theme="dark"] .nf-orders-hint{co
 html[data-theme="dark"] .nf-orders-table button.nf-order-link{color:#7cbcf5}
 html[data-theme="dark"] .nf-orders-table button.nf-order-link:hover{color:#b7dcff}
 html[data-theme="dark"] .nf-orders-table button.nf-order-link:focus-visible{outline-color:#7cbcf5}
+html[data-theme="dark"] .nf-orders-table tbody tr.nf-order-row:hover td{background:#252a32;color:#e8eaed}
+html[data-theme="dark"] .nf-orders-table tbody tr.nf-order-row:hover button.nf-order-link{color:#b7dcff}
 html[data-theme="dark"] .nf-order-actions button{background:#252a32;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-order-actions button.pri{background:#1589ee;border-color:#1589ee;color:#fff}
 html[data-theme="dark"] .nf-order-actions button.danger{color:#ff8787;border-color:#5a3030}

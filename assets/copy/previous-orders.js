@@ -24,7 +24,7 @@ function row(o, undelivered){
   var extra=openId===String(o.presale)?'<tr class="nf-detail-row"><td colspan="5">'+detailHtml(o)+"</td></tr>":"";
   var open=openId===String(o.presale);
   var orderLink='<button type="button" class="nf-order-link" data-details="'+NF.esc(o.presale)+'" aria-expanded="'+(open?"true":"false")+'" aria-label="Details for order '+NF.esc(o.presale)+'">'+NF.esc(o.presale)+"</button>";
-  return "<tr><td>"+orderLink+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
+  return '<tr class="nf-order-row" data-order="'+NF.esc(o.presale)+'"><td>'+orderLink+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
 }
 function table(list, undelivered){
   var none='<tr><td colspan="5" style="text-align:center">No orders</td></tr>';
@@ -39,6 +39,9 @@ function render(){
   var del=all.filter(function(o){ return statusOf(o)==="Delivered"; });
   $("#nfUndelivered").html(table(und, true));
   $("#nfDelivered").html(table(del, false));
+}
+function toggleDetails(id){
+  id=String(id); openId=openId===id?null:id; render();
 }
 function reorder(id){
   var o=find(id); if(!o) return;
@@ -56,14 +59,25 @@ $(function(){
   }
   if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
   $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
-  $(document).on("click","[data-details]",function(){ var id=String(this.dataset.details); openId=openId===id?null:id; render(); });
-  $(document).on("click","[data-reorder]",function(){ reorder(this.dataset.reorder); });
-  $(document).on("click","[data-cancel]",function(){
+  $(document).on("click","[data-details]",function(e){
+    e.stopImmediatePropagation();
+    toggleDetails(this.dataset.details);
+  });
+  $(document).on("click",".nf-order-row",function(e){
+    if($(e.target).closest("button, a, input, select, textarea, label, [data-reorder], [data-cancel], [data-details]").length) return;
+    toggleDetails(this.dataset.order);
+  });
+  $(document).on("click","[data-reorder]",function(e){
+    e.stopImmediatePropagation();
+    reorder(this.dataset.reorder);
+  });
+  $(document).on("click","[data-cancel]",function(e){
+    e.stopImmediatePropagation();
     var id=this.dataset.cancel, o=find(id); if(!o) return;
     if(!window.confirm("Cancel order "+id+"? This cannot be undone in the review copy.")) return;
     var list=NF.orders().map(function(x){ if(String(x.presale)===String(id)) x.status="Cancelled"; return x; });
     NF.saveOrders(list); openId=null; render();
-    NF.toast("success","Order "+id+" cancelled","Previous Orders");
+    NF.toast("success","Order "+id+" cancelled","Reorder");
   });
 });
 })();
