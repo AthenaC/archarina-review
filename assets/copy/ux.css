@@ -97,6 +97,8 @@ body.nf-ux{background:#f6f8fb}
 .nf-mobile-cats{display:none}
 
 @media (min-width:992px){
+  .header-sidebar.mobile-hide-sidebar,
+  .header-search-cart > .header-sidebar{display:none!important}
   .nf-ux .shop-page-wrapper .container-fluid,
   .nf-layout{
     display:grid!important;

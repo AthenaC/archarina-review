@@ -27,6 +27,14 @@ function navHtml(){
 }
 function applyNav(){
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
+  document.querySelectorAll("#SideBar").forEach(function(menu){
+    if(menu.querySelector('a[href="account.html"]')) return;
+    var logout=menu.querySelector(".Signout_Header_Btn");
+    var item=document.createElement("li");
+    item.className="myprofile_btn";
+    item.innerHTML='<a href="account.html"><i class="fa fa-user"></i> My Profile</a>';
+    if(logout) menu.insertBefore(item, logout); else menu.appendChild(item);
+  });
   var list=document.getElementById("navigation_list"); if(list) list.innerHTML=navHtml();
   if(!document.getElementById("nfMobileNav")){
     var bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
