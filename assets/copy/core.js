@@ -141,9 +141,6 @@ NF.initHeader = function(){
   $(document).on("click","#ClearAllCartitems_btn",function(){ if(!NF.cartCount()){ NF.toast("error","Your Cart is Empty!","Error"); return; } NF.setCart({}); });
   $("#Checkout_btn").attr("href","checkout.html").on("click",function(e){ if(!NF.cartCount()){ e.preventDefault(); NF.toast("error","Your Cart is Empty!","Error"); } });
   if(NF.initUx) NF.initUx();
-  /* scanner: the device picker only shows once a camera is found */
-  $(".camera-dropdown-area").hide();
-  $(document).on("click","#scanproduct",function(){ $("#scaninfo").text("Camera scanning is turned off in this review copy."); });
   /* footer links do nothing on the real site either */
   $(".footer-link a").attr("href","#").on("click",function(e){ e.preventDefault(); });
 };
