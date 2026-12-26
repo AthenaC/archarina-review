@@ -44,6 +44,13 @@ function applyNav(){
   var side=document.querySelector("#largeModal .isc-sidebar-new ul");
   if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="account.html#orders">Reorder</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
   document.querySelectorAll('a[href="orders.html"], a[href="previous-orders.html"]').forEach(function(a){ a.setAttribute("href","account.html#orders"); });
+  document.querySelectorAll('a[href="account.html#orders"]').forEach(function(a){
+    var label=(a.textContent||"").replace(/\s+/g," ").trim();
+    if(!/^(Orders|Previous Orders|Reorder)$/i.test(label)) return;
+    var icon=a.querySelector("i");
+    if(icon) a.innerHTML=icon.outerHTML+"Reorder ";
+    else a.textContent="Reorder";
+  });
   document.querySelectorAll('#ProductGuide_Icon, a[href="product-guide.html"]').forEach(function(el){ el.remove(); });
   document.querySelectorAll('a[href="wishlist.html"], .wishlist_btn, .isc-pl-wish, #Wishlist_btn, .Addcart_Wishlist').forEach(function(el){
     var li=el.closest("li"); if(li && /wishlist/i.test(li.textContent||"")) li.remove(); else el.remove();
