@@ -125,7 +125,7 @@ NF.initHeader = function(){
     applyTheme(r.getAttribute("data-theme")==="dark"?"light":"dark"); });
   /* signed-in header state, as the original's Master.js sets it */
   $(".myprofile_btn,.orders_btn,.mainsignout_btn").show(); $(".wishlist_btn,.mainsignin_btn,.admin_btn").hide();
-  $("#ProductGuide_Icon").hide(); $(".ChangePassword_Btn").hide(); $("#switchuser").hide();
+  $("#ProductGuide_Icon").remove(); $(".ChangePassword_Btn").hide(); $("#switchuser").hide();
   /* user dropdown */
   $("#User_Icon").on("click",function(e){ e.preventDefault(); $("#LoggedInUser").text(NF.CUSTOMER.store); $(".isc-logout-dropdown").toggleClass("isc-logout-dropdown-show"); });
   $(document).on("mouseup",function(e){ var $m=$(".isc-logout-dropdown"); if(!$m.is(e.target)&&$m.has(e.target).length===0&&!$(e.target).closest("#User_Icon").length) $m.removeClass("isc-logout-dropdown-show");

@@ -1,7 +1,7 @@
 /* Shared wholesale buyer chrome: nav, category rail, live cart sidebar, mobile cart. */
 (function(){
 var NF=window.NF; if(!NF) return;
-var UX_PAGES={products:1,product:1,guide:1,previous:1,checkout:1,cart:1,wishlist:1,orders:1,account:1,contact:1,review:1};
+var UX_PAGES={products:1,product:1,previous:1,checkout:1,cart:1,wishlist:1,orders:1,account:1,contact:1,review:1};
 function page(){ return document.documentElement.getAttribute("data-copy-page")||""; }
 function file(){ return (location.pathname.split("/").pop()||"products.html"); }
 function money(n){ return "$"+NF.fmt(n); }
@@ -22,7 +22,7 @@ function navHtml(){
     if(href.indexOf("checkout")===0 && (f==="checkout.html"||f==="cart.html")) on=false;
     return '<li class="'+(util?"nf-nav-util":"nf-nav-core")+(on?" is-active":"")+'"><a href="'+href+'">'+label+"</a></li>";
   }
-  return item("products.html?splProd=All","Products")+item("product-guide.html","Product Guide")+item("previous-orders.html","Previous Orders")+
+  return item("products.html?splProd=All","Products")+item("previous-orders.html","Previous Orders")+
     item("contact.html","Contact Us",1);
 }
 function applyNav(){
@@ -38,11 +38,12 @@ function applyNav(){
   var list=document.getElementById("navigation_list"); if(list) list.innerHTML=navHtml();
   if(!document.getElementById("nfMobileNav")){
     var bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
-    bar.innerHTML='<a href="products.html?splProd=All">Products</a><a href="product-guide.html">Product Guide</a><a href="previous-orders.html">Previous Orders</a>';
+    bar.innerHTML='<a href="products.html?splProd=All">Products</a><a href="previous-orders.html">Previous Orders</a><a href="contact.html">Contact Us</a>';
     var hs=document.querySelector(".header-space"); if(hs) hs.insertAdjacentElement("afterend", bar); else document.body.insertBefore(bar, document.body.firstChild);
   }
   var side=document.querySelector("#largeModal .isc-sidebar-new ul");
-  if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="previous-orders.html">Previous Orders</a></li><li><a href="product-guide.html">Product Guide</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
+  if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="previous-orders.html">Previous Orders</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
+  document.querySelectorAll('#ProductGuide_Icon, a[href="product-guide.html"]').forEach(function(el){ el.remove(); });
   document.querySelectorAll('a[href="wishlist.html"], .wishlist_btn, .isc-pl-wish, #Wishlist_btn, .Addcart_Wishlist').forEach(function(el){
     var li=el.closest("li"); if(li && /wishlist/i.test(li.textContent||"")) li.remove(); else el.remove();
   });
@@ -152,7 +153,7 @@ NF.mountBuyerPage = function(opts){
 NF.initUx = function(){
   if(!NF.get("auth")) return;
   if(file()==="orders.html"){ location.replace("previous-orders.html"); return; }
-  if(!UX_PAGES[page()] && file()!=="product-guide.html" && file()!=="previous-orders.html" && file()!=="checkout.html") return;
+  if(!UX_PAGES[page()] && file()!=="previous-orders.html" && file()!=="checkout.html") return;
   document.body.classList.add("nf-ux");
   applyNav();
   if(page()==="products") wrapExisting();

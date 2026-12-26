@@ -163,8 +163,6 @@ NF.categorySortKey=function(p){
 };
 NF.SEED_WISH = ["1018", "1017", "1120"];
 NF.CUSTOMER = {store:"NJ NEW ERA", phone:"-", address:"259 PARK AVE, PATERSON, NJ - 07501"};
-/* Frequently ordered wholesale SKUs for the Product Guide quick-order table. */
-NF.GUIDE_IDS = ["1018","1017","1016","1015","1022","44","43","45","47","46","48","1135","1136","1170","1175","1174","1171","36","64","18"];
 /* lines: [productid, qty, price per unit, name]. Sample wholesale orders for the review copy. */
 NF.SEED_ORDERS = [
   {presale:"156801", orderDate:"2026-12-24", deliveryDate:"2026-12-28", status:"Undelivered",
