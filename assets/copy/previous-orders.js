@@ -46,8 +46,6 @@ function toggleDetails(id){
 function reorder(id){
   var o=find(id); if(!o) return;
   NF.replaceCart(o.lines);
-  if(NF.banner) NF.banner("Order "+o.presale+" loaded into the cart. Adjust quantities or proceed to checkout.");
-  NF.toast("success","Order "+o.presale+" added to cart","Reorder");
 }
 $(function(){
   if(!NF.requireLogin()) return;
@@ -77,7 +75,6 @@ $(function(){
     if(!window.confirm("Cancel order "+id+"? This cannot be undone in the review copy.")) return;
     var list=NF.orders().map(function(x){ if(String(x.presale)===String(id)) x.status="Cancelled"; return x; });
     NF.saveOrders(list); openId=null; render();
-    NF.toast("success","Order "+id+" cancelled","Reorder");
   });
 });
 })();

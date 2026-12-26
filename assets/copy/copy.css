@@ -4,33 +4,55 @@
 .nf-page h3{font-size:16px;margin:0 0 8px}
 .nf-disabled{opacity:.5;cursor:not-allowed!important}
 .isc-no-products{padding:30px;color:#777}
-/* Brand categories + Sunshine Farms subcategory pills */
+/* Brand categories + Sunshine Farms sidebar subcategories */
 #homepage_categories{text-transform:none}
 #homepage_categories label.categories_lst,
-#homepage_categories label.categories_lst .cat-name{
+#homepage_categories label.categories_lst .cat-name,
+.nf-cats .categories_lst,
+.nf-cats .categories_lst .cat-name{
   white-space:normal!important;
   overflow:visible!important;
   text-overflow:unset!important;
   -webkit-line-clamp:unset;
 }
-#homepage_categories .categories_lst.is-parent{color:#1589ee}
+#homepage_categories .categories_lst,
+#homepage_categories .categories_lst .cat-name{color:#0f3c7a;font-weight:600;text-transform:uppercase}
+#homepage_categories .categories_lst.active,
+#homepage_categories .categories_lst.active .cat-name{color:#1589ee}
+#homepage_categories .categories_lst.is-parent,
+#homepage_categories .categories_lst.is-parent .cat-name{color:#1589ee}
 #homepage_categories .nf-side-subs{margin:0 0 8px 12px;padding:0 0 2px 10px;border-left:2px solid #d6e6f7}
 #homepage_categories .nf-side-sub{margin:2px 0!important;padding:5px 8px!important;font-size:inherit;font-weight:600}
-.nf-brand-subs{margin:0 0 14px;padding:10px 12px;background:#f7fbff;border:1px solid #d6e6f7;border-radius:8px}
-.nf-brand-subs[hidden]{display:none!important}
-.nf-brand-subs-label{font-size:12px;font-weight:700;color:#0f3c7a;margin:0 0 8px;letter-spacing:.02em}
-.nf-brand-pills{display:flex;flex-wrap:wrap;gap:8px}
-.nf-brand-pill{appearance:none;border:1px solid #c5d7ea;background:#fff;color:#0f3c7a;border-radius:16px;padding:6px 12px;font:600 12.5px/1.3 "Open Sans",Arial,sans-serif;cursor:pointer;min-height:34px}
-.nf-brand-pill:hover,.nf-brand-pill:focus{border-color:#1589ee;color:#1589ee;outline:none}
-.nf-brand-pill.is-active{background:#1589ee;border-color:#1589ee;color:#fff}
+.isc-products .shop-sidebar .sidebar-title,
+.isc-product-360 .shop-detailsidebar .sidebar-title{
+  color:#0f3c7a!important;font-weight:700;text-transform:uppercase;border-bottom:2px solid #dedede;
+}
+.isc-products .shop-sidebar .special-category-link,
+.isc-product-360 .shop-detailsidebar .special-category-link{
+  display:flex;align-items:center;gap:10px;color:#0f3c7a;text-decoration:none;
+  padding:8px 4px 8px 8px;font-size:14px;font-weight:600;
+}
+.isc-products .shop-sidebar .special-category-link .category-icon,
+.isc-product-360 .shop-detailsidebar .special-category-link .category-icon{
+  width:24px;font-size:20px;text-align:center;color:#0f3c7a;
+}
+.isc-products .shop-sidebar #category-list li.active > a,
+.isc-products .shop-sidebar .special-category-link:hover,
+.isc-product-360 .shop-detailsidebar .special-category-link:hover{
+  color:#0f3c7a;background:#f3f6f9;border-left:3px solid #0f3c7a;border-radius:4px;
+}
+.isc-products .shop-sidebar .sidebar-search form input{
+  background:#f1f1f1;border:0;border-radius:0;color:#8e8d8d;
+}
 html[data-theme="dark"] #homepage_categories .nf-side-subs{border-left-color:#3a4a5c}
-html[data-theme="dark"] .nf-brand-subs{background:#1c2430;border-color:#3a4a5c}
-html[data-theme="dark"] .nf-brand-subs-label{color:#e8eaed}
-html[data-theme="dark"] .nf-brand-pill{background:#121417;border-color:#3a4a5c;color:#e8eaed}
-html[data-theme="dark"] .nf-brand-pill.is-active{background:#1589ee;border-color:#1589ee;color:#fff}
+html[data-theme="dark"] #homepage_categories .categories_lst,
+html[data-theme="dark"] #homepage_categories .categories_lst .cat-name,
+html[data-theme="dark"] .isc-products .shop-sidebar .sidebar-title,
+html[data-theme="dark"] .isc-products .shop-sidebar .special-category-link,
+html[data-theme="dark"] .isc-products .shop-sidebar .special-category-link .category-icon{color:#e8eaed}
+html[data-theme="dark"] .isc-products .shop-sidebar #category-list li.active > a,
+html[data-theme="dark"] .isc-products .shop-sidebar .special-category-link:hover{background:#252a32;border-left-color:#4da3ff}
 @media (max-width:991px){
-  .nf-brand-subs{margin:0 0 12px;padding:8px 10px}
-  .nf-brand-pill{min-height:38px;padding:8px 12px;font-size:13px}
   #homepage_categories .nf-side-sub,
   #homepage_categories .nf-side-sub .cat-name{font-size:inherit}
 }
@@ -131,10 +153,6 @@ html.sg-order-labels #placedorderlist_tbl td i.fa-eye:after,html.sg-order-labels
 html.sg-order-labels #placedorderlist_tbl td i.fa-truck:after,html.sg-order-labels #completedorderlist_tbl td i.fa-truck:after{content:" Track";font-family:"Open Sans",Arial,sans-serif;font-size:12px}
 html.sg-product-dark[data-theme="dark"] .product-categories{background:#1c1f25!important;color:#e8eaed}
 html.sg-product-dark[data-theme="dark"] .product-categories a,html.sg-product-dark[data-theme="dark"] .product-categories li{color:#e8eaed!important}
-.sg-hsearch{display:inline-flex;align-items:center;margin-left:18px;vertical-align:middle;position:relative;top:12px}
-.sg-hsearch input{width:200px;height:30px;border:1px solid #ddd;border-radius:15px 0 0 15px;padding:0 12px;font-size:12px;background:#f7f7f7;color:#333}
-.sg-hsearch button{height:30px;width:36px;border:1px solid #ddd;border-left:0;border-radius:0 15px 15px 0;background:#efefef;color:#1589ee;font-size:16px;line-height:28px}
-html[data-theme="dark"] .sg-hsearch input{background:#1c1f25;border-color:#3a3f48;color:#e8eaed}html[data-theme="dark"] .sg-hsearch button{background:#2a2e36;border-color:#3a3f48}
 .sg-pw{position:relative}.sg-pw input{padding-right:40px}
 #sg-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#888;font-size:15px;padding:4px 6px;cursor:pointer}
 .sg-cardqty{display:flex;gap:6px;margin-bottom:6px;align-items:center;font-size:11px;color:#666}.sg-cardqty input{width:56px;height:26px;border:1px solid #ddd;border-radius:4px;text-align:center;font-size:12px}

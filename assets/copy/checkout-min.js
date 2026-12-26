@@ -35,31 +35,43 @@ $(function(){
   if(!NF.requireLogin()) return;
   NF.initHeader();
   var page=document.documentElement.getAttribute("data-copy-page");
+  function notesBox(){ return $("#nfOrderNotes"); }
+  function loadNotes(){ notesBox().val(NF.get("orderNotes","")||""); }
+  function saveNotes(){ NF.set("orderNotes", (notesBox().val()||"").trim()); }
   if(page==="cart"){
     renderCartPage(); $(document).on("nf:cart", renderCartPage);
+    loadNotes();
+    notesBox().on("input change", saveNotes);
+    $("#nfCartCheckout").on("click", saveNotes);
     return;
   }
   var next=NF.nextDeliveryDate();
   $("#nfDeliveryDate").attr("min", NF.isoDate(next)).val(NF.isoDate(next));
   renderCheckout();
   $(document).on("nf:cart", renderCheckout);
-  $("#nfNotesToggle").on("click", function(){ $("#nfNotesWrap").toggle(); });
+  loadNotes();
+  notesBox().on("input change", saveNotes);
   $("#nfComplete").on("click", function(){
-    var d=lines(); if(!d.rows.length){ NF.toast("error","Your Cart is Empty!","Error"); return; }
+    saveNotes();
+    var d=lines(); if(!d.rows.length) return;
     var date=$("#nfDeliveryDate").val();
-    if(!NF.isValidDelivery(date)){ NF.toast("error","Choose a valid delivery date. Orders need the 2:30 PM next-day cutoff, and Friday 2:30 PM for Monday delivery.","Delivery Date"); return; }
+    var err=$("#nfDateError");
+    if(!NF.isValidDelivery(date)){
+      if(err.length){ err.text("Choose a valid delivery date. Orders need the 2:30 PM next-day cutoff, and Friday 2:30 PM for Monday delivery.").prop("hidden", false); }
+      return;
+    }
+    if(err.length) err.prop("hidden", true).text("");
     var order={
       presale:NF.nextOrderNumber(),
       orderDate:NF.isoDate(new Date()),
       deliveryDate:date,
       status:"Undelivered",
-      notes:($("#nfOrderNotes").val()||"").trim(),
+      notes:(NF.get("orderNotes","")||($("#nfOrderNotes").val()||"")).trim(),
       lines:d.rows.map(function(r){ return [r.p.id, r.q, r.p.price, NF.formatName(r.p.name)]; })
     };
     var list=NF.orders().slice(); list.push(order); NF.saveOrders(list);
     NF.setCart({});
     showConfirm(order);
-    if(NF.banner) NF.banner("Order #"+order.presale+" placed.");
   });
 });
 })();

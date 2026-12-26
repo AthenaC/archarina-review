@@ -2,7 +2,7 @@
 <html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="cart"><head><meta charset="utf-8"/><meta content="ie=edge" http-equiv="x-ua-compatible"/><title>Cart</title><meta name="description"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="assets/orig/bootstrap.min.css" rel="stylesheet"/><link href="assets/orig/magnific-popup.css" rel="stylesheet"/><link href="assets/orig/animate.css" rel="stylesheet"/><link href="assets/orig/owl.carousel.min.css" rel="stylesheet"/><link href="assets/orig/slinky.min.css" rel="stylesheet"/><link href="assets/orig/meanmenu.min.css" rel="stylesheet"/><link href="assets/orig/slick.css" rel="stylesheet"/><link href="assets/orig/ionicons.min.css" rel="stylesheet"/><link href="assets/orig/bundle.css" rel="stylesheet"/><link href="assets/orig/style.css" rel="stylesheet"/><link href="assets/orig/responsive.css" rel="stylesheet"/>
 <link href="assets/orig/theme.css" rel="stylesheet"/>
-<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/toastr.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
+<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
 <style>
         /* Page Loader starts */
         .page-block {
@@ -593,7 +593,7 @@
 	width: 0;
 	height: 0;
 }</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
-<body data-page="cart">
+<body class="nf-ux" data-page="cart">
 <div id="form1">
 <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
 <header class="intelligent-header header">
@@ -698,10 +698,12 @@
 <h1 class="nf-page-title">Cart</h1>
 <div id="nfCartView"></div>
 <p class="nf-guide-total" style="text-align:right;margin-top:10px">Order Total: <span id="nfCartViewTotal">$0.00</span></p>
+<textarea id="nfOrderNotes" class="nf-order-notes" rows="4" maxlength="500" placeholder="Add order notes (optional)" aria-label="Add order notes (optional)"></textarea>
 <p style="margin-top:12px"><a class="nf-btn nf-btn-primary" id="nfCartCheckout" href="checkout.html">Proceed to Checkout</a></p>
 </div>
 
 </main>
+<aside id="nfCartSide" class="nf-cart-side" aria-label="Cart Details"><h3>Cart Details</h3><p class="nf-cart-empty">No items in the cart.</p><div class="nf-cart-side-foot"><div class="nf-cart-total"><span>Order Total</span><strong>$0.00</strong></div><div class="nf-cart-actions"><a class="nf-btn nf-btn-outline is-disabled" href="cart.html">View Cart</a><a class="nf-btn nf-btn-primary is-disabled" href="checkout.html">Proceed to Checkout</a></div></div></aside>
 </div>
 <footer class="footer-area gray-bg isc-site-footer">
 <div class="container">
