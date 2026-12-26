@@ -135,7 +135,7 @@ body.nf-ux{background:#f6f8fb}
     gap:16px;
     align-items:start;
   }
-  .nf-ux .shop-page-wrapper{padding:16px 18px 40px!important}
+  .nf-ux .shop-page-wrapper{padding:52px 18px 40px!important}
   .nf-ux .shop-sidebar,.nf-ux .shop-product-wrapper{
     float:none!important;width:auto!important;padding:0!important;height:auto!important;max-height:none!important;overflow:visible!important
   }
@@ -146,6 +146,7 @@ body.nf-ux{background:#f6f8fb}
 }
 
 @media (max-width:991px){
+  .nf-ux .shop-page-wrapper{padding-top:48px!important}
   .nf-layout{padding:12px 12px 88px}
   .nf-cats,.nf-cart-side{display:none}
   .nf-mobile-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid #e3e8ef}

@@ -1,5 +1,5 @@
 (function(){
-var NF=window.NF, st={page:1, size:999, sort:"Name", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
+var NF=window.NF, st={page:1, size:999, sort:"All", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
 var SPL={PG_New:"n",PG_BestSeller:"b",PG_OnSpecial:"s",PG_Seasonal:"z"};
 function nav(){ return NF.catalogNav(); }
 function list(){
@@ -10,7 +10,17 @@ function list(){
     if(!spl&&cur.sub&&p.sub!==cur.sub) return false;
     if(q&&(p.name+" "+p.code).toLowerCase().indexOf(q)<0) return false;
     return true; });
-  var s=st.sort||"Name", desc=/ desc$/.test(s), k=s.replace(/ desc$/,"");
+  var s=st.sort||"All";
+  if(s==="All" || s==="Featured" || s==="Default"){
+    var tier=function(p){ return p.brand==="sunshine"?0:p.brand==="sunrise"?1:2; };
+    a.sort(function(x,y){
+      var d=tier(x)-tier(y); if(d) return d;
+      d=(x.num||0)-(y.num||0); if(d) return d;
+      return (x.position||0)-(y.position||0);
+    });
+    return a;
+  }
+  var desc=/ desc$/.test(s), k=s.replace(/ desc$/,"");
   var key={Name:function(p){return NF.formatName(p.name).replace(/^#+\d+\s*/,"").toLowerCase();},Price:function(p){return p.price;}}[k] || function(p){return NF.formatName(p.name).replace(/^#+\d+\s*/,"").toLowerCase();};
   a.sort(function(x,y){ var u=key(x),v=key(y); return (u<v?-1:u>v?1:0)*(desc?-1:1); });
   return a;
@@ -87,7 +97,9 @@ function applyNav(brand, sub){
 $(function(){
   if(!NF.requireLogin()) return;
   $("#orderInfoBanner").addClass("is-visible");
-  $("#searchproducts_txt").val(st.q); sidebar(); render();
+  $("#searchproducts_txt").val(st.q);
+  $("#slt_home_sortproducts").val(st.sort);
+  sidebar(); render();
   $(document).on("nf:suggest",function(){ sidebar(); render(); });
   /* sidebar open/close (the page's own inline script) */
   function openSB(){ $("#isc-side-bar-close").hide(); $("#isc-side-bar-open").show(); $(".shop-product-wrapper").removeClass("isc-product-cont"); $(".shop-sidebar").removeClass("isc-side-bar-hide"); }
