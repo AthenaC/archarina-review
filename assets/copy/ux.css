@@ -52,8 +52,20 @@ body.nf-ux{background:#f6f8fb}
 .nf-ux .isc-view-toggle,
 .nf-ux #slt_home_showitems,
 .nf-ux #pagination{display:none!important}
-.nf-ux .isc-listing-toolbar .isc-toolbar-row-primary{justify-content:flex-start}
-.nf-ux .isc-listing-toolbar .isc-toolbar-row-secondary{justify-content:flex-start}
+.nf-ux .isc-listing-toolbar .isc-toolbar-row-primary,
+.nf-ux .nf-toolbar-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  width:100%;
+}
+.nf-ux .nf-toolbar-line .shop-found,
+.nf-ux .nf-toolbar-line .shop-found p{margin:0}
+.nf-ux .nf-sort-control{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nf-ux .nf-sort-control label{margin:0;white-space:nowrap}
+.nf-ux .isc-listing-toolbar .isc-toolbar-row-secondary{display:none}
 
 .isc-products .isc-pl-card .isc-pl-actions.nf-pl-actions,
 .isc-products .isc-pl-row .isc-pl-actions.nf-pl-actions{
