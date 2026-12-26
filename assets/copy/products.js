@@ -65,22 +65,6 @@ function sidebar(){
     }
   });
   $("#homepage_categories").html(c);
-  renderSubs();
-}
-function renderSubs(){
-  var cur=nav(), box=$("#nf-brand-subs");
-  if(!box.length){
-    box=$('<div id="nf-brand-subs" class="nf-brand-subs" hidden></div>');
-    $("#homepage_productlist").before(box);
-  }
-  if(cur.brand!=="sunshine"){ box.attr("hidden",true).empty(); return; }
-  var brand=NF.brandById("sunshine"), h='<div class="nf-brand-subs-label">Sunshine Farms</div><div class="nf-brand-pills" role="tablist" aria-label="Sunshine Farms subcategories">';
-  h+='<button type="button" class="nf-brand-pill'+(!cur.sub?' is-active':'')+'" data-brandid="sunshine" role="tab" aria-selected="'+(!cur.sub?'true':'false')+'">All Sunshine Farms</button>';
-  (brand.subs||[]).forEach(function(sub){
-    h+='<button type="button" class="nf-brand-pill'+(cur.sub===sub.id?' is-active':'')+'" data-brandid="sunshine" data-subid="'+sub.id+'" role="tab" aria-selected="'+(cur.sub===sub.id?'true':'false')+'">'+NF.esc(sub.name)+'</button>';
-  });
-  h+="</div>";
-  box.removeAttr("hidden").html(h);
 }
 function mobileView(){ return window.matchMedia("(max-width: 991px)").matches; }
 function closeMobileNav(){
@@ -112,7 +96,7 @@ $(function(){
   $("#slt_home_sortproducts").on("change",function(){ st.sort=this.value; st.page=1; render(); });
   var go=function(){ st.q=$("#searchproducts_txt").val().trim(); st.page=1; render(); };
   $("#searchproducts_btn").on("click",go); $("#searchproducts_txt").on("keyup",function(e){ if(e.key==="Enter") go(); });
-  $(document).on("click",".categories_lst, .nf-brand-pill",function(){ applyNav(this.dataset.brandid, this.dataset.subid||""); });
+  $(document).on("click",".categories_lst",function(){ applyNav(this.dataset.brandid, this.dataset.subid||""); });
   $(document).on("click",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if($(e.target).closest(".Add_cart,.isc-pl-actions,.nf-qty,.nf-draft-qty").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; location.href=this.dataset.prodRedirect; });
   $(document).on("click",".Add_cart",function(e){ e.stopPropagation(); var id=this.dataset.id, q=draftQty(id)||1; NF.addToCart(id, q); draft[id]=0; render(); });
   $(document).on("click",".nf-draft-plus,.nf-draft-minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.id; draft[id]=Math.max(0, draftQty(id)+($(this).hasClass("nf-draft-plus")?1:-1)); $(this).siblings(".nf-draft-qty").val(draft[id]); });

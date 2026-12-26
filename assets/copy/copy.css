@@ -4,7 +4,7 @@
 .nf-page h3{font-size:16px;margin:0 0 8px}
 .nf-disabled{opacity:.5;cursor:not-allowed!important}
 .isc-no-products{padding:30px;color:#777}
-/* Brand categories + Sunshine Farms subcategory pills */
+/* Brand categories + Sunshine Farms sidebar subcategories */
 #homepage_categories{text-transform:none}
 #homepage_categories label.categories_lst,
 #homepage_categories label.categories_lst .cat-name{
@@ -16,21 +16,8 @@
 #homepage_categories .categories_lst.is-parent{color:#1589ee}
 #homepage_categories .nf-side-subs{margin:0 0 8px 12px;padding:0 0 2px 10px;border-left:2px solid #d6e6f7}
 #homepage_categories .nf-side-sub{margin:2px 0!important;padding:5px 8px!important;font-size:inherit;font-weight:600}
-.nf-brand-subs{margin:0 0 14px;padding:10px 12px;background:#f7fbff;border:1px solid #d6e6f7;border-radius:8px}
-.nf-brand-subs[hidden]{display:none!important}
-.nf-brand-subs-label{font-size:12px;font-weight:700;color:#0f3c7a;margin:0 0 8px;letter-spacing:.02em}
-.nf-brand-pills{display:flex;flex-wrap:wrap;gap:8px}
-.nf-brand-pill{appearance:none;border:1px solid #c5d7ea;background:#fff;color:#0f3c7a;border-radius:16px;padding:6px 12px;font:600 12.5px/1.3 "Open Sans",Arial,sans-serif;cursor:pointer;min-height:34px}
-.nf-brand-pill:hover,.nf-brand-pill:focus{border-color:#1589ee;color:#1589ee;outline:none}
-.nf-brand-pill.is-active{background:#1589ee;border-color:#1589ee;color:#fff}
 html[data-theme="dark"] #homepage_categories .nf-side-subs{border-left-color:#3a4a5c}
-html[data-theme="dark"] .nf-brand-subs{background:#1c2430;border-color:#3a4a5c}
-html[data-theme="dark"] .nf-brand-subs-label{color:#e8eaed}
-html[data-theme="dark"] .nf-brand-pill{background:#121417;border-color:#3a4a5c;color:#e8eaed}
-html[data-theme="dark"] .nf-brand-pill.is-active{background:#1589ee;border-color:#1589ee;color:#fff}
 @media (max-width:991px){
-  .nf-brand-subs{margin:0 0 12px;padding:8px 10px}
-  .nf-brand-pill{min-height:38px;padding:8px 12px;font-size:13px}
   #homepage_categories .nf-side-sub,
   #homepage_categories .nf-side-sub .cat-name{font-size:inherit}
 }
