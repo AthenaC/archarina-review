@@ -57,7 +57,7 @@ function catLabel(x, active, extra){
 function sidebar(){
   var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cur=nav();
   var s='<li data-splcat="All"><a class="special-category-link" href="products.html?splProd=All"><i class="fa fa-th category-icon"></i><span>All Products</span></a></li>';
-  [["PG_New","fa-gift","New Products"],["PG_BestSeller","fa-star","Best Sellers"],["PG_OnSpecial","fa-usd","On Special"],["PG_Seasonal","fa-globe","Seasonal"]].forEach(function(x){
+  [["PG_New","fa-gift","New Products"]].forEach(function(x){
     s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="products.html?splCateg='+x[0]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+'</span></a></li>'; });
   $("#category-list").html(s);
   var c=""; NF.CATEGORIES.forEach(function(x){
