@@ -26,8 +26,10 @@ function row(o, undelivered){
 }
 function table(list, undelivered){
   var none='<tr><td colspan="5" style="text-align:center">No orders</td></tr>';
-  return '<table class="nf-orders-table"><thead><tr><th>Order #</th><th>Order Date</th><th>Expected Delivery Date</th><th>Cost</th><th>Actions</th></tr></thead><tbody>'+
-    (list.map(function(o){ return row(o, undelivered); }).join("")||none)+"</tbody></table>";
+  return '<div class="nf-orders-scroll"><table class="nf-orders-table"><colgroup>'+
+    '<col class="nf-col-order"><col class="nf-col-date"><col class="nf-col-delivery"><col class="nf-col-cost"><col class="nf-col-actions">'+
+    '</colgroup><thead><tr><th>Order #</th><th>Order Date</th><th>Expected Delivery Date</th><th>Cost</th><th>Actions</th></tr></thead><tbody>'+
+    (list.map(function(o){ return row(o, undelivered); }).join("")||none)+"</tbody></table></div>";
 }
 function render(){
   var all=NF.orders().slice().reverse();

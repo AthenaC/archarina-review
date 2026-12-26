@@ -87,7 +87,21 @@ body.nf-ux{background:#f6f8fb}
 
 .nf-orders-block{margin:0 0 22px}
 .nf-orders-block h3{margin:0 0 8px;color:#0f3c7a;font-size:14px;font-weight:700;letter-spacing:.04em}
-.nf-order-actions{display:flex;flex-wrap:wrap;gap:6px}
+.nf-orders-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nf-orders-table{table-layout:fixed;width:100%;min-width:760px}
+.nf-orders-table .nf-col-order{width:12%}
+.nf-orders-table .nf-col-date{width:16%}
+.nf-orders-table .nf-col-delivery{width:22%}
+.nf-orders-table .nf-col-cost{width:12%}
+.nf-orders-table .nf-col-actions{width:38%}
+.nf-orders-table th,.nf-orders-table td{overflow:hidden}
+.nf-orders-table td:nth-child(1),
+.nf-orders-table td:nth-child(2),
+.nf-orders-table td:nth-child(3),
+.nf-orders-table td:nth-child(4),
+.nf-orders-table th{white-space:nowrap}
+.nf-order-actions{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
+.nf-order-actions button{white-space:nowrap;flex:0 0 auto}
 .nf-order-actions button{border:1px solid #c5d7ea;background:#fff;color:#0f3c7a;border-radius:4px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
 .nf-order-actions button.pri{background:#1589ee;border-color:#1589ee;color:#fff}
 .nf-order-actions button.danger{color:#c92a2a;border-color:#f1c0c0}
@@ -108,6 +122,7 @@ body.nf-ux{background:#f6f8fb}
 .nf-confirm .nf-order-no{font-size:20px;font-weight:700;color:#1589ee}
 
 .nf-cart-bar,.nf-cart-drawer,.nf-cart-drawer-back,.nf-mobile-nav{display:none}
+.nf-orders-hint{display:none;margin:0 0 8px;color:#5d5d5d;font-size:12px}
 .nf-mobile-cats{display:none}
 
 @media (min-width:992px){
@@ -153,6 +168,20 @@ body.nf-ux{background:#f6f8fb}
 .nf-account-page{display:block;padding:16px 18px 40px}
 .nf-account-main{min-width:0}
 .nf-profile{background:#fff;border:1px solid #e3e8ef;border-radius:8px;overflow:hidden;margin:0 0 18px}
+.nf-profile .isc-customer-header,
+.nf-profile .isc-main,
+.nf-profile .isc-main-left,
+.nf-profile .main-right,
+.nf-profile .tab-content,
+.nf-profile .tab-pane,
+.nf-profile .isc-custom-detail{
+  float:none!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin-top:0!important;
+}
+.nf-profile-body{width:100%}
 .nf-profile-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#f7f8fa;border-bottom:1px solid #e3e8ef}
 .nf-profile-avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#e8edf3;color:#5d6b7c;font-size:20px;flex:0 0 42px}
 .nf-profile-name{margin:0;color:#0f3c7a;font-size:20px;font-weight:700;letter-spacing:.02em}
@@ -180,6 +209,19 @@ body.nf-ux{background:#f6f8fb}
   .nf-profile-body{grid-template-columns:1fr}
   .nf-profile-summary{border-right:0;border-bottom:1px solid #e3e8ef}
   .nf-profile-grid{grid-template-columns:1fr}
+  .nf-profile .isc-main-left,
+  .nf-profile .main-right,
+  .nf-profile .tab-pane,
+  .nf-profile-summary,
+  .nf-profile-main,
+  .nf-profile-field,
+  .nf-profile-value,
+  .nf-profile-label{text-align:left!important}
+  .nf-orders-table{min-width:720px}
+  .nf-order-actions{flex-wrap:nowrap}
+  .nf-orders-hint{display:block}
+  .nf-cart-drawer:not(.is-on){visibility:hidden;pointer-events:none}
+  .nf-cart-drawer.is-on{visibility:visible;pointer-events:auto}
 }
 @media (min-width:992px){
   .nf-account-page{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
@@ -199,7 +241,7 @@ html[data-theme="dark"] .nf-profile .nav-tabs > li.active > a:hover{color:#7cbcf
 html[data-theme="dark"] .nf-guide-table,html[data-theme="dark"] .nf-orders-table,html[data-theme="dark"] .nf-sum-table,html[data-theme="dark"] .nf-order-detail,html[data-theme="dark"] .nf-order-detail table{background:#1c1f25;color:#e8eaed}
 html[data-theme="dark"] .nf-guide-table th,html[data-theme="dark"] .nf-orders-table th,html[data-theme="dark"] .nf-sum-table th{background:#252a32;color:#e8eaed}
 html[data-theme="dark"] .nf-guide-table td,html[data-theme="dark"] .nf-orders-table td,html[data-theme="dark"] .nf-sum-table td,html[data-theme="dark"] .nf-order-detail td,html[data-theme="dark"] .nf-order-detail th{background:#1c1f25;color:#e8eaed;border-color:#3a404a}
-html[data-theme="dark"] .nf-page-lead{color:#aab2bd}
+html[data-theme="dark"] .nf-page-lead,html[data-theme="dark"] .nf-orders-hint{color:#aab2bd}
 html[data-theme="dark"] .nf-order-actions button{background:#252a32;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-order-actions button.pri{background:#1589ee;border-color:#1589ee;color:#fff}
 html[data-theme="dark"] .nf-order-actions button.danger{color:#ff8787;border-color:#5a3030}
