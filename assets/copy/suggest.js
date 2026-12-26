@@ -35,14 +35,30 @@ var S=[
 ];
 NF.SUGGESTIONS=S;
 function find(id){ return S.filter(function(s){return s.id===id;})[0]; }
-function applyOne(s,v){ document.documentElement.classList.toggle("sg-"+s.id, v); try{ v?s.fx.apply():s.fx.revert(); }catch(e){} }
+function currentPage(){ return document.body.dataset.page||""; }
+function appliesHere(s){
+  if(!s || s.page==="global") return true;
+  var cur=currentPage();
+  if(s.page==="wishlist") return cur==="wishlist";
+  return s.page===cur;
+}
+function applyOne(s,v){
+  if(!s) return;
+  var onHere=!!v && appliesHere(s);
+  document.documentElement.classList.toggle("sg-"+s.id, onHere);
+  try{ onHere?s.fx.apply():s.fx.revert(); }catch(e){}
+}
 NF.setSuggestion=function(id,v){ var o=on(); if(v) o[id]=true; else delete o[id]; NF.set("sugOn",o); applyOne(find(id),!!v&&deleted().indexOf(id)<0); changed(); };
 NF.deleteSuggestion=function(id){ var d=deleted(); if(d.indexOf(id)<0) d.push(id); NF.set("sugDeleted",d); var o=on(); delete o[id]; NF.set("sugOn",o); applyOne(find(id),false); changed(); };
 NF.restoreSuggestions=function(){ NF.set("sugDeleted",[]); changed(); };
 NF.keptSuggestions=function(){ var o=on(), d=deleted(); return S.filter(function(s){return d.indexOf(s.id)<0;}).map(function(s){ return {id:s.id,page:s.page,title:s.title,desc:s.desc,preview:!!o[s.id]}; }); };
 var L=[]; NF.onSuggestionsChange=function(f){ L.push(f); }; function changed(){ L.forEach(function(f){ try{f();}catch(e){} }); }
 NF.suggestionsHTML=function(pages){
-  var d=deleted(), o=on(), cur=document.body.dataset.page, kept=S.filter(function(s){return d.indexOf(s.id)<0;});
+  var d=deleted(), o=on(), cur=document.body.dataset.page, kept=S.filter(function(s){
+    if(d.indexOf(s.id)>=0) return false;
+    if(s.page==="wishlist" && cur!=="wishlist" && cur!=="global") return false;
+    return true;
+  });
   kept.sort(function(a,b){ var x=(a.page===cur?0:a.page==="global"?1:2), y=(b.page===cur?0:b.page==="global"?1:2); return x-y; });
   var h='<h4 class="sg-h">Suggestions <span>('+kept.length+')</span></h4><p class="sg-intro">Our ideas, off by default. Switch on <b>Preview</b> to see one on its page; <b>Delete</b> the ones you don\'t want.</p>';
   h+=kept.map(function(s){ var pn=s.page==="global"?"Every page":((pages&&pages[s.page])||s.page), here=s.page===cur||s.page==="global";

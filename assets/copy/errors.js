@@ -36,7 +36,11 @@ NF.restoreErrors=function(){ NF.set("errDeleted",[]); changed(); };
 function els(e){ if(!e.hl) return []; var a=[].slice.call(document.querySelectorAll(e.hl)); if(e.txt) a=a.filter(function(x){ return x.textContent.indexOf(e.txt)>=0; }); return a; }
 NF.errorEls=function(id){ var e=find(id); return e?els(e):[]; };
 NF.errorsHTML=function(pages){
-  var d=deleted(), cur=document.body.dataset.page, kept=E.filter(function(e){return d.indexOf(e.id)<0;});
+  var d=deleted(), cur=document.body.dataset.page, kept=E.filter(function(e){
+    if(d.indexOf(e.id)>=0) return false;
+    if(e.page==="wishlist" && cur!=="wishlist" && cur!=="global") return false;
+    return true;
+  });
   var rank=function(e){ return e.page===cur?0:e.page==="global"?1:2; };
   kept=kept.map(function(e,i){return [e,i];}).sort(function(a,b){ return rank(a[0])-rank(b[0])||a[1]-b[1]; }).map(function(x){return x[0];});
   var h='<h4 class="er-h">Errors found <span>('+kept.length+')</span></h4><p class="sg-intro">Problems we found on the live site. Delete any you don\'t want sent to bMobile.</p>';
