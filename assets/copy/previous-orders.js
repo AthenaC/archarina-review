@@ -22,7 +22,9 @@ function row(o, undelivered){
     '<button type="button" class="pri" data-reorder="'+o.presale+'">Reorder</button>'+
     (undelivered && st!=="Cancelled"?'<button type="button" class="danger" data-cancel="'+o.presale+'">Cancel</button>':"")+"</div>";
   var extra=openId===String(o.presale)?'<tr class="nf-detail-row"><td colspan="5">'+detailHtml(o)+"</td></tr>":"";
-  return "<tr><td>"+NF.esc(o.presale)+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
+  var open=openId===String(o.presale);
+  var orderLink='<button type="button" class="nf-order-link" data-details="'+NF.esc(o.presale)+'" aria-expanded="'+(open?"true":"false")+'" aria-label="Details for order '+NF.esc(o.presale)+'">'+NF.esc(o.presale)+"</button>";
+  return "<tr><td>"+orderLink+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
 }
 function table(list, undelivered){
   var none='<tr><td colspan="5" style="text-align:center">No orders</td></tr>';
