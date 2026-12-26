@@ -1,14 +1,33 @@
 /* Wholesale buyer UX: streamlined nav, 3-column layout, live cart, quick order. */
 .isc-show-notification,.isc-pl-wish,#Wishlist_btn,.Addcart_Wishlist,.wishlist_btn,a[href="wishlist.html"]{display:none!important}
 body.nf-ux{background:#f6f8fb}
+/* Original Product.css / Contact.css lock body overflow-y so inner panes can scroll.
+   The buyer layout lets those panes grow with the page, so the document must scroll.
+   Keep overlay lock while a modal or the mobile category drawer is open. */
+html:has(> body.nf-ux){height:auto;max-height:none}
+body.nf-ux:not(.modal-open):not(.isc-sidebar-drawer-open){overflow-x:hidden;overflow-y:auto;height:auto;max-height:none}
+body.nf-ux.modal-open,body.nf-ux.isc-sidebar-drawer-open{overflow:hidden}
 .nf-ux .main-menu,.nf-ux .main-menu nav{height:100%;display:flex;align-items:center;justify-content:center}
 .nf-ux .main-menu nav > ul#navigation_list{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;height:100%}
 .nf-ux #navigation_list > li{float:none!important;margin:0!important}
 .nf-ux #navigation_list > li{line-height:normal!important;height:auto!important}
-.nf-ux #navigation_list > li > a{display:inline-flex;align-items:center;height:auto!important;line-height:1.2!important;padding:8px 12px!important;font-weight:700;color:#0f3c7a!important;letter-spacing:.01em}
-.nf-ux #navigation_list > li.nf-nav-util > a{font-weight:500;font-size:13px;color:#5d5d5d!important}
+.nf-ux #navigation_list > li > a,
+.nf-ux .nf-mobile-nav a,
+.nf-ux #SideBar a,
+.nf-ux .isc-logout-dropdown a{
+  font-family:"Open Sans",Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+  text-transform:uppercase;
+}
+.nf-ux #navigation_list > li > a{display:inline-flex;align-items:center;height:auto!important;line-height:1.2!important;padding:8px 12px!important;color:#0f3c7a!important}
+.nf-ux #navigation_list > li.nf-nav-util > a{color:#5d5d5d!important}
 .nf-ux #navigation_list > li.is-active > a{color:#1589ee!important;border-bottom:2px solid #1589ee}
 .nf-ux #navigation_list > li > a:hover{color:#1589ee!important}
+.nf-ux .nf-mobile-nav a{font-weight:700!important;text-transform:none}
+body:not([data-page="wishlist"]) #WishlistConfirmation_modal,
+body:not([data-page="wishlist"]) #myModal--effect-pulses{display:none!important}
 
 .nf-layout{display:block}
 .nf-cats,.nf-cart-side{background:#fff;border:1px solid #e3e8ef;border-radius:8px}
@@ -226,6 +245,60 @@ body.nf-ux{background:#f6f8fb}
 }
 @media (min-width:992px){
   .nf-account-page{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+}
+
+/* Contact Us: keep the form, tighten the surrounding page chrome and map. */
+body.nf-ux[data-page="contact"] .isc-scroll-body-cont{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:10px 16px;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:10px 16px 18px;
+}
+body.nf-ux[data-page="contact"] .isc-contact-page{
+  display:contents;
+  float:none;
+  width:auto;
+  padding:0;
+  background:transparent;
+}
+body.nf-ux[data-page="contact"] .isc-contact-page-left,
+body.nf-ux[data-page="contact"] .isc-contact-page-right{
+  float:none;
+  width:auto;
+  padding:0;
+}
+body.nf-ux[data-page="contact"] .isc-contact-page-left-one{
+  margin:0 0 8px;
+  padding:8px 10px;
+  gap:10px;
+}
+body.nf-ux[data-page="contact"] .isc-contact-page-left-one .contact-info-icon{
+  width:40px;
+  height:40px;
+}
+body.nf-ux[data-page="contact"] .responsive-map{
+  padding-bottom:0;
+  height:210px;
+}
+body.nf-ux[data-page="contact"] .isc-contact-para{
+  float:none;
+  width:100%;
+  padding:4px 0 0;
+}
+body.nf-ux[data-page="contact"] .isc-contact-para p{
+  margin:0;
+  text-align:left;
+  line-height:1.45;
+}
+@media (max-width:767px){
+  body.nf-ux[data-page="contact"] .isc-scroll-body-cont{
+    grid-template-columns:1fr;
+    padding:8px 12px 88px;
+  }
+  body.nf-ux[data-page="contact"] .responsive-map{height:180px}
 }
 
 html[data-theme="dark"] body.nf-ux{background:#121417}
