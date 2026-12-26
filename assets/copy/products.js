@@ -2,17 +2,17 @@
 var NF=window.NF, st={page:1, size:50, sort:"productNum", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"};
 try{ st.view=localStorage.getItem("productListingView")==="table"?"table":"grid"; }catch(e){}
 var SPL={PG_New:"n",PG_BestSeller:"b",PG_OnSpecial:"s",PG_Seasonal:"z"};
-var CATNAME={}; NF.CATEGORIES.forEach(function(c){CATNAME[c.id]=c.name;});
-
+function nav(){ return NF.catalogNav(); }
 function list(){
-  var spl=NF.qs("splCateg"), cat=NF.qs("CategoryId"), q=st.q.toLowerCase();
+  var spl=NF.qs("splCateg"), cur=nav(), q=st.q.toLowerCase();
   var a=NF.PRODUCTS.filter(function(p){
     if(spl&&SPL[spl]&&p.flags.indexOf(SPL[spl])<0) return false;
-    if(cat&&p.cat!==cat) return false;
+    if(!spl&&cur.brand&&cur.brand!=="all"&&p.brand!==cur.brand) return false;
+    if(!spl&&cur.sub&&p.sub!==cur.sub) return false;
     if(q&&(p.name+" "+p.code).toLowerCase().indexOf(q)<0) return false;
     return true; });
   var s=st.sort, desc=/ desc$/.test(s), k=s.replace(/ desc$/,"");
-  var key={productNum:function(p){return p.position;},Name:function(p){return p.name.toLowerCase();},Price:function(p){return p.price;},Category:function(p){return (CATNAME[p.cat]||"").toLowerCase()+"|"+String(1e4+p.position);}}[k];
+  var key={productNum:function(p){return p.position;},Name:function(p){return p.name.toLowerCase();},Price:function(p){return p.price;},Category:function(p){return NF.categorySortKey(p);}}[k];
   a.sort(function(x,y){ var u=key(x),v=key(y); return (u<v?-1:u>v?1:0)*(desc?-1:1); });
   return a;
 }
@@ -34,7 +34,7 @@ function render(){
   $("#home_pagesize").text(rows.length); $("#home_totalcount").text(n);
   if(table) h+='<div class="isc-pl-table-head" aria-hidden="true"><span class="isc-pl-th-img">Image</span><span class="isc-pl-th-info">Product</span><span class="isc-pl-th-price">Price</span><span class="isc-pl-th-actions">Actions</span></div>';
   rows.forEach(function(p){
-    var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&categoryId="+p.cat, w=NF.inWish(p.id);
+    var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&Brand="+encodeURIComponent(p.brand)+(p.sub?"&Sub="+encodeURIComponent(p.sub):""), w=NF.inWish(p.id);
     var wish='<button type="button" class="isc-pl-wish Wishlist '+(w?'is-on':'')+'" data-id="'+p.id+'" aria-label="'+(w?'Remove from wishlist':'Add to wishlist')+'"><i class="fa fa-heart" aria-hidden="true"></i></button>';
     var img='<img '+NF.src(p)+' alt="'+name+'" loading="lazy" class="isc-out-img" width="300" height="300">';
     var badge='<div class="isc-pl-badges">'+(p.inStock?'<span class="isc-stock-badge isc-stock-in">In Stock</span>':'<span class="isc-stock-badge isc-stock-out">Out of Stock</span>')+'</div>';
@@ -51,16 +51,56 @@ function render(){
   m+="<a class='isc-page-count-s1 gradient' style='"+(cp<pages?"cursor:pointer;":"cursor:not-allowed;")+"' data-current-page='"+(cp+1)+"' data-next='true'>Next </a>&nbsp;<a class='isc-page-count-s1 gradient' style='"+(cp<pages?"":"cursor:not-allowed;")+"' data-current-page='"+pages+"' data-last='true'>Last </a>";
   $("#ul-pagination").html(m); $("#pagination").show();
 }
+function catLabel(x, active, extra){
+  return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
+}
 function sidebar(){
-  var spl=NF.qs("splCateg"), all=NF.qs("splProd");
+  var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cur=nav();
   var s='<li data-splcat="All"><a class="special-category-link" href="products.html?splProd=All"><i class="fa fa-th category-icon"></i><span>All Products</span></a></li>';
   [["PG_New","fa-gift","New Products"],["PG_BestSeller","fa-star","Best Sellers"],["PG_OnSpecial","fa-usd","On Special"],["PG_Seasonal","fa-globe","Seasonal"]].forEach(function(x){
     s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="products.html?splCateg='+x[0]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+'</span></a></li>'; });
   $("#category-list").html(s);
-  var c=""; NF.CATEGORIES.forEach(function(x){ c+='<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(NF.qs("CategoryId")===x.id?' active':'')+'" title="'+NF.esc(x.name)+'" data-categoryid="'+x.id+'">'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>'; });
+  var c=""; NF.CATEGORIES.forEach(function(x){
+    var on=!spl && cur.brand===x.id;
+    c+=catLabel(x, on && !(x.id==="sunshine"&&cur.sub), on && x.id==="sunshine" && cur.sub ? " is-parent" : "");
+    if(x.id==="sunshine" && cur.brand==="sunshine" && x.subs){
+      c+='<div class="nf-side-subs" role="group" aria-label="Sunshine Farms subcategories">';
+      x.subs.forEach(function(sub){ c+=catLabel({id:"sunshine", name:sub.name, sub:sub.id}, cur.sub===sub.id, " nf-side-sub"); });
+      c+="</div>";
+    }
+  });
   $("#homepage_categories").html(c);
+  renderSubs();
   /* suggestion preview: highlight the current special category (the live page never manages to) */
-  if(NF.sugOn&&NF.sugOn("cat-active")){ var cur=all?"All":spl; if(cur) $('#category-list li[data-splcat="'+cur+'"]').addClass("active"); }
+  if(NF.sugOn&&NF.sugOn("cat-active")){ var curSpl=all?"All":spl; if(curSpl) $('#category-list li[data-splcat="'+curSpl+'"]').addClass("active"); }
+}
+function renderSubs(){
+  var cur=nav(), box=$("#nf-brand-subs");
+  if(!box.length){
+    box=$('<div id="nf-brand-subs" class="nf-brand-subs" hidden></div>');
+    $("#homepage_productlist").before(box);
+  }
+  if(cur.brand!=="sunshine"){ box.attr("hidden",true).empty(); return; }
+  var brand=NF.brandById("sunshine"), h='<div class="nf-brand-subs-label">Sunshine Farms</div><div class="nf-brand-pills" role="tablist" aria-label="Sunshine Farms subcategories">';
+  h+='<button type="button" class="nf-brand-pill'+(!cur.sub?' is-active':'')+'" data-brandid="sunshine" role="tab" aria-selected="'+(!cur.sub?'true':'false')+'">All Sunshine Farms</button>';
+  (brand.subs||[]).forEach(function(sub){
+    h+='<button type="button" class="nf-brand-pill'+(cur.sub===sub.id?' is-active':'')+'" data-brandid="sunshine" data-subid="'+sub.id+'" role="tab" aria-selected="'+(cur.sub===sub.id?'true':'false')+'">'+NF.esc(sub.name)+'</button>';
+  });
+  h+="</div>";
+  box.removeAttr("hidden").html(h);
+}
+function mobileView(){ return window.matchMedia("(max-width: 991px)").matches; }
+function closeMobileNav(){
+  if(!mobileView()) return;
+  $("#isc-side-bar-close").show(); $("#isc-side-bar-open").hide();
+  $(".shop-sidebar").addClass("isc-side-bar-hide"); $(".shop-product-wrapper").addClass("isc-product-cont");
+}
+function applyNav(brand, sub){
+  var href=NF.catalogHref(brand, sub, st.q?"q="+encodeURIComponent(st.q):"");
+  history.replaceState(null,"",href);
+  $(".categories_lst").removeClass("active");
+  $("#category-list li").removeClass("active");
+  st.page=1; sidebar(); render(); closeMobileNav();
 }
 $(function(){
   if(!NF.requireLogin()) return;
@@ -71,16 +111,17 @@ $(function(){
   function openSB(){ $("#isc-side-bar-close").hide(); $("#isc-side-bar-open").show(); $(".shop-product-wrapper").removeClass("isc-product-cont"); $(".shop-sidebar").removeClass("isc-side-bar-hide"); }
   function closeSB(){ $("#isc-side-bar-close").show(); $("#isc-side-bar-open").hide(); $(".shop-sidebar").addClass("isc-side-bar-hide"); $(".shop-product-wrapper").addClass("isc-product-cont"); }
   $(document).on("click","#isc-side-bar-open",closeSB); $(document).on("click","#isc-side-bar-close",openSB);
-  var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cat=NF.qs("CategoryId");
+  var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cur=nav();
   /* the live page tries to mark the current special category but runs before the list exists, so nothing is highlighted */
-  if((spl||all||cat)&&!window.matchMedia("(max-width: 991px)").matches) openSB();
+  if(mobileView()) closeSB();
+  else if(spl||all||cur.brand!=="all"||NF.qs("CategoryId")||NF.qs("Brand")) openSB();
   $(document).on("click",".isc-view-btn",function(){ st.view=this.dataset.view; try{localStorage.setItem("productListingView",st.view);}catch(e){} render(); });
   $("#slt_home_sortproducts").on("change",function(){ st.sort=this.value; st.page=1; render(); });
   $("#slt_home_showitems").on("change",function(){ st.size=+this.value; st.page=1; render(); });
   $(document).on("click","#ul-pagination a",function(){ var p=+this.dataset.currentPage; if(p>=1&&p!==st.page&&p<=Math.ceil(list().length/st.size)){ st.page=p; render(); } });
   var go=function(){ st.q=$("#searchproducts_txt").val().trim(); st.page=1; render(); };
   $("#searchproducts_btn").on("click",go); $("#searchproducts_txt").on("keyup",function(e){ if(e.key==="Enter") go(); });
-  $(document).on("click",".categories_lst",function(){ history.replaceState(null,"","products.html?CategoryId="+this.dataset.categoryid); $(".categories_lst").removeClass("active"); $(this).addClass("active"); $("#category-list li").removeClass("active"); st.page=1; render(); });
+  $(document).on("click",".categories_lst, .nf-brand-pill",function(){ applyNav(this.dataset.brandid, this.dataset.subid||""); });
   $(document).on("click",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if($(e.target).closest(".Add_cart,.isc-pl-wish,.isc-pl-actions,.isc-qty-stepper").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; location.href=this.dataset.prodRedirect; });
   $(document).on("click",".Add_cart",function(e){ e.stopPropagation(); var sq=$(this).closest(".isc-pl-card").find(".sg-qty"); NF.addToCart(this.dataset.id, sq.length?Math.max(1,parseInt(sq.val(),10)||1):1); });
   $(document).on("click",".isc-pl-wish",function(e){ e.stopPropagation(); var on=NF.toggleWish(this.dataset.id); $(this).toggleClass("is-on",on); NF.toast("success",on?"Product added to wishlist":"Product removed from wishlist","Success"); });
