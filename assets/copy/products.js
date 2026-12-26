@@ -16,16 +16,6 @@ function list(){
   return a;
 }
 function draftQty(id){ return Math.max(0, parseInt(draft[id],10)||0); }
-function draftCount(){ var n=0; Object.keys(draft).forEach(function(id){ if(draftQty(id)>0) n++; }); return n; }
-function syncAddAll(){
-  var n=draftCount(), bar=$("#nfAddAllBar");
-  if(!bar.length){
-    bar=$('<div class="nf-addall-bar" id="nfAddAllBar"><div><strong id="nfAddAllCount">0</strong> items ready to add</div><button type="button" class="nf-btn nf-btn-primary" id="nfAddAllBtn">Add All</button></div>');
-    $("#homepage_productlist").before(bar);
-  }
-  $("#nfAddAllCount").text(n);
-  $("#nfAddAllBtn").prop("disabled", !n).toggleClass("is-disabled", !n);
-}
 function actions(p){
   if(!p.inStock) return '<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn isc-pl-btn-disabled" disabled aria-label="Out of stock">Add to cart</button></div>';
   var q=draftQty(p.id);
@@ -49,7 +39,6 @@ function render(){
   });
   if(!rows.length) h='<p class="isc-no-products">No products found</p>';
   $("#homepage_productlist").html(h);
-  syncAddAll();
   $("#pagination").hide();
 }
 function catLabel(x, active, extra){
@@ -116,14 +105,8 @@ $(function(){
   $(document).on("click",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if($(e.target).closest(".Add_cart,.isc-pl-wish,.isc-pl-actions,.nf-qty,.nf-draft-qty").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; location.href=this.dataset.prodRedirect; });
   $(document).on("click",".Add_cart",function(e){ e.stopPropagation(); var id=this.dataset.id, q=draftQty(id)||1; NF.addToCart(id, q); draft[id]=0; render(); });
   $(document).on("click",".isc-pl-wish",function(e){ e.stopPropagation(); var on=NF.toggleWish(this.dataset.id); $(this).toggleClass("is-on",on); NF.toast("success",on?"Product added to wishlist":"Product removed from wishlist","Success"); });
-  $(document).on("click",".nf-draft-plus,.nf-draft-minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.id; draft[id]=Math.max(0, draftQty(id)+($(this).hasClass("nf-draft-plus")?1:-1)); $(this).siblings(".nf-draft-qty").val(draft[id]); syncAddAll(); });
-  $(document).on("change",".nf-draft-qty",function(){ draft[this.dataset.id]=Math.max(0, parseInt(this.value,10)||0); this.value=draft[this.dataset.id]; syncAddAll(); });
+  $(document).on("click",".nf-draft-plus,.nf-draft-minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.id; draft[id]=Math.max(0, draftQty(id)+($(this).hasClass("nf-draft-plus")?1:-1)); $(this).siblings(".nf-draft-qty").val(draft[id]); });
+  $(document).on("change",".nf-draft-qty",function(){ draft[this.dataset.id]=Math.max(0, parseInt(this.value,10)||0); this.value=draft[this.dataset.id]; });
   $(document).on("click",".nf-draft-qty,.nf-qty",function(e){ e.stopPropagation(); });
-  $(document).on("click","#nfAddAllBtn",function(){
-    $(".nf-draft-qty").each(function(){ draft[this.dataset.id]=Math.max(0, parseInt(this.value,10)||0); });
-    var items=[]; Object.keys(draft).forEach(function(id){ var q=draftQty(id); if(q>0) items.push({id:id, qty:q}); });
-    if(!NF.addManyToCart(items)) return;
-    draft={}; render();
-  });
 });
 })();

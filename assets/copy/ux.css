@@ -54,9 +54,6 @@ body.nf-ux{background:#f6f8fb}
 .nf-ux #pagination{display:none!important}
 .nf-ux .isc-listing-toolbar .isc-toolbar-row-primary{justify-content:flex-start}
 .nf-ux .isc-listing-toolbar .isc-toolbar-row-secondary{justify-content:flex-start}
-.nf-addall-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid #d6e6f7;border-radius:8px;position:sticky;top:78px;z-index:20}
-.nf-addall-bar strong{color:#0f3c7a}
-.nf-addall-bar .nf-btn{min-width:120px}
 
 .isc-products .isc-pl-card .isc-pl-actions.nf-pl-actions,
 .isc-products .isc-pl-row .isc-pl-actions.nf-pl-actions{
@@ -134,12 +131,11 @@ body.nf-ux{background:#f6f8fb}
   .nf-cart-drawer{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:1050;background:#fff;border-radius:12px 12px 0 0;max-height:78vh;padding:14px;transform:translateY(110%);transition:transform .2s}
   .nf-cart-drawer.is-on{transform:translateY(0)}
   .nf-cart-drawer .nf-cart-side{display:flex;position:static;max-height:none;border:0;padding:0}
-  .nf-addall-bar{top:8px}
   .nf-ux .wrapper{padding-bottom:88px!important}
 }
 
 html[data-theme="dark"] body.nf-ux{background:#121417}
-html[data-theme="dark"] .nf-cats,html[data-theme="dark"] .nf-cart-side,html[data-theme="dark"] .nf-card,html[data-theme="dark"] .nf-addall-bar,html[data-theme="dark"] .nf-cart-bar,html[data-theme="dark"] .nf-cart-drawer{background:#1c1f25;border-color:#3a404a;color:#e8eaed}
+html[data-theme="dark"] .nf-cats,html[data-theme="dark"] .nf-cart-side,html[data-theme="dark"] .nf-card,html[data-theme="dark"] .nf-cart-bar,html[data-theme="dark"] .nf-cart-drawer{background:#1c1f25;border-color:#3a404a;color:#e8eaed}
 html[data-theme="dark"] .nf-page-title,html[data-theme="dark"] .nf-cart-side h3,html[data-theme="dark"] .nf-cart-total strong,html[data-theme="dark"] .nf-guide-total,html[data-theme="dark"] .nf-orders-block h3{color:#e8eaed}
 html[data-theme="dark"] .nf-guide-table th,html[data-theme="dark"] .nf-orders-table th,html[data-theme="dark"] .nf-sum-table th{background:#252a32;color:#e8eaed}
 html[data-theme="dark"] .nf-qty input,html[data-theme="dark"] .nf-cart-line-qty input,html[data-theme="dark"] .nf-field input,html[data-theme="dark"] .nf-field textarea{background:#121417;color:#e8eaed;border-color:#3a404a}
