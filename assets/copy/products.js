@@ -1,5 +1,5 @@
 (function(){
-var NF=window.NF, st={page:1, size:999, sort:"productNum", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
+var NF=window.NF, st={page:1, size:999, sort:"Name", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
 var SPL={PG_New:"n",PG_BestSeller:"b",PG_OnSpecial:"s",PG_Seasonal:"z"};
 function nav(){ return NF.catalogNav(); }
 function list(){
@@ -10,8 +10,8 @@ function list(){
     if(!spl&&cur.sub&&p.sub!==cur.sub) return false;
     if(q&&(p.name+" "+p.code).toLowerCase().indexOf(q)<0) return false;
     return true; });
-  var s=st.sort, desc=/ desc$/.test(s), k=s.replace(/ desc$/,"");
-  var key={productNum:function(p){return p.position;},Name:function(p){return p.name.toLowerCase();},Price:function(p){return p.price;},Category:function(p){return NF.categorySortKey(p);}}[k];
+  var s=st.sort||"Name", desc=/ desc$/.test(s), k=s.replace(/ desc$/,"");
+  var key={Name:function(p){return NF.formatName(p.name).replace(/^#+\d+\s*/,"").toLowerCase();},Price:function(p){return p.price;}}[k] || function(p){return NF.formatName(p.name).replace(/^#+\d+\s*/,"").toLowerCase();};
   a.sort(function(x,y){ var u=key(x),v=key(y); return (u<v?-1:u>v?1:0)*(desc?-1:1); });
   return a;
 }
