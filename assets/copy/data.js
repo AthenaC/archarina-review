@@ -162,7 +162,7 @@ NF.categorySortKey=function(p){
   return ((nav.brandName||"")+" "+(nav.subName||"")).toLowerCase()+"|"+String(1e4+p.position);
 };
 NF.SEED_WISH = ["1018", "1017", "1120"];
-NF.CUSTOMER = {store:"NJ NEW ERA", phone:"-", address:"259 PARK AVE, PATERSON, NJ - 07501"};
+NF.CUSTOMER = {store:"NJ NEW ERA", firstName:"NJ NEW ERA", lastName:"-", email:"office@naturalfoodsinc.com", secondaryEmail:"-", phone:"-", address:"259 PARK AVE, PATERSON, NJ, USA - 07501"};
 /* lines: [productid, qty, price per unit, name]. Sample wholesale orders for the review copy. */
 NF.SEED_ORDERS = [
   {presale:"156801", orderDate:"2026-12-24", deliveryDate:"2026-12-28", status:"Undelivered",

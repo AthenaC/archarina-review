@@ -46,6 +46,12 @@ $(function(){
   if(!NF.requireLogin()) return;
   NF.initHeader();
   render();
+  function scrollToOrders(){
+    var orders=document.getElementById("orders");
+    if(orders) orders.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
+  $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
   $(document).on("click","[data-details]",function(){ var id=String(this.dataset.details); openId=openId===id?null:id; render(); });
   $(document).on("click","[data-reorder]",function(){ reorder(this.dataset.reorder); });
   $(document).on("click","[data-cancel]",function(){
