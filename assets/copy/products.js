@@ -1,6 +1,5 @@
 (function(){
-var NF=window.NF, st={page:1, size:50, sort:"productNum", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
-try{ st.view=localStorage.getItem("productListingView")==="table"?"table":"grid"; }catch(e){}
+var NF=window.NF, st={page:1, size:999, sort:"productNum", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
 var SPL={PG_New:"n",PG_BestSeller:"b",PG_OnSpecial:"s",PG_Seasonal:"z"};
 function nav(){ return NF.catalogNav(); }
 function list(){
@@ -37,30 +36,21 @@ function actions(p){
     '<button type="button" class="isc-pl-btn Add_cart" data-id="'+p.id+'" aria-label="Add to cart">Add to cart</button></div>';
 }
 function render(){
-  var all=list(), n=all.length, pages=Math.max(1,Math.ceil(n/st.size)); if(st.page>pages) st.page=pages;
-  var rows=all.slice((st.page-1)*st.size, st.page*st.size), table=st.view==="table", h="";
-  $("#homepage_productlist").attr("class",table?"isc-product-table":"isc-product-grid");
-  $(".isc-view-btn").each(function(){ var on=this.dataset.view===st.view; $(this).toggleClass("is-active",on).attr("aria-pressed",on?"true":"false"); });
-  $("#home_pagesize").text(rows.length); $("#home_totalcount").text(n);
-  if(table) h+='<div class="isc-pl-table-head" aria-hidden="true"><span class="isc-pl-th-img">Image</span><span class="isc-pl-th-info">Product</span><span class="isc-pl-th-price">Price</span><span class="isc-pl-th-actions">Actions</span></div>';
+  var all=list(), n=all.length, rows=all, h="";
+  $("#homepage_productlist").attr("class","isc-product-grid");
+  $("#home_totalcount").text(n);
   rows.forEach(function(p){
     var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&Brand="+encodeURIComponent(p.brand)+(p.sub?"&Sub="+encodeURIComponent(p.sub):""), w=NF.inWish(p.id);
     var wish='<button type="button" class="isc-pl-wish Wishlist '+(w?'is-on':'')+'" data-id="'+p.id+'" aria-label="'+(w?'Remove from wishlist':'Add to wishlist')+'"><i class="fa fa-heart" aria-hidden="true"></i></button>';
-    var img='<img '+NF.src(p)+' alt="'+name+'" loading="lazy" class="isc-out-img" width="300" height="300">';
+    var img='<img '+NF.src(p)+' alt="'+name+'" class="isc-out-img" width="300" height="300">';
     var badge='<div class="isc-pl-badges">'+(p.inStock?'<span class="isc-stock-badge isc-stock-in">In Stock</span>':'<span class="isc-stock-badge isc-stock-out">Out of Stock</span>')+'</div>';
     var price='<div class="isc-pl-price">$'+NF.fmt(p.price)+'</div>';
-    if(table) h+='<article class="isc-pl-row single-product isc-sale-product"><div class="isc-pl-row-img">'+img+'</div><div class="isc-pl-row-info"><h3 class="isc-pl-name" title="'+name+'">'+name+'</h3>'+badge+'</div><div class="isc-pl-row-price">'+price+'</div><div class="isc-pl-row-actions"><button type="button" class="isc-pl-btn isc-pl-btn-details" data-prod-redirect="'+url+'" aria-label="View product details">Details</button>'+actions(p)+wish+'</div></article>';
-    else h+='<article class="isc-pl-card single-product isc-sale-product isc-pl-clickable" data-prod-redirect="'+url+'" tabindex="0">'+wish+'<div class="isc-pl-img">'+img+'</div>'+badge+'<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3>'+price+actions(p)+'</article>';
+    h+='<article class="isc-pl-card single-product isc-sale-product isc-pl-clickable" data-prod-redirect="'+url+'" tabindex="0">'+wish+'<div class="isc-pl-img">'+img+'</div>'+badge+'<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3>'+price+actions(p)+'</article>';
   });
   if(!rows.length) h='<p class="isc-no-products">No products found</p>';
   $("#homepage_productlist").html(h);
   syncAddAll();
-  /* pagination, same markup as the original */
-  var cp=st.page, m="";
-  m+="<a class='isc-page-count-s1 gradient' style='"+(cp>1?"cursor:pointer;":"cursor:not-allowed;")+"' data-current-page='1' data-first='true'>First&nbsp;</a>&nbsp;<a class='isc-page-count-s1 gradient' style='"+(cp>1?"cursor:pointer;":"cursor:not-allowed;")+"' data-current-page='"+(cp-1)+"' data-prev='true'> Prev&nbsp;</a>&nbsp;";
-  for(var i=1;i<=pages;i++) m+="<a style='cursor: pointer;' class='"+(i===cp?"isc-page-count-s1 active":"isc-page-count-s1 gradient")+"' data-current-page='"+i+"'>"+i+"</a>&nbsp;";
-  m+="<a class='isc-page-count-s1 gradient' style='"+(cp<pages?"cursor:pointer;":"cursor:not-allowed;")+"' data-current-page='"+(cp+1)+"' data-next='true'>Next </a>&nbsp;<a class='isc-page-count-s1 gradient' style='"+(cp<pages?"":"cursor:not-allowed;")+"' data-current-page='"+pages+"' data-last='true'>Last </a>";
-  $("#ul-pagination").html(m); $("#pagination").show();
+  $("#pagination").hide();
 }
 function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
@@ -119,10 +109,7 @@ $(function(){
   /* the live page tries to mark the current special category but runs before the list exists, so nothing is highlighted */
   if(mobileView()) closeSB();
   else if(spl||all||cur.brand!=="all"||NF.qs("CategoryId")||NF.qs("Brand")) openSB();
-  $(document).on("click",".isc-view-btn",function(){ st.view=this.dataset.view; try{localStorage.setItem("productListingView",st.view);}catch(e){} render(); });
   $("#slt_home_sortproducts").on("change",function(){ st.sort=this.value; st.page=1; render(); });
-  $("#slt_home_showitems").on("change",function(){ st.size=+this.value; st.page=1; render(); });
-  $(document).on("click","#ul-pagination a",function(){ var p=+this.dataset.currentPage; if(p>=1&&p!==st.page&&p<=Math.ceil(list().length/st.size)){ st.page=p; render(); } });
   var go=function(){ st.q=$("#searchproducts_txt").val().trim(); st.page=1; render(); };
   $("#searchproducts_btn").on("click",go); $("#searchproducts_txt").on("keyup",function(e){ if(e.key==="Enter") go(); });
   $(document).on("click",".categories_lst, .nf-brand-pill",function(){ applyNav(this.dataset.brandid, this.dataset.subid||""); });

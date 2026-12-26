@@ -131,10 +131,8 @@ NF.initHeader = function(){
   $(document).on("mouseup",function(e){ var $m=$(".isc-logout-dropdown"); if(!$m.is(e.target)&&$m.has(e.target).length===0&&!$(e.target).closest("#User_Icon").length) $m.removeClass("isc-logout-dropdown-show");
     var $n=$("#noticationarea"); if($n.is(":visible")&&!$n.is(e.target)&&$n.has(e.target).length===0&&!$(e.target).closest("#shownotifications_btn").length) $n.hide(); });
   $(document).on("click",".Signout_Header_Btn a,.mainsignout_btn a",function(e){ e.preventDefault(); NF.set("auth",0); location.href="login.html"; });
-  /* notifications */
-  $("#notifications_list").html("No data found");
-  $(document).on("click","#shownotifications_btn",function(){ $("#noticationarea").show(); });
-  $(document).on("click","#clearnotifications_btn",function(){ $("#noticationarea").hide(); });
+  /* notifications bell removed from the buyer header */
+  $(".isc-show-notification").remove();
   /* cart panel */
   NF.renderCartPanel();
   $(document).on("click","[data-cartplus],[data-cartminus]",function(e){ e.preventDefault(); var id=this.dataset.cartplus||this.dataset.cartminus, c=NF.cart(); var q=(c[id]||1)+(this.dataset.cartplus?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });

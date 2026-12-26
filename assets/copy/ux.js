@@ -26,6 +26,7 @@ function navHtml(){
     item("contact.html","Contact Us",1)+item("wishlist.html","Wishlist",1);
 }
 function applyNav(){
+  document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
   var list=document.getElementById("navigation_list"); if(list) list.innerHTML=navHtml();
   if(!document.getElementById("nfMobileNav")){
     var bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");

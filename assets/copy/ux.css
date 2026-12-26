@@ -1,4 +1,5 @@
 /* Wholesale buyer UX: streamlined nav, 3-column layout, live cart, quick order. */
+.isc-show-notification{display:none!important}
 body.nf-ux{background:#f6f8fb}
 .nf-ux .main-menu nav > ul#navigation_list{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .nf-ux #navigation_list > li{float:none!important;margin:0!important}
@@ -48,6 +49,11 @@ body.nf-ux{background:#f6f8fb}
 .nf-banner.is-on{display:block}
 
 .nf-qty{display:inline-flex;align-items:center;gap:4px}
+.nf-ux .isc-view-toggle,
+.nf-ux #slt_home_showitems,
+.nf-ux #pagination{display:none!important}
+.nf-ux .isc-listing-toolbar .isc-toolbar-row-primary{justify-content:flex-start}
+.nf-ux .isc-listing-toolbar .isc-toolbar-row-secondary{justify-content:flex-start}
 .nf-addall-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid #d6e6f7;border-radius:8px;position:sticky;top:78px;z-index:20}
 .nf-addall-bar strong{color:#0f3c7a}
 .nf-addall-bar .nf-btn{min-width:120px}
