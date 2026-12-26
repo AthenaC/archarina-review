@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="checkout"><head><meta charset="utf-8"/><meta content="ie=edge" http-equiv="x-ua-compatible"/><title>Checkout</title><meta name="description"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="assets/orig/bootstrap.min.css" rel="stylesheet"/><link href="assets/orig/magnific-popup.css" rel="stylesheet"/><link href="assets/orig/animate.css" rel="stylesheet"/><link href="assets/orig/owl.carousel.min.css" rel="stylesheet"/><link href="assets/orig/slinky.min.css" rel="stylesheet"/><link href="assets/orig/meanmenu.min.css" rel="stylesheet"/><link href="assets/orig/slick.css" rel="stylesheet"/><link href="assets/orig/ionicons.min.css" rel="stylesheet"/><link href="assets/orig/bundle.css" rel="stylesheet"/><link href="assets/orig/style.css" rel="stylesheet"/><link href="assets/orig/responsive.css" rel="stylesheet"/>
+<link href="assets/orig/theme.css" rel="stylesheet"/>
+<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/toastr.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
+<style>
+        /* Page Loader starts */
+        .page-block {
+            z-index: 99999999999;
+            border: none;
+            height: 100vh;
+            width: 100%;
+            cursor: wait;
+            top: 0px;
+            left: 0px;
+            position: fixed;
+            opacity: 1;
+            background-color: #FFF;
+        }
+        .loader-area {
+            min-width: 175px;
+            height: auto;
+            text-align: center;
+            z-index: 999999;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .isc-loader-heading {
+            color: #ccc;
+            margin: 0;
+            font: 1em verdana;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding-top: 10px;
+        }
+        .loading span {
+            display: inline-block;
+            vertical-align: middle;
+            width: 8px;
+            height: 8px;
+            margin: 2px;
+            background: #007DB6;
+            border-radius: 50% !important;
+            animation: loading 1s infinite alternate;
+        }
+        @keyframes loading {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        .loading span:nth-of-type(2) {
+            background: #008FB2;
+            animation-delay: 0.2s;
+        }
+        .loading span:nth-of-type(3) {
+            background: #009B9E;
+            animation-delay: 0.4s;
+        }
+        .loading span:nth-of-type(4) {
+            background: #00A77D;
+            animation-delay: 0.6s;
+        }
+        .loading span:nth-of-type(5) {
+            background: #00B247;
+            animation-delay: 0.8s;
+        }
+        .loading span:nth-of-type(6) {
+            background: #5AB027;
+            animation-delay: 1.0s;
+        }
+        .loading span:nth-of-type(7) {
+            background: #A0B61E;
+            animation-delay: 1.2s;
+        }
+        .loader-area .text {
+            font-size: 14px;
+            color: #71b7e6;
+            display: block;
+        }
+        /* Page Loader ends */
+        /* Common site footer styles live in theme.css — keep only the hide rule here */
+        footer.footer-area:not(.isc-site-footer),
+        footer.gray-bg:not(.isc-site-footer),
+        footer[class*="-footer"]:not(.isc-site-footer) {
+            display: none !important;
+        }
+        /* .wrapper padding-bottom / #scrollUp bottom come from theme.css */
+        .main-menu nav > ul > li > ul {
+            padding: 20px 20px;
+        }
+        .notifyjs-corner {
+            z-index: 999999999999 !important;
+            top: 15px !important;
+        }
+        /*bar code scanner*/
+        .camera-position-area {
+            background: rgba(236, 240, 241, 0.25);
+            border: 1px solid #95a5a6;
+            /*width: 662px;
+            height: 500px;*/
+            width: 210px;
+            height: 155px;
+            margin: 0 auto;
+            /*margin-top: 80px;*/
+            position: relative;
+            /*padding: 10px 10px 5px 10px;*/
+            cursor: pointer;
+        }
+            .camera-position-area #interactive.viewport canvas, video {
+                width: 100%;
+                height: auto;
+            }
+            .camera-position-area .camera-icon {
+                margin: 0 auto;
+                font-size: 60px;
+                margin-top: 30px;
+            }
+        @media screen and (max-width: 767px) {
+            .camera-position-area {
+                width: 100%;
+                margin-top: 0px;
+                padding: 0px 0px 0px 0px;
+                height: calc(80vh - 290px);
+                border: 0px none #fff !important;
+                background: none !important;
+            }
+            #interactive.viewport canvas, video {
+                width: 100%;
+                /*height: 100vh;*/
+                height: calc(80vh - 290px); /*calc(var(--vh, 0.58vh) * 100);*/
+            }
+            .camera-position-area .viewport {
+                width: 100%;
+                height: calc(80vh - 290px);
+            }
+        }
+        .camera-dropdown-area {
+            padding: 10px 0px 10px 0px;
+        }
+        #interactive.viewport canvas, video {
+            width: 100%;
+            height: auto;
+        }
+        #interactive.viewport canvas {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+        }
+        .viewport {
+            position: absolute;
+        }
+        .customerlogin {
+            background-color: #1589EE;
+            border: 1px solid #1589EE;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            margin: 0;
+            padding: 6px 10px;
+            line-height: 1 !important;
+            cursor: pointer;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            box-sizing: border-box;
+            vertical-align: middle;
+        }
+        /* Customer Login and the menu icon share one horizontal center line */
+        .header-search-cart > .customerlogin,
+        .header-search-cart > .header-sidebar.common-style {
+            align-self: center;
+            margin-top: 0 !important;
+        }
+        .header-search-cart > .customerlogin {
+            margin-bottom: 10px !important;
+        }
+        .header-search-cart > .header-sidebar.common-style {
+            margin-bottom: 0 !important;
+        }
+        .header-search-cart > .header-sidebar.common-style {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: auto;
+        }
+        .header-search-cart > .header-sidebar.common-style > button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            margin-top: 0;
+            padding: 0;
+            height: 26px;
+            margin-bottom: 10px;
+        }
+        .header-search-cart > .header-sidebar.common-style .ion-navicon {
+            display: block;
+            line-height: 1;
+            font-size: 22px;
+        }
+    </style>
+<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/select2.min.css" rel="stylesheet"/>
+<link href="assets/orig/fSelect.css" rel="stylesheet"/>
+<link href="assets/orig/Product.css" rel="stylesheet"/>
+<link href="assets/orig/Product-Listing-Grid.css" rel="stylesheet"/>
+<style>
+        .temp-hidestocks {
+            display: none;
+        }
+        .temp-spacing {
+            padding-top: 10px;
+        }
+        @media only screen and (min-width: 2200px) and (max-width: 3000px) {
+            .sidebar-parent {
+                height: calc(100vh - 300px);
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+        }
+        @media only screen and (min-width: 3000px) and (max-width: 4000px) {
+            .sidebar-parent {
+                height: calc(100vh - 330px);
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+        }
+.special-category-widget {
+    background: #fff;
+    border: 1px solid #dfe3e8;
+    border-radius: 6px;
+    padding: 12px;
+}
+.special-category-widget .sidebar-title {
+    color: #0f3c7a;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #dfe3e8;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.special-category-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0f3c7a;
+    text-decoration: none;
+    padding: 7px 0 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.category-icon {
+    width: 24px;
+    font-size: 22px;
+    text-align: center;
+}
+@media (max-width: 998px) {
+    .special-category-link {
+        font-size: 13px;
+        gap: 8px;
+    }
+    .category-icon {
+        width: 12px;
+        font-size: 12px;
+    }
+    .sidebar-title {
+        font-size: 14px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+@media only screen and (min-width: 569px) and (max-width: 786px) {
+    .isc-products .sidebar-title {
+        width: 100% !important;
+        display: block;
+        clear: both;
+    }
+    .isc-products .sidebar-widget,
+    .isc-products .sidebar-categories,
+    .isc-products .sidebar-categories li {
+        float: none !important;
+        width: 100% !important;
+        clear: both;
+    }
+    .isc-products .sidebar-categories li a,
+    .isc-products .special-category-link {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block;
+    }
+    .isc-products .special-category-link {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+    .isc-products .special-category-link span,
+    .isc-products .spl-categories li a span {
+        float: none !important;
+        width: auto !important;
+    }
+    .isc-products #homepage_categories .isc-s2-tab,
+    .isc-products #homepage_categories .isc-per-sec {
+        float: none !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .isc-products #homepage_categories .isc-s2-tab-label,
+    .isc-products #homepage_categories .isc-s1-tab-label,
+    .isc-products #homepage_categories .isc-var-11,
+    .isc-products #homepage_categories .isc-category-label {
+        float: none !important;
+        display: flex !important;
+        align-items: center;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        margin-bottom: 10px;
+    }
+    .isc-products #homepage_categories .cat-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+    .isc-products #homepage_categories .isc-var-11 span {
+        float: none !important;
+        width: auto !important;
+        max-width: 100%;
+        white-space: nowrap !important;
+    }
+}
+@media only screen and (min-width: 787px) and (max-width: 1112px) {
+    .isc-products .shop-page-wrapper {
+        overflow: visible !important;
+    }
+    .isc-products .sidebar-title {
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .isc-products .special-category-link,
+    .isc-products .special-category-link span {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+    .isc-products .special-category-link {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    .isc-products .special-category-link span {
+        flex: 1;
+        min-width: 0;
+    }
+    .isc-products .shop-bar {
+        position: sticky !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        left: auto !important;
+        top: 0 !important;
+        margin-top: 0 !important;
+        box-sizing: border-box;
+        background: #fff;
+        z-index: 40;
+    }
+    .isc-products .isc-listing-toolbar .isc-pagination-sec-s1,
+    .isc-products .isc-listing-toolbar #ul-pagination {
+        float: none !important;
+        width: auto !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+        text-align: right;
+        box-sizing: border-box;
+        position: static !important;
+    }
+    .isc-products .isc-listing-toolbar #ul-pagination {
+        display: inline-flex !important;
+        flex-wrap: wrap !important;
+        gap: 3px !important;
+        font-size: 0 !important;
+        justify-content: flex-end !important;
+    }
+    .isc-products #ul-pagination .isc-page-count-s1 {
+        font-size: 12px !important;
+        margin: 0 !important;
+        padding: 0 8px !important;
+        min-width: 28px;
+        height: 28px;
+        line-height: 1 !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .isc-products #homepage_productlist .isc-sale-product:nth-child(-n+4) {
+        margin-top: 20px !important;
+    }
+}
+.isc-products .order-info-banner {
+    display: none;
+    position: static;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-left: 4px solid #666666;
+    margin: 0 0 12px;
+    padding: 0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    clear: both;
+}
+.isc-products .order-info-banner.is-visible {
+    display: block;
+}
+.isc-products .order-info-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+.isc-products .order-info-banner-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 14px 18px;
+    box-sizing: border-box;
+}
+.isc-products .order-info-banner-section + .order-info-banner-section {
+    border-left: 1px solid #e7e7e7;
+}
+.isc-products .order-info-banner-section h4 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    color: #0f3c7a !important;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    min-height: 18px;
+    height: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+.isc-products .order-info-banner-section p {
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    color: #5d5d5d;
+    font-size: 13px;
+    line-height: 1.45;
+    width: 100%;
+}
+.isc-products .order-info-banner-section p:last-of-type {
+    margin-bottom: 0 !important;
+}
+.isc-products .order-info-banner-section ul {
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    width: 100%;
+}
+.isc-products .order-info-banner-section li {
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+    color: #5d5d5d;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.isc-products .order-info-banner-section li:last-child {
+    margin-bottom: 0 !important;
+}
+.isc-products .order-info-banner-section a {
+    color: #1589ee;
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .isc-products .order-info-banner {
+        margin: 0 0 10px;
+    }
+    .isc-products .order-info-banner-grid {
+        grid-template-columns: 1fr;
+    }
+    .isc-products .order-info-banner-section {
+        padding: 12px 14px;
+    }
+    .isc-products .order-info-banner-section + .order-info-banner-section {
+        border-left: none;
+        border-top: 1px solid #e7e7e7;
+    }
+    .isc-products .order-info-banner-section h4 {
+        white-space: normal;
+        height: auto;
+        min-height: 18px;
+        overflow: visible;
+        text-overflow: unset;
+    }
+}
+    </style>
+<style id="notify-bootstrap" type="text/css">.notifyjs-bootstrap-base {
+	font-weight: bold;
+	padding: 8px 15px 8px 14px;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+	background-color: #fcf8e3;
+	border: 1px solid #fbeed5;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	border-radius: 4px;
+	white-space: nowrap;
+	padding-left: 25px;
+	background-repeat: no-repeat;
+	background-position: 3px 7px;
+	font-size: 15px;
+}
+.notifyjs-bootstrap-error {
+	color: #B94A48;
+	background-color: #F2DEDE;
+	border-color: #EED3D7;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAtRJREFUeNqkVc1u00AQHq+dOD+0poIQfkIjalW0SEGqRMuRnHos3DjwAH0ArlyQeANOOSMeAA5VjyBxKBQhgSpVUKKQNGloFdw4cWw2jtfMOna6JOUArDTazXi/b3dm55socPqQhFka++aHBsI8GsopRJERNFlY88FCEk9Yiwf8RhgRyaHFQpPHCDmZG5oX2ui2yilkcTT1AcDsbYC1NMAyOi7zTX2Agx7A9luAl88BauiiQ/cJaZQfIpAlngDcvZZMrl8vFPK5+XktrWlx3/ehZ5r9+t6e+WVnp1pxnNIjgBe4/6dAysQc8dsmHwPcW9C0h3fW1hans1ltwJhy0GxK7XZbUlMp5Ww2eyan6+ft/f2FAqXGK4CvQk5HueFz7D6GOZtIrK+srupdx1GRBBqNBtzc2AiMr7nPplRdKhb1q6q6zjFhrklEFOUutoQ50xcX86ZlqaZpQrfbBdu2R6/G19zX6XSgh6RX5ubyHCM8nqSID6ICrGiZjGYYxojEsiw4PDwMSL5VKsC8Yf4VRYFzMzMaxwjlJSlCyAQ9l0CW44PBADzXhe7xMdi9HtTrdYjFYkDQL0cn4Xdq2/EAE+InCnvADTf2eah4Sx9vExQjkqXT6aAERICMewd/UAp/IeYANM2joxt+q5VI+ieq2i0Wg3l6DNzHwTERPgo1ko7XBXj3vdlsT2F+UuhIhYkp7u7CarkcrFOCtR3H5JiwbAIeImjT/YQKKBtGjRFCU5IUgFRe7fF4cCNVIPMYo3VKqxwjyNAXNepuopyqnld602qVsfRpEkkz+GFL1wPj6ySXBpJtWVa5xlhpcyhBNwpZHmtX8AGgfIExo0ZpzkWVTBGiXCSEaHh62/PoR0p/vHaczxXGnj4bSo+G78lELU80h1uogBwWLf5YlsPmgDEd4M236xjm+8nm4IuE/9u+/PH2JXZfbwz4zw1WbO+SQPpXfwG/BBgAhCNZiSb/pOQAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-success {
+	color: #468847;
+	background-color: #DFF0D8;
+	border-color: #D6E9C6;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAutJREFUeNq0lctPE0Ecx38zu/RFS1EryqtgJFA08YCiMZIAQQ4eRG8eDGdPJiYeTIwHTfwPiAcvXIwXLwoXPaDxkWgQ6islKlJLSQWLUraPLTv7Gme32zoF9KSTfLO7v53vZ3d/M7/fIth+IO6INt2jjoA7bjHCJoAlzCRw59YwHYjBnfMPqAKWQYKjGkfCJqAF0xwZjipQtA3MxeSG87VhOOYegVrUCy7UZM9S6TLIdAamySTclZdYhFhRHloGYg7mgZv1Zzztvgud7V1tbQ2twYA34LJmF4p5dXF1KTufnE+SxeJtuCZNsLDCQU0+RyKTF27Unw101l8e6hns3u0PBalORVVVkcaEKBJDgV3+cGM4tKKmI+ohlIGnygKX00rSBfszz/n2uXv81wd6+rt1orsZCHRdr1Imk2F2Kob3hutSxW8thsd8AXNaln9D7CTfA6O+0UgkMuwVvEFFUbbAcrkcTA8+AtOk8E6KiQiDmMFSDqZItAzEVQviRkdDdaFgPp8HSZKAEAL5Qh7Sq2lIJBJwv2scUqkUnKoZgNhcDKhKg5aH+1IkcouCAdFGAQsuWZYhOjwFHQ96oagWgRoUov1T9kRBEODAwxM2QtEUl+Wp+Ln9VRo6BcMw4ErHRYjH4/B26AlQoQQTRdHWwcd9AH57+UAXddvDD37DmrBBV34WfqiXPl61g+vr6xA9zsGeM9gOdsNXkgpEtTwVvwOklXLKm6+/p5ezwk4B+j6droBs2CsGa/gNs6RIxazl4Tc25mpTgw/apPR1LYlNRFAzgsOxkyXYLIM1V8NMwyAkJSctD1eGVKiq5wWjSPdjmeTkiKvVW4f2YPHWl3GAVq6ymcyCTgovM3FzyRiDe2TaKcEKsLpJvNHjZgPNqEtyi6mZIm4SRFyLMUsONSSdkPeFtY1n0mczoY3BHTLhwPRy9/lzcziCw9ACI+yql0VLzcGAZbYSM5CCSZg1/9oc/nn7+i8N9p/8An4JMADxhH+xHfuiKwAAAABJRU5ErkJggg==);
+}
+.notifyjs-bootstrap-info {
+	color: #3A87AD;
+	background-color: #D9EDF7;
+	border-color: #BCE8F1;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYFAhkSsdes/QAAA8dJREFUOMvVlGtMW2UYx//POaWHXg6lLaW0ypAtw1UCgbniNOLcVOLmAjHZolOYlxmTGXVZdAnRfXQm+7SoU4mXaOaiZsEpC9FkiQs6Z6bdCnNYruM6KNBw6YWewzl9z+sHImEWv+vz7XmT95f/+3/+7wP814v+efDOV3/SoX3lHAA+6ODeUFfMfjOWMADgdk+eEKz0pF7aQdMAcOKLLjrcVMVX3xdWN29/GhYP7SvnP0cWfS8caSkfHZsPE9Fgnt02JNutQ0QYHB2dDz9/pKX8QjjuO9xUxd/66HdxTeCHZ3rojQObGQBcuNjfplkD3b19Y/6MrimSaKgSMmpGU5WevmE/swa6Oy73tQHA0Rdr2Mmv/6A1n9w9suQ7097Z9lM4FlTgTDrzZTu4StXVfpiI48rVcUDM5cmEksrFnHxfpTtU/3BFQzCQF/2bYVoNbH7zmItbSoMj40JSzmMyX5qDvriA7QdrIIpA+3cdsMpu0nXI8cV0MtKXCPZev+gCEM1S2NHPvWfP/hL+7FSr3+0p5RBEyhEN5JCKYr8XnASMT0xBNyzQGQeI8fjsGD39RMPk7se2bd5ZtTyoFYXftF6y37gx7NeUtJJOTFlAHDZLDuILU3j3+H5oOrD3yWbIztugaAzgnBKJuBLpGfQrS8wO4FZgV+c1IxaLgWVU0tMLEETCos4xMzEIv9cJXQcyagIwigDGwJgOAtHAwAhisQUjy0ORGERiELgG4iakkzo4MYAxcM5hAMi1WWG1yYCJIcMUaBkVRLdGeSU2995TLWzcUAzONJ7J6FBVBYIggMzmFbvdBV44Corg8vjhzC+EJEl8U1kJtgYrhCzgc/vvTwXKSib1paRFVRVORDAJAsw5FuTaJEhWM2SHB3mOAlhkNxwuLzeJsGwqWzf5TFNdKgtY5qHp6ZFf67Y/sAVadCaVY5YACDDb3Oi4NIjLnWMw2QthCBIsVhsUTU9tvXsjeq9+X1d75/KEs4LNOfcdf/+HthMnvwxOD0wmHaXr7ZItn2wuH2SnBzbZAbPJwpPx+VQuzcm7dgRCB57a1uBzUDRL4bfnI0RE0eaXd9W89mpjqHZnUI5Hh2l2dkZZUhOqpi2qSmpOmZ64Tuu9qlz/SEXo6MEHa3wOip46F1n7633eekV8ds8Wxjn37Wl63VVa+ej5oeEZ/82ZBETJjpJ1Rbij2D3Z/1trXUvLsblCK0XfOx0SX2kMsn9dX+d+7Kf6h8o4AIykuffjT8L20LU+w4AZd5VvEPY+XpWqLV327HR7DzXuDnD8r+ovkBehJ8i+y8YAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-warn {
+	color: #C09853;
+	background-color: #FCF8E3;
+	border-color: #FBEED5;
+	z-index: 999999 !important;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAABJlBMVEXr6eb/2oD/wi7/xjr/0mP/ykf/tQD/vBj/3o7/uQ//vyL/twebhgD/4pzX1K3z8e349vK6tHCilCWbiQymn0jGworr6dXQza3HxcKkn1vWvV/5uRfk4dXZ1bD18+/52YebiAmyr5S9mhCzrWq5t6ufjRH54aLs0oS+qD751XqPhAybhwXsujG3sm+Zk0PTwG6Shg+PhhObhwOPgQL4zV2nlyrf27uLfgCPhRHu7OmLgAafkyiWkD3l49ibiAfTs0C+lgCniwD4sgDJxqOilzDWowWFfAH08uebig6qpFHBvH/aw26FfQTQzsvy8OyEfz20r3jAvaKbhgG9q0nc2LbZxXanoUu/u5WSggCtp1anpJKdmFz/zlX/1nGJiYmuq5Dx7+sAAADoPUZSAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfdBgUBGhh4aah5AAAAlklEQVQY02NgoBIIE8EUcwn1FkIXM1Tj5dDUQhPU502Mi7XXQxGz5uVIjGOJUUUW81HnYEyMi2HVcUOICQZzMMYmxrEyMylJwgUt5BljWRLjmJm4pI1hYp5SQLGYxDgmLnZOVxuooClIDKgXKMbN5ggV1ACLJcaBxNgcoiGCBiZwdWxOETBDrTyEFey0jYJ4eHjMGWgEAIpRFRCUt08qAAAAAElFTkSuQmCC);
+}
+</style><style id="core-notify" type="text/css">.notifyjs-corner {
+	position: fixed;
+	margin: 5px;
+	z-index: 1050;
+}
+.notifyjs-corner .notifyjs-wrapper,
+.notifyjs-corner .notifyjs-container {
+	position: relative;
+	display: block;
+	height: inherit;
+	width: inherit;
+	margin: 3px;
+}
+.notifyjs-wrapper {
+	z-index: 1;
+	position: absolute;
+	display: inline-block;
+	height: 0;
+	width: 0;
+}
+.notifyjs-container {
+	display: none;
+	z-index: 1;
+	position: absolute;
+}
+.notifyjs-hidable {
+	cursor: pointer;
+}
+[data-notify-text],[data-notify-html] {
+	position: relative;
+}
+.notifyjs-arrow {
+	position: absolute;
+	z-index: 2;
+	width: 0;
+	height: 0;
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+<body data-page="checkout">
+<div id="form1">
+<div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
+<header class="intelligent-header header">
+<div class="header-area header-area-2" id="header-sroll">
+<div class="container-fluid isc-container-fluid">
+<div class="row no-gutters isc-add-height">
+<div class="col-lg-3 col-md-6 col-6 isc-product360-header">
+<div class="logo heading-hide">
+<a>
+<img class="img-logo" src="assets/orig/naturalfoodslogo.png?v1796089651530?v1796089653032"/>
+</a>
+</div>
+</div>
+<div class="col-lg-6 menu-none-block menu-center isc-product360-header">
+<div class="main-menu">
+<nav>
+<ul id="navigation_list"><li><a href="products.html?splProd=All"> Products</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="wishlist.html"> Wishlist</a></li></ul>
+</nav>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-6 isc-header-seac-cart isc-product360-header">
+<div class="header-search-cart">
+<div class="header-search common-style" id="barcodescanner_Icon" style="display: block;">
+<p class="sidebar-trigger-search" data-target="#scanModal" data-toggle="modal">
+<span class="ion-ios-barcode-outline"></span>
+</p>
+</div>
+<div class="header-cart common-style" id="ProductGuide_Icon" style="display: none;">
+<p class="sidebar-trigger-cart" data-target="#myModal--effect-pulses" data-toggle="modal">
+<span class="ionicons ion-document-text" title="Product Guide"></span>
+</p>
+</div>
+<div class="isc-show-notification header-cart common-style">
+<p class="sidebar-trigger-search">
+<span class="ion-android-notifications-none isc-ion-notification isc-dis-not-data" id="shownotifications_btn" style="display: block;">
+<sup id="notification_count"></sup>
+</span>
+</p>
+<div class="isc-set-scroll-noti">
+<div class="isc-notifi-drpdwn" id="noticationarea" style="display: none;">
+<div class="container">
+<div class="isc-notif-cont">
+<div class="cell-left">
+<h5 class="isc-item-title-cont-p1 isc-color-p1">Notification </h5>
+</div>
+<div class="cell-right">
+<h5 class="isc-item-title-cont-p1 isc-color-p1" id="clearnotifications_btn" style="cursor: pointer">Clear All </h5>
+</div>
+<div class="div-col-100pers isc-notify-sep" id="notifications_list">No data found</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="header-cart common-style" id="AddCart_Icon" style="display: block;">
+<p class="sidebar-trigger-cart" data-target="#myModal--effect-pulse" data-toggle="modal" title="Add To Cart">
+<span class="ion-bag isc-ion-bag"><sup id="Cart_count">0</sup></span>
+</p>
+</div>
+<div class="header-cart common-style" id="User_Icon" style="display: block;">
+<p class="sidebar-trigger-user">
+<a href="#"><span class="ionicons ion-android-person isc-ion-person" title="Sign In"></span></a>
+</p>
+</div>
+<div class="header-cart common-style theme-toggle-wrap">
+<button aria-label="Switch to dark theme" aria-pressed="false" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" type="button">
+<i aria-hidden="true" class="fa fa-moon-o theme-icon theme-icon-moon"></i>
+<i aria-hidden="true" class="fa fa-sun-o theme-icon theme-icon-sun"></i>
+</button>
+</div>
+<button class="customerlogin" style="display:none" title="Customer Login">Customer Login</button>
+<ul class="isc-logout-dropdown" id="SideBar">
+<div class="isc-login-name">
+<h6><span class="isc-login-sec-title" id="LoggedInUser"></span><a class="isc-login-sec-switch" id="switchuser" style="color:rgb(21, 137, 238); cursor:pointer; display:none;">(Switch Account)</a>
+</h6>
+</div>
+<li class="Signout_Header_Btn"><a href="#"><i class="fa fa-power-off"></i>  Logout </a></li>
+</ul>
+<div class="header-sidebar mobile-hide-sidebar common-style">
+<button class="btns btn-lgs btn-primarys" data-target="#largeModal" data-toggle="modal" title="View" type="button">
+<span class="ion-navicon"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="mobile-menu-area d-md-block col-md-12 col-lg-12 col-12 d-lg-none d-xl-none">
+<div class="mobile-menu">
+<nav id="mobile-menu-active" style="display: block;">
+<ul class="menu-overflow">
+<li><a href="products.html">Products</a> </li>
+<li><a href="contact.html">Contact Us</a></li>
+<li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
+<li class="myprofile_btn"><a href="account.html">My Profile</a></li>
+<li class="orders_btn"><a href="orders.html">Orders</a></li>
+<li><a href="wishlist.html">Wishlist</a></li>
+<li class="mainsignout_btn"><a href="#">Sign Out</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="header-space"></div>
+
+<div class="nf-layout" id="nfLayout">
+<aside class="nf-cats shop-sidebar" aria-label="Categories"></aside>
+<main class="nf-main">
+
+<div id="nfCheckoutMain">
+<div class="nf-card">
+<h1 class="nf-page-title">Checkout</h1>
+<p class="nf-page-lead">Confirm the order, choose a delivery date, and complete the transaction.</p>
+<div class="nf-check-grid">
+<div>
+<h3 style="margin:0 0 8px;color:#0f3c7a;font-size:14px">Order summary</h3>
+<div id="nfCheckoutSummary"></div>
+</div>
+<div>
+<div class="nf-field">
+<label for="nfDeliveryDate">Delivery Date</label>
+<input id="nfDeliveryDate" type="date" required>
+<p class="nf-cutoff">Please submit your orders by <strong>2:30 PM</strong> for next-day delivery. For Monday deliveries, orders must be submitted by <strong>2:30 PM</strong> on Friday.</p>
+</div>
+<button type="button" class="nf-notes-toggle" id="nfNotesToggle">Add order notes (optional)</button>
+<div class="nf-field" id="nfNotesWrap" hidden>
+<label for="nfOrderNotes">Order Notes</label>
+<input id="nfOrderNotes" type="text" maxlength="160" placeholder="Optional delivery note">
+</div>
+<button type="button" class="nf-btn nf-btn-primary" id="nfComplete" style="width:100%">Complete Transaction</button>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+</div>
+<footer class="footer-area gray-bg isc-site-footer">
+<div class="container">
+<div class="row">
+<div class="col-lg-3 col-md-4 col-12">
+<div class="footer-link-sec">
+<ul class="footer-link">
+<li><a>Terms Of Service</a></li>
+<li><a>Privacy Note</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-6 col-md-4 col-12">
+<div class="footer-widget">
+<div class="footer-widget-m-content text-center">
+<div class="footer-logo">
+<a>
+<img alt="" class="img-logo-footer" src="assets/orig/naturalfoodslogo.png?v1796089651530?v1796089653033"/>
+</a>
+</div>
+<p>Copyright © Natural Foods Inc. All rights reserved.</p>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-4 col-12">
+<div class="footer-widget f-right">
+<div class="footer-widget-r-content">
+<ul>
+<li><span>Phone :</span> (718) 673-0900</li>
+<li style="display: block;"><span>Email : </span><a>orders@naturalfoodsinc.com</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div></div>
+<script src="assets/orig/lib/jquery.min.js"></script>
+<script src="assets/orig/lib/popper.js"></script>
+<script src="assets/orig/lib/bootstrap.min.js"></script>
+<script src="assets/copy/data.js"></script>
+<script src="assets/copy/core.js"></script>
+<script src="assets/copy/ux.js"></script>
+<script src="assets/copy/checkout-min.js"></script>
+<script src="assets/copy/review.js"></script>
+<script src="assets/copy/comments.js"></script>
+<script src="assets/copy/suggest.js"></script>
+<script src="assets/copy/errors.js"></script>
+<script src="assets/copy/submit.js"></script>
+</body></html>

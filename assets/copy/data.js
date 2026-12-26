@@ -163,12 +163,21 @@ NF.categorySortKey=function(p){
 };
 NF.SEED_WISH = ["1018", "1017", "1120"];
 NF.CUSTOMER = {store:"NJ NEW ERA", phone:"-", address:"259 PARK AVE, PATERSON, NJ - 07501"};
-/* lines: [productid, qty, price per unit, name as the order shows it]. The View window lists these four lines and
-   Sub Total $302.10; its product list has a scroll bar, so there may be more lines that weren't captured. */
+/* Frequently ordered wholesale SKUs for the Product Guide quick-order table. */
+NF.GUIDE_IDS = ["1018","1017","1016","1015","1022","44","43","45","47","46","48","1135","1136","1170","1175","1174","1171","36","64","18"];
+/* lines: [productid, qty, price per unit, name]. Sample wholesale orders for the review copy. */
 NF.SEED_ORDERS = [
-  {presale:"156642", orderDate:"2026-09-25", deliveryDate:"2026-09-26", status:"Order Completed", subtotal:302.10,
+  {presale:"156801", orderDate:"2026-12-24", deliveryDate:"2026-12-28", status:"Undelivered",
+   lines:[["1018",4,28.78,"#101 Sunshine JB White Foam"],["1017",2,32.85,"#102 Sunshine XL White Foam"],["44",1,53.88,"#121 Sunshine Farms Organic JB"],["1170",2,74.85,"#690 Sunrise Valley Farms Pasture Raised LG BR"]]},
+  {presale:"156788", orderDate:"2026-12-23", deliveryDate:"2026-12-29", status:"Undelivered",
+   lines:[["47",3,41.88,"#131 Sunshine Farms Cage Free JB"],["46",2,40.35,"#132 Sunshine Farms Cage Free LG"],["1175",4,45.81,"#692 Sunrise Valley Farms Pasture Raised LG BR 6pk"]]},
+  {presale:"156642", orderDate:"2026-09-25", deliveryDate:"2026-09-26", status:"Delivered", subtotal:302.10,
    lines:[["1017",2,20.40,"#102 SunShine XL White Foam"],["1091",2,30.30,"#115 SunShine LG 18Pk Brown Foam"],["1127",1,59.85,"#125 Sunshine Farms Organic XL"],["1015",5,16.20,"#104 SunShine MED White Foam"]],
-   track:[["2026-09-25T16:00"],["2026-09-25T16:21"],["2026-09-25T19:38"],["2026-09-26T13:53"]]}
+   track:[["2026-09-25T16:00"],["2026-09-25T16:21"],["2026-09-25T19:38"],["2026-09-26T13:53"]]},
+  {presale:"156510", orderDate:"2026-12-10", deliveryDate:"2026-12-11", status:"Delivered",
+   lines:[["1016",3,32.40,"#103 Sunshine LG White Foam"],["1015",6,21.00,"#104 Sunshine MED White Foam"],["43",2,58.35,"#122 Sunshine Farms Organic LG"],["36",1,45.54,"#153 Eggland's Best LG White"]]},
+  {presale:"156401", orderDate:"2026-12-03", deliveryDate:"2026-12-04", status:"Delivered",
+   lines:[["1174",2,83.85,"#693 Sunrise Valley Farms Pasture Raised Organic LG BR"],["1171",3,37.74,"#696 Sunrise Valley Farms Pasture Raised Heirloom Blue"],["64",2,47.34,"#192 Land O'lakes ALL Natural LG"]]}
 ];
 NF.COMPANY = {name:"Natural Foods Inc.", phone:"(718) 673-0900", email:"orders@naturalfoodsinc.com",
   address:["159 Hanse Ave,","Freeport,","NY 11520, United States"]};

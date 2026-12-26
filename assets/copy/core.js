@@ -31,6 +31,7 @@ document.addEventListener("error",function(e){ var t=e.target; if(!t||t.tagName!
 /* state */
 /* seeded4: the live account's data (earlier copies used sample data and other product ids, so it is replaced once) */
 if(!NF.get("seeded4")){ NF.set("wish",NF.SEED_WISH.slice()); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded4",1); try{ localStorage.removeItem("nfcopy:seeded3"); }catch(e){} }
+if(!NF.get("seeded5")){ NF.set("orders",NF.SEED_ORDERS); NF.set("seeded5",1); }
 NF.cart = function(){ return NF.get("cart",{}); };
 NF.setCart = function(c){ NF.set("cart",c); NF.renderCartPanel(); };
 NF.cartCount = function(){ var c=NF.cart(),n=0; for(var k in c) n+=c[k]; return n; };
@@ -39,6 +40,40 @@ NF.inWish = function(id){ return NF.wish().indexOf(String(id))>=0; };
 NF.toggleWish = function(id){ id=String(id); var w=NF.wish(),i=w.indexOf(id); if(i>=0) w.splice(i,1); else w.push(id); NF.set("wish",w); return i<0; };
 NF.orders = function(){ return NF.get("orders",[]); };
 NF.addToCart = function(id,q){ var c=NF.cart(); c[id]=(c[id]||0)+(q||1); NF.setCart(c); NF.toast("success","Product added to cart","Success"); };
+NF.addManyToCart = function(items){
+  var c=NF.cart(), n=0;
+  (items||[]).forEach(function(it){ var q=Math.max(0,parseInt(it.qty,10)||0); if(!q) return; c[it.id]=(c[it.id]||0)+q; n+=q; });
+  if(!n){ NF.toast("error","Enter a quantity for at least one item.","Cart"); return 0; }
+  NF.setCart(c); NF.toast("success", n+" item"+(n===1?"":"s")+" added to cart","Success");
+  return n;
+};
+NF.replaceCart = function(lines){
+  var c={};
+  (lines||[]).forEach(function(l){ var id=String(l[0]||l.id), q=Math.max(0,parseInt(l[1]||l.qty,10)||0); if(q) c[id]=q; });
+  NF.setCart(c);
+};
+NF.cartTotal = function(){ var c=NF.cart(), t=0; Object.keys(c).forEach(function(id){ var p=NF.byId(id); if(p) t+=p.price*c[id]; }); return t; };
+NF.orderTotal = function(o){ if(!o) return 0; if(o.subtotal!=null) return o.subtotal; return (o.lines||[]).reduce(function(s,l){ return s+l[1]*l[2]; },0); };
+NF.nextOrderNumber = function(){
+  var max=156800; NF.orders().forEach(function(o){ var n=+o.presale; if(n>max) max=n; });
+  return String(max+1);
+};
+NF.saveOrders = function(list){ NF.set("orders", list); };
+NF.nextDeliveryDate = function(now){
+  now=now||new Date();
+  var d=new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var after=now.getHours()>14 || (now.getHours()===14 && now.getMinutes()>=30);
+  d.setDate(d.getDate()+(after?2:1));
+  while(d.getDay()===0) d.setDate(d.getDate()+1);
+  return d;
+};
+NF.isoDate = function(d){ d=d||new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); };
+NF.isValidDelivery = function(iso){
+  if(!iso) return false;
+  var d=new Date(iso+"T12:00:00"); if(isNaN(d.getTime())||d.getDay()===0) return false;
+  var min=NF.nextDeliveryDate(); min.setHours(0,0,0,0); d.setHours(0,0,0,0);
+  return d>=min;
+};
 
 /* toastr-style toasts (uses the original toastr.css) */
 NF.toast = function(type,msg,title){
@@ -78,6 +113,7 @@ NF.renderCartPanel = function(){
   $("#Lst_Cartitems").html(html);
   $("#Cart_count").text(qty); $("#AddCart_Total_Items").text(qty);
   $("#AddCart_Total_Price").text("$ "+(qty?NF.fmt(price):"0"));
+  if(NF.renderCartSide) NF.renderCartSide();
   $(document).trigger("nf:cart");
 };
 
@@ -101,12 +137,13 @@ NF.initHeader = function(){
   $(document).on("click","#clearnotifications_btn",function(){ $("#noticationarea").hide(); });
   /* cart panel */
   NF.renderCartPanel();
-  $(document).on("click","[data-cartplus],[data-cartminus]",function(e){ e.preventDefault(); var id=this.dataset.cartplus||this.dataset.cartminus, c=NF.cart(); c[id]=Math.max(1,(c[id]||1)+(this.dataset.cartplus?1:-1)); NF.setCart(c); });
-  $(document).on("change","[data-cartqty]",function(){ var c=NF.cart(); c[this.dataset.cartqty]=Math.max(1,parseInt(this.value,10)||1); NF.setCart(c); });
+  $(document).on("click","[data-cartplus],[data-cartminus]",function(e){ e.preventDefault(); var id=this.dataset.cartplus||this.dataset.cartminus, c=NF.cart(); var q=(c[id]||1)+(this.dataset.cartplus?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
+  $(document).on("change","[data-cartqty]",function(){ var c=NF.cart(); var q=parseInt(this.value,10)||0; if(q<=0) delete c[this.dataset.cartqty]; else c[this.dataset.cartqty]=q; NF.setCart(c); });
   $(document).on("click","[data-cartremove]",function(){ var c=NF.cart(); delete c[this.dataset.cartremove]; NF.setCart(c); NF.toast("success","Product removed from cart","Success"); });
   $(document).on("click","[data-cartwish]",function(e){ e.preventDefault(); NF.toggleWish(this.dataset.cartwish); NF.renderCartPanel(); });
   $(document).on("click","#ClearAllCartitems_btn",function(){ if(!NF.cartCount()){ NF.toast("error","Your Cart is Empty!","Error"); return; } NF.setCart({}); });
-  $("#Checkout_btn").attr("href","cart.html").on("click",function(e){ if(!NF.cartCount()){ e.preventDefault(); NF.toast("error","Your Cart is Empty!","Error"); } });
+  $("#Checkout_btn").attr("href","checkout.html").on("click",function(e){ if(!NF.cartCount()){ e.preventDefault(); NF.toast("error","Your Cart is Empty!","Error"); } });
+  if(NF.initUx) NF.initUx();
   /* scanner: the device picker only shows once a camera is found */
   $(".camera-dropdown-area").hide();
   $(document).on("click","#scanproduct",function(){ $("#scaninfo").text("Camera scanning is turned off in this review copy."); });
