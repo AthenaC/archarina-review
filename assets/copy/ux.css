@@ -11,6 +11,11 @@ body.nf-ux{background:#f6f8fb}
 .nf-cats,.nf-cart-side{background:#fff;border:1px solid #e3e8ef;border-radius:8px}
 .nf-cats{padding:12px}
 .nf-cats .sidebar-title{color:#0f3c7a;font-size:15px;font-weight:700;text-transform:uppercase;border-bottom:1px solid #e3e8ef;padding-bottom:8px;margin:0 0 10px}
+.nf-cats .sidebar-search{position:relative}
+.nf-cats .sidebar-search input{width:100%;height:36px;border:1px solid #d5dde6;border-radius:4px;padding:0 36px 0 10px;font-size:13px}
+.nf-cats .sidebar-search button{position:absolute;right:4px;top:4px;width:28px;height:28px;border:0;background:none;color:#1589ee;cursor:pointer}
+.nf-ux .shop-sidebar .sidebar-widget.mb-15:has(#home_specfilters:empty),
+.nf-ux .shop-detailsidebar .sidebar-widget.mb-40:has(#home_specfilters:empty){display:none}
 .nf-cats .special-category-link,.nf-cats .categories_lst{display:flex;align-items:center;gap:8px;color:#0f3c7a;text-decoration:none;padding:7px 8px;border-radius:4px;cursor:pointer}
 .nf-cats .categories_lst.active,.nf-cats .special-category-link:hover,.nf-cats .categories_lst:hover{background:#eef6fd;color:#1589ee}
 .nf-main{min-width:0}

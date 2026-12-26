@@ -40,10 +40,11 @@ function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
 }
 NF.categoryRailHtml = function(){
-  var cur=NF.catalogNav(), s='<div class="sidebar-widget mb-20"><h3 class="sidebar-title">Special Categories</h3><div class="sidebar-categories spl-categories"><ul id="category-list">'+
-    '<li data-splcat="All"><a class="special-category-link" href="products.html?splProd=All"><i class="fa fa-th category-icon"></i><span>All Products</span></a></li>'+
-    '<li data-splcat="PG_New"><a class="special-category-link" href="products.html?splCateg=PG_New"><i class="fa fa-gift category-icon"></i><span>New Products</span></a></li></ul></div></div>';
-  var c='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Categories</h3><div class="sidebar-categories isc-style-1"><div id="homepage_categories">';
+  var cur=NF.catalogNav();
+  var s='<div class="sidebar-widget mb-20"><div class="sidebar-search"><form onsubmit="return false" novalidate>'+
+    '<input class="nf-side-search" placeholder="Search Products..." type="text"/>'+
+    '<button class="nf-side-search-btn" type="button"><i class="ion-ios-search-strong"></i></button></form></div></div>';
+  var c='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Categories</h3><div class="sidebar-categories isc-style-1"><div class="nf-rail-categories">';
   NF.CATEGORIES.forEach(function(x){
     var on=cur.brand===x.id;
     c+=catLabel(x, on && !(x.id==="sunshine"&&cur.sub), on && x.id==="sunshine" && cur.sub ? " is-parent" : "");
@@ -163,6 +164,12 @@ NF.initUx = function(){
     if(page()==="products") return;
     location.href=NF.catalogHref(this.dataset.brandid, this.dataset.subid||"");
   });
+  function goSideSearch(el){
+    var q=($(el).closest(".sidebar-search").find(".nf-side-search").val()||"").trim();
+    location.href="products.html?splProd=All"+(q?"&q="+encodeURIComponent(q):"");
+  }
+  $(document).on("click",".nf-side-search-btn",function(){ goSideSearch(this); });
+  $(document).on("keyup",".nf-side-search",function(e){ if(e.key==="Enter") goSideSearch(this); });
   $(window).on("resize", function(){ ensureChrome(); NF.renderCartSide(); });
 };
 

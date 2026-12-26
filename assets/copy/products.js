@@ -66,11 +66,7 @@ function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
 }
 function sidebar(){
-  var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cur=nav();
-  var s='<li data-splcat="All"><a class="special-category-link" href="products.html?splProd=All"><i class="fa fa-th category-icon"></i><span>All Products</span></a></li>';
-  [["PG_New","fa-gift","New Products"]].forEach(function(x){
-    s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="products.html?splCateg='+x[0]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+'</span></a></li>'; });
-  $("#category-list").html(s);
+  var spl=NF.qs("splCateg"), cur=nav();
   var c=""; NF.CATEGORIES.forEach(function(x){
     var on=!spl && cur.brand===x.id;
     c+=catLabel(x, on && !(x.id==="sunshine"&&cur.sub), on && x.id==="sunshine" && cur.sub ? " is-parent" : "");
@@ -82,8 +78,6 @@ function sidebar(){
   });
   $("#homepage_categories").html(c);
   renderSubs();
-  /* suggestion preview: highlight the current special category (the live page never manages to) */
-  if(NF.sugOn&&NF.sugOn("cat-active")){ var curSpl=all?"All":spl; if(curSpl) $('#category-list li[data-splcat="'+curSpl+'"]').addClass("active"); }
 }
 function renderSubs(){
   var cur=nav(), box=$("#nf-brand-subs");
@@ -110,7 +104,6 @@ function applyNav(brand, sub){
   var href=NF.catalogHref(brand, sub, st.q?"q="+encodeURIComponent(st.q):"");
   history.replaceState(null,"",href);
   $(".categories_lst").removeClass("active");
-  $("#category-list li").removeClass("active");
   st.page=1; sidebar(); render(); closeMobileNav();
 }
 $(function(){
