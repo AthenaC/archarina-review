@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="account"><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><title>My Account</title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="account"><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><title>My Profile</title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/orig/bootstrap.min.css" /><link rel="stylesheet" href="assets/orig/magnific-popup.css" /><link rel="stylesheet" href="assets/orig/animate.css" /><link rel="stylesheet" href="assets/orig/owl.carousel.min.css" /><link rel="stylesheet" href="assets/orig/slinky.min.css" /><link rel="stylesheet" href="assets/orig/meanmenu.min.css" /><link rel="stylesheet" href="assets/orig/slick.css" /><link rel="stylesheet" href="assets/orig/ionicons.min.css" /><link rel="stylesheet" href="assets/orig/bundle.css" /><link rel="stylesheet" href="assets/orig/style.css" /><link rel="stylesheet" href="assets/orig/responsive.css" />
     <link rel="stylesheet" href="assets/orig/theme.css" />
     <link rel="stylesheet" href="assets/orig/font-awesome.css" /><link rel="stylesheet" href="assets/orig/toastr.css" /><link rel="stylesheet" href="assets/orig/DatePicker.css" />
@@ -305,22 +305,12 @@
                             <div class="col-lg-6 menu-none-block menu-center isc-product360-header">
                                 <div class="main-menu">
                                     <nav>
-                                        <ul id="navigation_list"><li><a href="products.html?splProd=All"> Products</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="wishlist.html"> Wishlist</a></li></ul>
+                                        <ul id="navigation_list"><li><a href="products.html?splProd=All"> Products</a></li><li><a href="contact.html">Contact Us</a></li></ul>
                                     </nav>
                                 </div>
                             </div>
                             <div class="col-lg-3 col-md-6 col-6 isc-header-seac-cart isc-product360-header">
                                 <div class="header-search-cart">
-                                    <div class="header-search common-style" id="barcodescanner_Icon" style="display: block;">
-                                        <p class="sidebar-trigger-search" data-toggle="modal" data-target="#scanModal">
-                                            <span class="ion-ios-barcode-outline"></span>
-                                        </p>
-                                    </div>
-                                    <div class="header-cart common-style" id="ProductGuide_Icon" style="display: none;">
-                                        <p class="sidebar-trigger-cart" data-toggle="modal" data-target="#myModal--effect-pulses">
-                                            <span class="ionicons ion-document-text" title="Product Guide"></span>
-                                        </p>
-                                    </div>
                                     <div class="isc-show-notification header-cart common-style">
                                         <p class="sidebar-trigger-search">
                                             <span class="ion-android-notifications-none isc-ion-notification  isc-dis-not-data" id="shownotifications_btn" style="display: block;">
@@ -382,8 +372,8 @@
                                             <li><a href="contact.html">Contact Us</a></li>
                                             <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
                                             <li class="myprofile_btn"><a href="account.html">My Profile</a></li>
-                                            <li class="orders_btn"><a href="orders.html">Orders</a></li>
-                                            <li><a href="wishlist.html">Wishlist</a></li>
+                                            <li class="orders_btn"><a href="account.html#orders">Orders</a></li>
+                                            
                                             <li class="mainsignout_btn"><a href="#">Sign Out</a></li>
                                         </ul>
                                     </nav>
@@ -418,7 +408,7 @@
                                 <ul>
                                     <li><a href="home.html">
                                         <i class="fa fa-home" aria-hidden="true"></i>Home </a></li>
-                                    <li><a href="orders.html">
+                                    <li><a href="account.html#orders">
                                         <i class="fa fa-shopping-basket"></i>Orders </a></li>
                                     <li><a href="products.html">
                                         <i class="fa fa-cab"></i>Products </a></li>
@@ -439,44 +429,93 @@
                     </div>
                 </div>
             </div>
-    <div class="about-story ptb-100 isc-customer-information">
-        <div class="customer-information-container">
-            <div class="isc-customer-in">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12 col-12">
-                            <div class="about-story isc-about-story">
-                                <div class="isc-about-story-left">
-                                    <span class="isc-about-icon"><i class="ionicons ion-android-person"></i></span>
+    <div class="nf-account-page" id="nfAccountPage">
+        <main class="nf-account-main">
+            <section class="isc-customer-details nf-profile" id="profile" aria-label="Customer Details">
+                <div class="isc-customer-header nf-profile-header">
+                    <span class="nf-profile-avatar" aria-hidden="true"><i class="ionicons ion-android-person"></i></span>
+                    <h1 class="nf-profile-name" data-cust="store">NJ NEW ERA</h1>
+                </div>
+                <div class="isc-main nf-profile-body">
+                    <aside class="isc-main-left nf-profile-summary">
+                        <div class="nf-profile-summary-item">
+                            <span class="nf-profile-summary-icon" aria-hidden="true"><i class="fa fa-envelope-o"></i></span>
+                            <div>
+                                <p class="nf-profile-label">Email Address</p>
+                                <p class="nf-profile-value" data-cust="email">office@naturalfoodsinc.com</p>
+                            </div>
+                        </div>
+                        <div class="nf-profile-summary-item">
+                            <span class="nf-profile-summary-icon" aria-hidden="true"><i class="fa fa-phone"></i></span>
+                            <div>
+                                <p class="nf-profile-label">Primary Contact</p>
+                                <p class="nf-profile-value" data-cust="phone">-</p>
+                            </div>
+                        </div>
+                    </aside>
+                    <div class="main-right nf-profile-main">
+                        <div class="tabs-wrapper">
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li class="active" role="presentation"><a href="#profile" role="tab">CUSTOMER DETAILS</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active isc-custom-detail" id="customer-details">
+                                <div class="nf-profile-grid">
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">First Name</p>
+                                        <p class="nf-profile-value" data-cust="firstName">NJ NEW ERA</p>
+                                    </div>
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Last Name</p>
+                                        <p class="nf-profile-value" data-cust="lastName">-</p>
+                                    </div>
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Primary Email Address</p>
+                                        <p class="nf-profile-value" data-cust="email">office@naturalfoodsinc.com</p>
+                                    </div>
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Secondary Email Address</p>
+                                        <p class="nf-profile-value" data-cust="secondaryEmail">-</p>
+                                    </div>
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Primary Contact</p>
+                                        <p class="nf-profile-value" data-cust="phone">-</p>
+                                    </div>
                                 </div>
-                                <div class="isc-about-story-middle">
-                                    <h4>Manage Profile</h4>
-                                    <h5>Manage Your Profile Information</h5>
-                                </div>
-                                <div class="isc-about-story-last">
-                                    <a href="#"><span class="isc-last-icon"><i class="ionicons ion-android-arrow-dropright-circle"></i></span></a>
+                                <hr class="nf-profile-divider" />
+                                <div class="nf-profile-grid">
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Delivery Address</p>
+                                        <p class="nf-profile-value" data-cust="address">259 PARK AVE, PATERSON, NJ, USA - 07501</p>
+                                    </div>
+                                    <div class="nf-profile-field">
+                                        <p class="nf-profile-label">Billing Address</p>
+                                        <p class="nf-profile-value" data-cust="address">259 PARK AVE, PATERSON, NJ, USA - 07501</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-6 col-md-12 col-12">
-                            <div class="about-story isc-about-story">
-                                <div class="isc-about-story-left">
-                                    <span class="isc-about-icon"><i class="ionicons ion-cube"></i></span>
-                                </div>
-                                <div class="isc-about-story-middle">
-                                    <h4>My Orders</h4>
-                                    <h5>Check Your Order Status</h5>
-                                </div>
-                                <div class="isc-about-story-last">
-                                    <a href="orders.html"><span class="isc-last-icon"><i class="ionicons ion-android-arrow-dropright-circle"></i></span></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
+
+            <section class="nf-card nf-account-orders" id="orders">
+                <h2 class="nf-page-title">Previous Orders</h2>
+                <p class="nf-page-lead">Review undelivered and delivered wholesale orders, then reorder in one click.</p>
+                <div class="nf-orders-block">
+                    <h3>UNDELIVERED ORDERS</h3>
+                    <p class="nf-orders-hint">Swipe sideways to see Cost and Actions.</p>
+                    <div id="nfUndelivered"></div>
+                </div>
+                <div class="nf-orders-block">
+                    <h3>DELIVERED ORDERS</h3>
+                    <p class="nf-orders-hint">Swipe sideways to see Cost and Actions.</p>
+                    <div id="nfDelivered"></div>
+                </div>
+            </section>
+        </main>
+    </div>
             <footer class="footer-area gray-bg isc-site-footer">
                 <div class="container">
                     <div class="row">
@@ -606,8 +645,8 @@
                                 <ul>
                                     <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
                                     <li data-userpermission-check="Products.ViewProducts.None" class="myprofile_btn"><a href="account.html">My Profile</a></li>
-                                    <li data-userpermission-check="Products.ViewProducts.None" class="orders_btn"><a href="orders.html">Orders</a></li>
-                                    <li data-userpermission-check="Products.ViewProducts.None" class="wishlist_btn"><a href="wishlist.html">Wishlist</a></li>
+                                    <li data-userpermission-check="Products.ViewProducts.None" class="orders_btn"><a href="account.html#orders">Orders</a></li>
+                                    
                                     <li data-userpermission-check="Products.ViewProducts.None"><a href="products.html?splProd=All">Shop</a></li>
                                     <li class="mainsignout_btn"><a href="#">Sign Out</a></li>
                                     <li class="panel">
@@ -636,38 +675,6 @@
                 <span class="text" style="font-size: 12px;">Powered by Natural Foods Inc </span>
             </div>
         </div>
-    <div class="modal fade" id="scanModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content isc-barcode-modal-content">
-                <div class="modal-header">
-                    <h3>Bar Code Scanner</h3>
-                    <button type="button" class="close" data-dismiss="modal" id="closeScanModal" aria-label="Close" title="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body isc-barcode-modal-body">
-                    <div class="isc-barcode-capture">
-                        <h2>Click To Scan</h2>
-                        <div class="isc-barcode-main">
-                            <div class="text-center">
-                                <div class="camera-dropdown-area" style="display: none;">
-                                    <select id="deviceSelection">
-                                    </select>
-                                </div>
-                                <div class="camera-position-area" id="scanproduct">
-                                    <div class="camera-icon">
-                                        <i class="fa fa-camera" aria-hidden="true"></i>
-                                    </div>
-                                    <div id="interactive" class="viewport"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <p id="scaninfo" style="margin-top: 10px;"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content isc-barcode-modal-content">
@@ -812,4 +819,4 @@
         </div>
     </div>
     <a id="scrollUp" href="#top" style="display: none; position: fixed; z-index: 2147483647;"><i class="ion-arrow-up-c"></i></a>
-<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/account.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script src="assets/copy/suggest.js"></script><script src="assets/copy/errors.js"></script><script src="assets/copy/submit.js"></script><script>$(function(){if(!NF.requireLogin())return;NF.initHeader();});</script></body></html>
+<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/ux.js"></script><script src="assets/copy/account.js"></script><script src="assets/copy/previous-orders.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script src="assets/copy/suggest.js"></script><script src="assets/copy/errors.js"></script><script src="assets/copy/submit.js"></script></body></html>

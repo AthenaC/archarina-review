@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="wishlist"><head><meta charset="utf-8"/><meta content="ie=edge" http-equiv="x-ua-compatible"/><title>Product Guide</title><meta name="description"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="wishlist"><head><script>location.replace("products.html?splProd=All")</script><meta charset="utf-8"/><meta content="ie=edge" http-equiv="x-ua-compatible"/><title>Product Guide</title><meta name="description"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="assets/orig/bootstrap.min.css" rel="stylesheet"/><link href="assets/orig/magnific-popup.css" rel="stylesheet"/><link href="assets/orig/animate.css" rel="stylesheet"/><link href="assets/orig/owl.carousel.min.css" rel="stylesheet"/><link href="assets/orig/slinky.min.css" rel="stylesheet"/><link href="assets/orig/meanmenu.min.css" rel="stylesheet"/><link href="assets/orig/slick.css" rel="stylesheet"/><link href="assets/orig/ionicons.min.css" rel="stylesheet"/><link href="assets/orig/bundle.css" rel="stylesheet"/><link href="assets/orig/style.css" rel="stylesheet"/><link href="assets/orig/responsive.css" rel="stylesheet"/>
 <link href="assets/orig/theme.css" rel="stylesheet"/>
 <link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/toastr.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
@@ -305,22 +305,12 @@
 <div class="col-lg-6 menu-none-block menu-center isc-product360-header">
 <div class="main-menu">
 <nav>
-<ul id="navigation_list"><li><a href="products.html?splProd=All"> Products</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="wishlist.html"> Wishlist</a></li></ul>
+<ul id="navigation_list"><li><a href="products.html?splProd=All"> Products</a></li><li><a href="contact.html">Contact Us</a></li></ul>
 </nav>
 </div>
 </div>
 <div class="col-lg-3 col-md-6 col-6 isc-header-seac-cart isc-product360-header">
 <div class="header-search-cart">
-<div class="header-search common-style" id="barcodescanner_Icon" style="display: block;">
-<p class="sidebar-trigger-search" data-target="#scanModal" data-toggle="modal">
-<span class="ion-ios-barcode-outline"></span>
-</p>
-</div>
-<div class="header-cart common-style" id="ProductGuide_Icon" style="display: none;">
-<p class="sidebar-trigger-cart" data-target="#myModal--effect-pulses" data-toggle="modal">
-<span class="ionicons ion-document-text" title="Product Guide"></span>
-</p>
-</div>
 <div class="isc-show-notification header-cart common-style">
 <p class="sidebar-trigger-search">
 <span class="ion-android-notifications-none isc-ion-notification isc-dis-not-data" id="shownotifications_btn" style="display: block;">
@@ -382,8 +372,8 @@
 <li><a href="contact.html">Contact Us</a></li>
 <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
 <li class="myprofile_btn"><a href="account.html">My Profile</a></li>
-<li class="orders_btn"><a href="orders.html">Orders</a></li>
-<li><a href="wishlist.html">Wishlist</a></li>
+<li class="orders_btn"><a href="account.html#orders">Orders</a></li>
+
 <li class="mainsignout_btn"><a href="#">Sign Out</a></li>
 </ul>
 </nav>
@@ -418,7 +408,7 @@
 <ul>
 <li><a href="home.html">
 <i aria-hidden="true" class="fa fa-home"></i>Home </a></li>
-<li><a href="orders.html">
+<li><a href="account.html#orders">
 <i class="fa fa-shopping-basket"></i>Orders </a></li>
 <li><a href="products.html">
 <i class="fa fa-cab"></i>Products </a></li>
@@ -650,8 +640,8 @@
 <ul>
 <li class="mainsignin_btn" style="display: none;"><a href="login.html">Sign In</a></li>
 <li class="myprofile_btn" data-userpermission-check="Products.ViewProducts.None"><a href="account.html">My Profile</a></li>
-<li class="orders_btn" data-userpermission-check="Products.ViewProducts.None"><a href="orders.html">Orders</a></li>
-<li class="wishlist_btn" data-userpermission-check="Products.ViewProducts.None"><a href="wishlist.html">Wishlist</a></li>
+<li class="orders_btn" data-userpermission-check="Products.ViewProducts.None"><a href="account.html#orders">Orders</a></li>
+
 <li data-userpermission-check="Products.ViewProducts.None"><a href="products.html?splProd=All">Shop</a></li>
 <li class="mainsignout_btn"><a href="#">Sign Out</a></li>
 <li class="panel">
@@ -678,38 +668,6 @@
 <br/>
 <span class="text" style="font-size: 22px;">eCommerce</span>
 <span class="text" style="font-size: 12px;">Powered by Natural Foods Inc </span>
-</div>
-</div>
-<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="scanModal" role="dialog" tabindex="-1">
-<div class="modal-dialog" role="document">
-<div class="modal-content isc-barcode-modal-content">
-<div class="modal-header">
-<h3>Bar Code Scanner</h3>
-<button aria-label="Close" class="close" data-dismiss="modal" id="closeScanModal" title="Close" type="button">
-<span aria-hidden="true">×</span>
-</button>
-</div>
-<div class="modal-body isc-barcode-modal-body">
-<div class="isc-barcode-capture">
-<h2>Click To Scan</h2>
-<div class="isc-barcode-main">
-<div class="text-center">
-<div class="camera-dropdown-area" style="display: none;">
-<select id="deviceSelection">
-</select>
-</div>
-<div class="camera-position-area" id="scanproduct">
-<div class="camera-icon">
-<i aria-hidden="true" class="fa fa-camera"></i>
-</div>
-<div class="viewport" id="interactive"></div>
-</div>
-</div>
-</div>
-<p id="scaninfo" style="margin-top: 10px;"></p>
-</div>
-</div>
-</div>
 </div>
 </div>
 <div aria-hidden="true" aria-labelledby="confirmationModalLabel" class="modal fade" id="confirmationModal" role="dialog" tabindex="-1">
@@ -856,4 +814,4 @@
 </div>
 </div>
 <a href="#top" id="scrollUp" style="display: none; position: fixed; z-index: 2147483647;"><i class="ion-arrow-up-c"></i></a>
-<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/wishlist.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script src="assets/copy/suggest.js"></script><script src="assets/copy/errors.js"></script><script src="assets/copy/submit.js"></script><script>$(function(){if(!NF.requireLogin())return;NF.initHeader();});</script></body></html>
+<script src="assets/orig/lib/jquery.min.js"></script><script src="assets/orig/lib/popper.js"></script><script src="assets/orig/lib/bootstrap.min.js"></script><script src="assets/copy/data.js"></script><script src="assets/copy/core.js"></script><script src="assets/copy/ux.js"></script><script src="assets/copy/wishlist.js"></script><script src="assets/copy/review.js"></script><script src="assets/copy/comments.js"></script><script src="assets/copy/suggest.js"></script><script src="assets/copy/errors.js"></script><script src="assets/copy/submit.js"></script><script>$(function(){if(!NF.requireLogin())return;NF.initHeader();});</script></body></html>

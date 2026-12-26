@@ -1,0 +1,67 @@
+(function(){
+var NF=window.NF, openId=null;
+function statusOf(o){
+  var s=String(o.status||"");
+  if(/cancel/i.test(s)) return "Cancelled";
+  if(/undeliver|placed|pending/i.test(s)) return "Undelivered";
+  return "Delivered";
+}
+function find(id){ return NF.orders().filter(function(o){ return String(o.presale)===String(id); })[0]; }
+function lineName(l){ var p=NF.byId(l[0]); return l[3] || (p?NF.formatName(p.name):l[0]); }
+function detailHtml(o){
+  var rows=(o.lines||[]).map(function(l){
+    return "<tr><td>"+NF.esc(lineName(l))+"</td><td>"+l[1]+"</td><td>$"+NF.fmt(l[2])+"</td><td>$"+NF.fmt(l[1]*l[2])+"</td></tr>";
+  }).join("");
+  return '<div class="nf-order-detail" data-detail="'+o.presale+'"><table><thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead><tbody>'+rows+
+    '</tbody></table><p style="margin:8px 0 0;font-weight:700">Subtotal: $'+NF.fmt(NF.orderTotal(o))+'</p>'+
+    '<div class="nf-order-actions" style="margin-top:8px"><button type="button" class="pri" data-reorder="'+o.presale+'">Reorder</button></div></div>';
+}
+function row(o, undelivered){
+  var st=statusOf(o);
+  var acts='<div class="nf-order-actions"><button type="button" data-details="'+o.presale+'">Details</button>'+
+    '<button type="button" class="pri" data-reorder="'+o.presale+'">Reorder</button>'+
+    (undelivered && st!=="Cancelled"?'<button type="button" class="danger" data-cancel="'+o.presale+'">Cancel</button>':"")+"</div>";
+  var extra=openId===String(o.presale)?'<tr class="nf-detail-row"><td colspan="5">'+detailHtml(o)+"</td></tr>":"";
+  return "<tr><td>"+NF.esc(o.presale)+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
+}
+function table(list, undelivered){
+  var none='<tr><td colspan="5" style="text-align:center">No orders</td></tr>';
+  return '<div class="nf-orders-scroll"><table class="nf-orders-table"><colgroup>'+
+    '<col class="nf-col-order"><col class="nf-col-date"><col class="nf-col-delivery"><col class="nf-col-cost"><col class="nf-col-actions">'+
+    '</colgroup><thead><tr><th>Order #</th><th>Order Date</th><th>Expected Delivery Date</th><th>Cost</th><th>Actions</th></tr></thead><tbody>'+
+    (list.map(function(o){ return row(o, undelivered); }).join("")||none)+"</tbody></table></div>";
+}
+function render(){
+  var all=NF.orders().slice().reverse();
+  var und=all.filter(function(o){ var s=statusOf(o); return s==="Undelivered"||s==="Cancelled"; });
+  var del=all.filter(function(o){ return statusOf(o)==="Delivered"; });
+  $("#nfUndelivered").html(table(und, true));
+  $("#nfDelivered").html(table(del, false));
+}
+function reorder(id){
+  var o=find(id); if(!o) return;
+  NF.replaceCart(o.lines);
+  if(NF.banner) NF.banner("Order "+o.presale+" loaded into the cart. Adjust quantities or proceed to checkout.");
+  NF.toast("success","Order "+o.presale+" added to cart","Reorder");
+}
+$(function(){
+  if(!NF.requireLogin()) return;
+  NF.initHeader();
+  render();
+  function scrollToOrders(){
+    var orders=document.getElementById("orders");
+    if(orders) orders.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
+  $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
+  $(document).on("click","[data-details]",function(){ var id=String(this.dataset.details); openId=openId===id?null:id; render(); });
+  $(document).on("click","[data-reorder]",function(){ reorder(this.dataset.reorder); });
+  $(document).on("click","[data-cancel]",function(){
+    var id=this.dataset.cancel, o=find(id); if(!o) return;
+    if(!window.confirm("Cancel order "+id+"? This cannot be undone in the review copy.")) return;
+    var list=NF.orders().map(function(x){ if(String(x.presale)===String(id)) x.status="Cancelled"; return x; });
+    NF.saveOrders(list); openId=null; render();
+    NF.toast("success","Order "+id+" cancelled","Previous Orders");
+  });
+});
+})();
