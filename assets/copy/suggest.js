@@ -22,11 +22,6 @@ var S=[
  {id:"order-labels", hl:"#placedorderlist_tbl td i.fa-repeat,#placedorderlist_tbl td i.fa-eye,#placedorderlist_tbl td i.fa-truck,#completedorderlist_tbl td i.fa-repeat,#completedorderlist_tbl td i.fa-eye,#completedorderlist_tbl td i.fa-truck", page:"orders", title:"Words next to the order action icons", desc:"Reorder / View / Track instead of three bare icons.", fx:{apply:function(){},revert:function(){}}, css:true},
  {id:"contact-subject", hl:"#Contact_Title", page:"contact", title:"Rename 'Your Title' to 'Subject'", desc:"On the Get In Touch form.", fx:keepAttr("#Contact_Title","placeholder","Subject")},
  {id:"acct-tooltip", hl:".isc-ion-person", page:"global", title:"Account icon tooltip says 'My Account'", desc:"Hovering the person icon says 'Sign In' while signed in.", fx:keepAttr(".isc-ion-person","title","My Account")},
- {id:"header-search", hl:"#sg-hsearch", page:"global", title:"Product search in the header on every page", desc:"Search is only in the catalog sidebar today.", fx:{
-   apply:function(){ if($("#sg-hsearch").length) return; var f=$('<form id="sg-hsearch" class="sg-hsearch" onsubmit="return false"><input type="search" placeholder="Search products..." aria-label="Search products"><button type="submit" aria-label="Search"><i class="ion-ios-search-strong"></i></button></form>');
-     f.on("submit",function(){ var q=$(this).find("input").val().trim(); location.href="products.html?splProd=All"+(q?"&q="+encodeURIComponent(q):""); });
-     $(".main-menu").first().after(f); },
-   revert:function(){ $("#sg-hsearch").remove(); } }},
  {id:"login-showpw", hl:"#userpassword_txt,#sg-eye", page:"login", title:"Show-password eye on the login form", desc:"Lets the user check what they typed.", fx:{
    apply:function(){ var i=$("#userpassword_txt"); if(!i.length||$("#sg-eye").length) return; i.wrap('<div class="sg-pw"></div>').after('<button type="button" id="sg-eye" aria-label="Show password"><i class="fa fa-eye"></i></button>');
      $("#sg-eye").on("click",function(){ var t=i.attr("type")==="password"; i.attr("type",t?"text":"password"); $(this).find("i").toggleClass("fa-eye",!t).toggleClass("fa-eye-slash",t); }); },

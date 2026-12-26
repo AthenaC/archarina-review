@@ -2,7 +2,7 @@
 <html lang="en" class="js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" data-copy-page="product"><head><meta charset="utf-8"/><meta content="ie=edge" http-equiv="x-ua-compatible"/><title>Product Details</title><meta name="description"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="assets/orig/bootstrap.min.css" rel="stylesheet"/><link href="assets/orig/magnific-popup.css" rel="stylesheet"/><link href="assets/orig/animate.css" rel="stylesheet"/><link href="assets/orig/owl.carousel.min.css" rel="stylesheet"/><link href="assets/orig/slinky.min.css" rel="stylesheet"/><link href="assets/orig/meanmenu.min.css" rel="stylesheet"/><link href="assets/orig/slick.css" rel="stylesheet"/><link href="assets/orig/ionicons.min.css" rel="stylesheet"/><link href="assets/orig/bundle.css" rel="stylesheet"/><link href="assets/orig/style.css" rel="stylesheet"/><link href="assets/orig/responsive.css" rel="stylesheet"/>
 <link href="assets/orig/theme.css" rel="stylesheet"/>
-<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/toastr.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
+<link href="assets/orig/font-awesome.css" rel="stylesheet"/><link href="assets/orig/DatePicker.css" rel="stylesheet"/>
 <style>
         /* Page Loader starts */
         .page-block {
@@ -458,7 +458,7 @@
 	width: 0;
 	height: 0;
 }</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
-<body data-page="product">
+<body class="nf-ux" data-page="product">
 <div id="form1">
 <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
 <header class="intelligent-header header">
@@ -617,6 +617,12 @@
 </div>
 <div class="sidebar-parent isc-style-1">
 <div class="sidebar-widget mb-45">
+<h3 class="sidebar-title">Special Categories</h3>
+<div class="sidebar-categories spl-categories">
+<ul id="category-list"><li data-splcat="All"><a class="special-category-link" href="products.html?splProd=All"><i class="fa fa-th category-icon"></i><span>All Products</span></a></li><li data-splcat="PG_New"><a class="special-category-link" href="products.html?splCateg=PG_New"><i class="fa fa-gift category-icon"></i><span>New Products</span></a></li><li data-splcat="PG_BestSeller"><a class="special-category-link" href="products.html?splCateg=PG_BestSeller"><i class="fa fa-star category-icon"></i><span>Best Sellers</span></a></li><li data-splcat="PG_OnSpecial"><a class="special-category-link" href="products.html?splCateg=PG_OnSpecial"><i class="fa fa-usd category-icon"></i><span>On Special</span></a></li><li data-splcat="PG_Seasonal"><a class="special-category-link" href="products.html?splCateg=PG_Seasonal"><i class="fa fa-globe category-icon"></i><span>Seasonal</span></a></li></ul>
+</div>
+</div>
+<div class="sidebar-widget mb-45">
 <h3 class="sidebar-title">Categories</h3>
 <div class="sidebar-categories">
 <div id="homepage_categories"><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="all" title="All Products"><span class="cat-name">All Products</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="sunshine" title="Sunshine Farms"><img alt="" class="cat-thumb" src=""/><span class="cat-name">Sunshine Farms</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="sunrise" title="Sunrise Valley Farms"><img alt="" class="cat-thumb" src=""/><span class="cat-name">Sunrise Valley Farms</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="egglands" title="Eggland's Best"><span class="cat-name">Eggland's Best</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="land-o-lakes" title="Land O'Lakes"><span class="cat-name">Land O'Lakes</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="natures-yoke" title="Nature's Yoke"><span class="cat-name">Nature's Yoke</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="nellies" title="Nellie's"><span class="cat-name">Nellie's</span></label><label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst" data-brandid="pete-gerrys" title="Pete &amp; Gerry's"><span class="cat-name">Pete &amp; Gerry's</span></label></div>
@@ -628,8 +634,8 @@
 <div class="isc-product-360 is-ready" id="Breadcrumbs">
 <div class="breadcrumb-content breadcrumb-area bg-img" style="background-image: url(assets/img/bg/breadcrumb.jpg); padding-top: 15px;">
 <nav aria-label="Omrvinková navigácia" class="breadcrumb" lang="sk" role="navigation">
-<button aria-controls="mySidenav" aria-expanded="true" aria-label="Collapse sidebar" class="isc-sidebar-toggle" id="sidebar-toggle" onclick="toggleCatNav()" title="Collapse sidebar" type="button">
-<span aria-hidden="true" class="isc-sidebar-toggle-icon">☰</span>
+<button aria-controls="mySidenav" aria-expanded="false" aria-label="Categories" class="isc-sidebar-toggle nf-cat-toggle" id="sidebar-toggle" onclick="toggleCatNav()" title="Categories" type="button">
+<i class="fa fa-bars" aria-hidden="true"></i>
 </button>
 <ol id="breadcrumb-item"><li><a href="products.html">Products</a></li><span aria-hidden="true" class="breadcrumb-separator">/</span><li class="actives"><a href="products.html?Brand=sunshine&amp;Sub=commodity">Commodity</a></li></ol>
 </nav>
@@ -645,7 +651,7 @@
 <img alt="#101 sunshine jb white foam" src=""/>
 </a></div>
 <div class="product-details-large tab-content" id="Product_Largeimage"><div class="tab-pane active show fade picZoomer" id="pro-details1" role="tabpanel">
-<div class="picZoomer-pic-wp" style="width: 320px; height: 320px;"><img alt="#101 sunshine jb white foam" class="picZoomer-pic" height="320" src="" width="320"/><div class="picZoomer-cursor" style=""><i class="f-is picZoomCursor-ico"></i></div></div><div class="picZoomer-zoom-wp" style="width: 320px; height: 320px; top: 0px; left: 340px;"><img alt="" class="picZoomer-zoom-pic" src="?v1796089261199" style="width: 800px; height: 800px;"/></div></div></div>
+<div class="picZoomer-pic-wp" style="width: 320px; height: 320px;"><img alt="#101 sunshine jb white foam" class="picZoomer-pic" height="320" src="" width="320"/><div class="picZoomer-cursor" style=""><i class="f-is picZoomCursor-ico"></i></div></div><div class="picZoomer-zoom-wp" style="width: 320px; height: 320px; top: 0px; left: 340px;"><img alt="" class="picZoomer-zoom-pic" src="https://naturalfoodsapi.archarina.com:8444/ImageFiles/Images/product/1018/1018_50.jpg" referrerpolicy="no-referrer" style="width: 800px; height: 800px;"/></div></div></div>
 </div>
 </div>
 </div>
