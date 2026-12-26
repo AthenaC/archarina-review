@@ -100,13 +100,13 @@ function applyTheme(t){ document.documentElement.setAttribute("data-theme",t); t
 
 NF.renderCartPanel = function(){
   var c=NF.cart(), ids=Object.keys(c), html="", price=0, qty=0;
-  ids.forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; price+=p.price*q; qty+=q; var w=NF.inWish(id);
+  ids.forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; price+=p.price*q; qty+=q;
     html+='<div class="isc-cart-modal-whole" data-div="'+id+'"><div class="isc-cart-modal-left"><img '+NF.src(p)+' class="cart-img" /></div>'+
       '<div class="isc-cart-modal-right"><h4>'+NF.esc(NF.formatName(p.name))+'</h4><div class="quantity isc-quantity">'+
       '<a href="#" class="quantity__minus minus" data-cartminus="'+id+'"><span>-</span></a>'+
       '<input name="quantity" maxlength="3" type="text" class="quantity__input input" data-cartqty="'+id+'" value="'+q+'">'+
       '<a href="#" class="quantity__plus plus" data-cartplus="'+id+'"><span>+</span></a></div></div>'+
-      '<div class="isc-cart-modal-last"><div class="isc-heart-icon Addcart_Wishlist"><a href="#" class="link '+(w?'red':'')+'" '+(w?'style="color:red"':'')+' data-cartwish="'+id+'" title="Wishlist"><i class="fa fa-heart"></i></a></div>'+
+      '<div class="isc-cart-modal-last">'+
       '<button type="button" class="close isc-cart-close" data-cartremove="'+id+'" aria-label="Close"><span aria-hidden="true" title="Remove">&times;</span></button><br/>'+
       '<h5 class="price">$'+NF.fmt(q*p.price)+'</h5></div></div>'; });
   if(!html) html='<p>Your Cart is Empty!</p>';
@@ -124,7 +124,7 @@ NF.initHeader = function(){
     var r=document.documentElement; r.classList.add("theme-animating"); setTimeout(function(){r.classList.remove("theme-animating");},280);
     applyTheme(r.getAttribute("data-theme")==="dark"?"light":"dark"); });
   /* signed-in header state, as the original's Master.js sets it */
-  $(".myprofile_btn,.orders_btn,.mainsignout_btn,.wishlist_btn").show(); $(".mainsignin_btn,.admin_btn").hide();
+  $(".myprofile_btn,.orders_btn,.mainsignout_btn").show(); $(".wishlist_btn,.mainsignin_btn,.admin_btn").hide();
   $("#ProductGuide_Icon").hide(); $(".ChangePassword_Btn").hide(); $("#switchuser").hide();
   /* user dropdown */
   $("#User_Icon").on("click",function(e){ e.preventDefault(); $("#LoggedInUser").text(NF.CUSTOMER.store); $(".isc-logout-dropdown").toggleClass("isc-logout-dropdown-show"); });
@@ -138,7 +138,6 @@ NF.initHeader = function(){
   $(document).on("click","[data-cartplus],[data-cartminus]",function(e){ e.preventDefault(); var id=this.dataset.cartplus||this.dataset.cartminus, c=NF.cart(); var q=(c[id]||1)+(this.dataset.cartplus?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
   $(document).on("change","[data-cartqty]",function(){ var c=NF.cart(); var q=parseInt(this.value,10)||0; if(q<=0) delete c[this.dataset.cartqty]; else c[this.dataset.cartqty]=q; NF.setCart(c); });
   $(document).on("click","[data-cartremove]",function(){ var c=NF.cart(); delete c[this.dataset.cartremove]; NF.setCart(c); NF.toast("success","Product removed from cart","Success"); });
-  $(document).on("click","[data-cartwish]",function(e){ e.preventDefault(); NF.toggleWish(this.dataset.cartwish); NF.renderCartPanel(); });
   $(document).on("click","#ClearAllCartitems_btn",function(){ if(!NF.cartCount()){ NF.toast("error","Your Cart is Empty!","Error"); return; } NF.setCart({}); });
   $("#Checkout_btn").attr("href","checkout.html").on("click",function(e){ if(!NF.cartCount()){ e.preventDefault(); NF.toast("error","Your Cart is Empty!","Error"); } });
   if(NF.initUx) NF.initUx();

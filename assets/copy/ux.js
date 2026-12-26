@@ -23,7 +23,7 @@ function navHtml(){
     return '<li class="'+(util?"nf-nav-util":"nf-nav-core")+(on?" is-active":"")+'"><a href="'+href+'">'+label+"</a></li>";
   }
   return item("products.html?splProd=All","Products")+item("product-guide.html","Product Guide")+item("previous-orders.html","Previous Orders")+
-    item("contact.html","Contact Us",1)+item("wishlist.html","Wishlist",1);
+    item("contact.html","Contact Us",1);
 }
 function applyNav(){
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
@@ -34,7 +34,10 @@ function applyNav(){
     var hs=document.querySelector(".header-space"); if(hs) hs.insertAdjacentElement("afterend", bar); else document.body.insertBefore(bar, document.body.firstChild);
   }
   var side=document.querySelector("#largeModal .isc-sidebar-new ul");
-  if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="previous-orders.html">Previous Orders</a></li><li class="wishlist_btn"><a href="wishlist.html">Wishlist</a></li><li><a href="product-guide.html">Product Guide</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
+  if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="previous-orders.html">Previous Orders</a></li><li><a href="product-guide.html">Product Guide</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
+  document.querySelectorAll('a[href="wishlist.html"], .wishlist_btn, .isc-pl-wish, #Wishlist_btn, .Addcart_Wishlist').forEach(function(el){
+    var li=el.closest("li"); if(li && /wishlist/i.test(li.textContent||"")) li.remove(); else el.remove();
+  });
 }
 
 function catLabel(x, active, extra){

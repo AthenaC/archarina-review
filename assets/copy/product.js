@@ -1,12 +1,11 @@
 (function(){
 var NF=window.NF;
 function card(p){
-  var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&Brand="+encodeURIComponent(p.brand)+(p.sub?"&Sub="+encodeURIComponent(p.sub):""), w=NF.inWish(p.id), c=NF.cart();
+  var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&Brand="+encodeURIComponent(p.brand)+(p.sub?"&Sub="+encodeURIComponent(p.sub):""), c=NF.cart();
   var act=!p.inStock?'<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn isc-pl-btn-disabled" disabled>Add to cart</button></div>':
     c[p.id]?'<div class="isc-pl-actions isc-pl-actions--incart"><div class="isc-qty-stepper product-categori isc-add-categori"><a href="#" class="quantity__minus minus" data-pid="'+p.id+'"><span>-</span></a><input type="text" maxlength="3" class="quantity__input input isc-card-qty-input" data-pid="'+p.id+'" value="'+c[p.id]+'"><a href="#" class="quantity__plus plus" data-pid="'+p.id+'"><span>+</span></a></div></div>':
     '<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn Add_cart" data-id="'+p.id+'">Add to cart</button></div>';
   return '<article class="isc-pl-card single-product isc-sale-product isc-pl-clickable" data-prod-redirect="'+url+'" tabindex="0">'+
-    '<button type="button" class="isc-pl-wish Wishlist '+(w?'is-on':'')+'" data-id="'+p.id+'"><i class="fa fa-heart" aria-hidden="true"></i></button>'+
     '<div class="isc-pl-img"><img '+NF.src(p)+' alt="'+name+'" class="isc-out-img" loading="lazy"></div>'+
     '<div class="isc-pl-badges">'+(p.inStock?'<span class="isc-stock-badge isc-stock-in">In Stock</span>':'<span class="isc-stock-badge isc-stock-out">Out of Stock</span>')+'</div>'+
     '<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3><div class="isc-pl-price">$'+NF.fmt(p.price)+'</div>'+act+'</article>';
@@ -76,7 +75,7 @@ function render(){
   $("#Product_MinimumOrderQuantity").text(1); $("#Product360_Quantityinput").val(1).attr("data-minimumquantity",1);
   /* copied bug: the full description is just the product name again, in capitals */
   $("#pro-desc").html("<p>"+NF.esc(p.name.toUpperCase())+"<p>"); $("#pro-productnum").html(p.item?"<p>#"+p.item+" "+NF.esc(p.code)+"<p>":"<p><p>");
-  $("#Wishlist_btn a").attr("class",NF.inWish(p.id)?"link23 red":"link23").css("color",NF.inWish(p.id)?"red":"");
+  $("#Wishlist_btn").hide();
   $("#Product_Smallimage").html(' <a aria-selected="true" class="active mb-10 small-imgicon" data-toggle="tab" href="#pro-details1" role="tab"> <img alt="'+NF.esc(p.name.toLowerCase())+'" '+NF.src(p)+'/> </a>');
   /* picZoomer markup as the live page renders it (its zoom image has no usable src there either) */
   $("#Product_Largeimage").html('<div class="tab-pane active show fade picZoomer" id="pro-details1" role="tabpanel"> <div class="picZoomer-pic-wp" style="width: 320px; height: 320px;"><img alt="'+NF.esc(p.name.toLowerCase())+'" class="picZoomer-pic" height="320" '+NF.src(p)+' width="320"/><div class="picZoomer-cursor" style=""><i class="f-is picZoomCursor-ico"></i></div></div><div class="picZoomer-zoom-wp" style="width: 320px; height: 320px; top: 0px; left: 340px;"><img alt="" class="picZoomer-zoom-pic" style="width: 800px; height: 800px;"/></div></div>');
@@ -101,10 +100,8 @@ $(function(){
   $(document).on("nf:cart",render);
   $(".inc.qtybutton,.dec.qtybutton").on("click",function(){ var i=$("#Product360_Quantityinput"); i.val(Math.max(1,(parseInt(i.val(),10)||1)+($(this).hasClass("inc")?1:-1))); });
   $(".quickview-btn-cart .Add_cart").on("click",function(e){ e.preventDefault(); if(!p.inStock){ NF.toast("error","Product is out of stock","Error"); return; } NF.addToCart(p.id,Math.max(1,parseInt($("#Product360_Quantityinput").val(),10)||1)); });
-  $("#Wishlist_btn a").on("click",function(e){ e.preventDefault(); var on=NF.toggleWish(p.id); render(); NF.toast("success",on?"Product added to wishlist":"Product removed from wishlist","Success"); });
-  $(document).on("click",".isc-pl-card[data-prod-redirect]",function(e){ if($(e.target).closest(".isc-pl-wish,.isc-pl-actions").length) return; location.href=this.dataset.prodRedirect; });
+  $(document).on("click",".isc-pl-card[data-prod-redirect]",function(e){ if($(e.target).closest(".isc-pl-actions").length) return; location.href=this.dataset.prodRedirect; });
   $(document).on("click","#Product_Categoryrelatedlist .Add_cart",function(e){ e.stopPropagation(); NF.addToCart(this.dataset.id,1); });
-  $(document).on("click","#Product_Categoryrelatedlist .isc-pl-wish",function(e){ e.stopPropagation(); NF.toggleWish(this.dataset.id); render(); });
   $(document).on("click","#Product_Categoryrelatedlist .plus,#Product_Categoryrelatedlist .minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.pid,c=NF.cart(),q=(c[id]||0)+($(this).hasClass("plus")?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
   $(document).on("click",".categories_lst",function(){ location.href=NF.catalogHref(this.dataset.brandid, this.dataset.subid||""); });
   var go=function(){ location.href="products.html?splProd=All&q="+encodeURIComponent($("#searchproducts_txt").val().trim()); };

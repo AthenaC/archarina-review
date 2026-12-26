@@ -1,5 +1,5 @@
 /* Wholesale buyer UX: streamlined nav, 3-column layout, live cart, quick order. */
-.isc-show-notification{display:none!important}
+.isc-show-notification,.isc-pl-wish,#Wishlist_btn,.Addcart_Wishlist,.wishlist_btn,a[href="wishlist.html"]{display:none!important}
 body.nf-ux{background:#f6f8fb}
 .nf-ux .main-menu nav > ul#navigation_list{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .nf-ux #navigation_list > li{float:none!important;margin:0!important}
