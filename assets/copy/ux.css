@@ -101,15 +101,15 @@ body.nf-ux{background:#f6f8fb}
 .nf-orders-table td:nth-child(4),
 .nf-orders-table th{white-space:nowrap}
 .nf-orders-table td:nth-child(1){overflow:visible}
-.nf-order-link{
+.nf-orders-table button.nf-order-link{
   display:inline;padding:0;margin:0;border:0;background:none;
-  color:#1589ee;font:inherit;font-weight:700;line-height:inherit;
+  color:#0b5f9a;font:inherit;font-size:13px;font-weight:700;line-height:inherit;
   text-decoration:underline;text-underline-offset:2px;cursor:pointer;
-  -webkit-appearance:none;appearance:none
+  -webkit-appearance:none;appearance:none;vertical-align:baseline
 }
-.nf-order-link:hover{color:#0f3c7a;text-decoration:underline}
-.nf-order-link:focus{outline:none}
-.nf-order-link:focus-visible{outline:2px solid #1589ee;outline-offset:2px;border-radius:2px}
+.nf-orders-table button.nf-order-link:hover{color:#083d6b;text-decoration:underline}
+.nf-orders-table button.nf-order-link:focus{outline:none}
+.nf-orders-table button.nf-order-link:focus-visible{outline:2px solid #0b5f9a;outline-offset:2px;border-radius:2px}
 .nf-order-actions{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
 .nf-order-actions button{white-space:nowrap;flex:0 0 auto}
 .nf-order-actions button{border:1px solid #c5d7ea;background:#fff;color:#0f3c7a;border-radius:4px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
@@ -253,9 +253,9 @@ html[data-theme="dark"] .nf-guide-table,html[data-theme="dark"] .nf-orders-table
 html[data-theme="dark"] .nf-guide-table th,html[data-theme="dark"] .nf-orders-table th,html[data-theme="dark"] .nf-sum-table th{background:#252a32;color:#e8eaed}
 html[data-theme="dark"] .nf-guide-table td,html[data-theme="dark"] .nf-orders-table td,html[data-theme="dark"] .nf-sum-table td,html[data-theme="dark"] .nf-order-detail td,html[data-theme="dark"] .nf-order-detail th{background:#1c1f25;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-page-lead,html[data-theme="dark"] .nf-orders-hint{color:#aab2bd}
-html[data-theme="dark"] .nf-orders-table td .nf-order-link{color:#7cbcf5}
-html[data-theme="dark"] .nf-orders-table td .nf-order-link:hover{color:#b7dcff}
-html[data-theme="dark"] .nf-order-link:focus-visible{outline-color:#7cbcf5}
+html[data-theme="dark"] .nf-orders-table button.nf-order-link{color:#7cbcf5}
+html[data-theme="dark"] .nf-orders-table button.nf-order-link:hover{color:#b7dcff}
+html[data-theme="dark"] .nf-orders-table button.nf-order-link:focus-visible{outline-color:#7cbcf5}
 html[data-theme="dark"] .nf-order-actions button{background:#252a32;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-order-actions button.pri{background:#1589ee;border-color:#1589ee;color:#fff}
 html[data-theme="dark"] .nf-order-actions button.danger{color:#ff8787;border-color:#5a3030}
