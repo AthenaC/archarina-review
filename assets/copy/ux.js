@@ -73,7 +73,7 @@ function navHtml(){
 }
 function mobileNavHtml(){
   return '<button type="button" class="nf-cat-toggle" id="nf-cat-toggle" aria-label="Categories" aria-expanded="false" aria-controls="homepage_categories"><i class="fa fa-bars" aria-hidden="true"></i></button>'+
-    '<a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a>';
+    '<div class="nf-mobile-nav-links"><a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a></div>';
 }
 function applyNav(){
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
@@ -91,7 +91,7 @@ function applyNav(){
     bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
     var hs=document.querySelector(".header-space"); if(hs) hs.insertAdjacentElement("afterend", bar); else document.body.insertBefore(bar, document.body.firstChild);
   }
-  if(!bar.querySelector("#nf-cat-toggle") || !bar.querySelector('a[href="products.html?splProd=All"]')) bar.innerHTML=mobileNavHtml();
+  if(!bar.querySelector("#nf-cat-toggle") || !bar.querySelector(".nf-mobile-nav-links") || !bar.querySelector('a[href="products.html?splProd=All"]')) bar.innerHTML=mobileNavHtml();
   bar.classList.toggle("nf-mobile-nav-checkout", isCheckout());
   var navToggle=bar.querySelector("#nf-cat-toggle");
   if(navToggle){
