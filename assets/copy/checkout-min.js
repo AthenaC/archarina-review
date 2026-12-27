@@ -108,7 +108,7 @@ $(function(){
       orderDate:NF.isoDate(new Date()),
       deliveryDate:date,
       status:"Undelivered",
-      notes:(NF.get("orderNotes","")||($("#nfOrderNotes").val()||"")).trim(),
+      notes:($("#nfOrderNotes").val()||NF.get("orderNotes","")||"").trim(),
       lines:d.rows.map(function(r){ return [r.p.id, r.q, r.p.price, NF.formatName(r.p.name)]; })
     };
     var list=NF.orders().slice(); list.push(order); NF.saveOrders(list);

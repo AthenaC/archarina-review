@@ -389,6 +389,64 @@ body.nf-ux{--nf-cats-width:20%}
   gap:24px;
   align-items:start;
 }
+.nf-checkout-main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.nf-checkout-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.nf-checkout-step{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr);
+  gap:14px;
+  position:relative;
+  padding:0 0 18px;
+}
+.nf-checkout-step:not(:last-child)::before{
+  content:"";
+  position:absolute;
+  left:21px;
+  top:46px;
+  bottom:0;
+  border-left:2px dotted #9ec9ee;
+}
+.nf-step-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:#1589ee;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:18px;flex:0 0 44px;position:relative;z-index:1;
+}
+.nf-step-body{min-width:0;padding-top:6px}
+.nf-step-title{margin:0 0 10px;color:#0f3c7a;font-size:18px;font-weight:700}
+.nf-step-help{margin:0 0 10px;color:#5d5d5d;font-size:13px;line-height:1.4}
+.nf-address-card{
+  position:relative;
+  border:1.5px solid #1589ee;
+  border-radius:6px;
+  background:#fff;
+  padding:14px 48px 14px 14px;
+  box-sizing:border-box;
+}
+.nf-address-check{
+  position:absolute;top:10px;right:10px;
+  width:22px;height:22px;border-radius:50%;
+  background:#1589ee;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;
+}
+.nf-address-name{margin:0 0 4px;color:#0f3c7a;font-size:15px;font-weight:700}
+.nf-address-line{margin:0;color:#243140;font-size:14px;line-height:1.4}
+.nf-delivery-choice{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 12px;color:#243140;font-size:14px;font-weight:600;cursor:pointer;
+}
+.nf-delivery-choice input{margin:0;accent-color:#1589ee}
+.nf-date-label{display:block;margin:0 0 6px;color:#0f3c7a;font-size:13px;font-weight:700}
+.nf-delivery-date{
+  display:block;width:100%;max-width:280px;
+  border:1.5px solid #1589ee;border-radius:4px;
+  padding:8px 10px;font-size:14px;box-sizing:border-box;background:#fff;color:#243140;
+}
+.nf-checkout-notes{
+  border:1.5px solid #1589ee;
+  margin:0;
+}
 .nf-order-summary,.nf-order-details{min-width:0}
 .nf-order-details{
   border-top:3px solid #1589ee;
@@ -419,6 +477,7 @@ body.nf-ux{--nf-cats-width:20%}
   border-radius:4px;
   font-weight:700;
 }
+.nf-order-details #nfComplete{margin-top:4px}
 .nf-od-total span,.nf-od-total strong{color:#0f3c7a;font-size:15px}
 .nf-od-rest{margin-top:4px}
 .nf-sum-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
@@ -568,6 +627,10 @@ body.nf-ux{--nf-cats-width:20%}
   .nf-mobile-cats summary{cursor:pointer;font-weight:700;color:#0f3c7a;background:#fff;border:1px solid #e3e8ef;border-radius:8px;padding:10px 12px}
   .nf-check-grid{grid-template-columns:1fr}
   .nf-checkout-grid{grid-template-columns:1fr;gap:14px}
+  .nf-checkout-step{grid-template-columns:36px minmax(0,1fr);gap:10px}
+  .nf-step-icon{width:36px;height:36px;font-size:15px}
+  .nf-checkout-step:not(:last-child)::before{left:17px;top:38px}
+  .nf-delivery-date{max-width:100%}
   body.nf-ux[data-page="checkout"] .nf-layout,
   body.nf-ux[data-page="checkout"] .nf-checkout-layout{padding:12px 12px 88px;max-width:100%;overflow-x:hidden}
   body.nf-ux[data-page="checkout"] .nf-cats,
@@ -719,6 +782,10 @@ html[data-theme="dark"] .nf-order-details{border-top-color:#4da3ff}
 html[data-theme="dark"] .nf-od-row{border-bottom-color:#3a404a;color:#e8eaed}
 html[data-theme="dark"] .nf-od-total{background:#1d3a55}
 html[data-theme="dark"] .nf-checkout-back{color:#7cbcf5}
+html[data-theme="dark"] .nf-step-title,html[data-theme="dark"] .nf-address-name,html[data-theme="dark"] .nf-date-label{color:#e8eaed}
+html[data-theme="dark"] .nf-step-help,html[data-theme="dark"] .nf-address-line,html[data-theme="dark"] .nf-delivery-choice{color:#c5ccd6}
+html[data-theme="dark"] .nf-address-card,html[data-theme="dark"] .nf-delivery-date,html[data-theme="dark"] .nf-checkout-notes{background:#1c1f25;color:#e8eaed;border-color:#4da3ff}
+html[data-theme="dark"] .nf-checkout-step:not(:last-child)::before{border-left-color:#3a5f82}
 html[data-theme="dark"] .nf-cart-head{border-bottom-color:#3a404a}
 html[data-theme="dark"] .nf-cart-line-name{color:#e8eaed}
 html[data-theme="dark"] .nf-cart-text-link,html[data-theme="dark"] .nf-cart-remove,html[data-theme="dark"] .nf-cart-clear{color:#ff6b6b}
