@@ -47,34 +47,44 @@ function reorder(id){
   var o=find(id); if(!o) return;
   NF.replaceCart(o.lines);
 }
-$(function(){
-  if(!NF.requireLogin()) return;
-  NF.initHeader();
+NF.initOrdersPage = function(){
+  if(!document.getElementById("nfUndelivered")) return;
   render();
   function scrollToOrders(){
     var orders=document.getElementById("orders");
     if(orders) orders.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
   if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
-  $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
-  $(document).on("click","[data-details]",function(e){
+  if(NF._ordersBound) return;
+  NF._ordersBound = true;
+  $(window).on("hashchange.nfOrders", function(){ if(location.hash==="#orders") scrollToOrders(); });
+  $(document).on("click.nfOrders","[data-details]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     toggleDetails(this.dataset.details);
   });
-  $(document).on("click",".nf-order-row",function(e){
+  $(document).on("click.nfOrders",".nf-order-row",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     if($(e.target).closest("button, a, input, select, textarea, label, [data-reorder], [data-cancel], [data-details]").length) return;
     toggleDetails(this.dataset.order);
   });
-  $(document).on("click","[data-reorder]",function(e){
+  $(document).on("click.nfOrders","[data-reorder]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     reorder(this.dataset.reorder);
   });
-  $(document).on("click","[data-cancel]",function(e){
+  $(document).on("click.nfOrders","[data-cancel]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     var id=this.dataset.cancel, o=find(id); if(!o) return;
     if(!window.confirm("Cancel order "+id+"? This cannot be undone in the review copy.")) return;
     var list=NF.orders().map(function(x){ if(String(x.presale)===String(id)) x.status="Cancelled"; return x; });
     NF.saveOrders(list); openId=null; render();
   });
+};
+$(function(){
+  if(!NF.requireLogin()) return;
+  NF.initHeader();
+  NF.initOrdersPage();
 });
 })();

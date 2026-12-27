@@ -1,4 +1,6 @@
-$(function(){
+(function(){
+var NF=window.NF;
+NF.initAccountPage = function(){
   var C = (window.NF && NF.CUSTOMER) || {};
   var values = {
     store: C.store || "NJ NEW ERA",
@@ -12,4 +14,6 @@ $(function(){
   Object.keys(values).forEach(function(key){
     document.querySelectorAll('[data-cust="'+key+'"]').forEach(function(el){ el.textContent = values[key]; });
   });
-});
+};
+$(function(){ NF.initAccountPage(); });
+})();
