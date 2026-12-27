@@ -22,8 +22,7 @@ function detailHtml(o){
     return "<tr><td>"+NF.esc(lineName(l))+"</td><td>"+l[1]+"</td><td>$"+NF.fmt(l[2])+"</td><td>$"+NF.fmt(l[1]*l[2])+"</td></tr>";
   }).join("");
   return '<div class="nf-order-detail" data-detail="'+o.presale+'"><table><thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead><tbody>'+rows+
-    '</tbody></table><p style="margin:8px 0 0;font-weight:700">Subtotal: $'+NF.fmt(NF.orderTotal(o))+'</p>'+
-    '<div class="nf-order-actions" style="margin-top:8px"><button type="button" class="pri" data-reorder="'+o.presale+'">Reorder</button></div></div>';
+    '</tbody></table><p style="margin:8px 0 0;font-weight:700">Subtotal: $'+NF.fmt(NF.orderTotal(o))+'</p></div>';
 }
 function row(o, undelivered){
   var st=statusOf(o);
