@@ -65,12 +65,12 @@ function mobileView(){ return window.matchMedia("(max-width: 991px)").matches; }
 function setDrawer(open){
   var mobile=mobileView();
   if(open){
-    $("#isc-side-bar-close").attr("aria-expanded","true");
+    $("#isc-side-bar-close, #nf-cat-toggle").attr("aria-expanded","true");
     $("#isc-side-bar-open").show();
     $(".shop-product-wrapper").removeClass("isc-product-cont");
     $(".shop-sidebar").removeClass("isc-side-bar-hide").addClass("is-open");
   }else{
-    $("#isc-side-bar-close").attr("aria-expanded","false");
+    $("#isc-side-bar-close, #nf-cat-toggle").attr("aria-expanded","false");
     $("#isc-side-bar-open").hide();
     $(".shop-sidebar").addClass("isc-side-bar-hide").removeClass("is-open");
     $(".shop-product-wrapper").addClass("isc-product-cont");
@@ -115,7 +115,8 @@ NF.initProductsPage = function(){
   if(NF._productsBound) return;
   NF._productsBound = true;
   $(document).on("nf:suggest.nfProducts",function(){ if(!onCatalog()) return; sidebar(); render(); });
-  function drawerOpen(){ return !$(".shop-sidebar").hasClass("isc-side-bar-hide"); }
+  function drawerOpen(){ return $("body").hasClass("isc-sidebar-drawer-open") || $(".nf-cats, .shop-sidebar").hasClass("is-open"); }
+  NF.toggleCatalogDrawer = function(){ if(!onCatalog()) return; setDrawer(!drawerOpen()); };
   $(document).on("click.nfProducts","#isc-side-bar-close",function(){ if(!onCatalog()) return; setDrawer(!drawerOpen()); });
   $(document).on("click.nfProducts","#isc-side-bar-open,.isc-sidebar-drawer-backdrop",function(){ if(!onCatalog()) return; setDrawer(false); });
   $(window).on("resize.nfProducts",function(){ if(!mobileView()){ $("body").removeClass("isc-sidebar-drawer-open"); $(".isc-sidebar-drawer-backdrop").removeClass("is-visible").attr("aria-hidden","true"); } });
