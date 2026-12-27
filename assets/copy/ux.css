@@ -687,10 +687,18 @@ body.nf-ux{--nf-cats-width:20%}
   .nf-ux #Breadcrumbs .nf-cat-toggle{display:none!important}
   .nf-ux .isc-product-360 #sidebar-toggle .isc-sidebar-toggle-icon{display:none}
   .nf-page-with-cats{display:block;padding:12px}
+  .nf-ux .intelligent-header,
+  .nf-ux header.header{
+    z-index:10090!important;
+  }
+  .nf-ux .header-space{
+    height:calc(var(--isc-header-height, 70px) + var(--nf-mobile-nav-height, 45px))!important;
+    min-height:calc(var(--isc-header-height, 70px) + var(--nf-mobile-nav-height, 45px))!important;
+  }
   .nf-mobile-nav{
     display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;
     column-gap:0;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e8ef;
-    position:sticky;top:var(--isc-header-height, 70px);z-index:10080;
+    position:fixed;top:var(--isc-header-height, 70px);left:0;right:0;z-index:10080;
     box-sizing:border-box;max-width:100%;
   }
   .nf-mobile-nav-links{
