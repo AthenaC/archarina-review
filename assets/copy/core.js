@@ -110,8 +110,20 @@ NF.renderCartPanel = function(){
   $(document).trigger("nf:cart");
 };
 
+NF.homeHref = function(){ return "index.html"; };
+NF.linkHeaderLogo = function(){
+  document.querySelectorAll(".header .logo a, .header-area .logo a, .logo.heading-hide a").forEach(function(a){
+    a.setAttribute("href", NF.homeHref());
+    a.setAttribute("title", "Home");
+    a.style.cursor = "pointer";
+    var img=a.querySelector("img");
+    if(img){ img.style.cursor = "pointer"; if(!img.getAttribute("alt")) img.setAttribute("alt", "Natural Foods"); }
+  });
+};
+
 NF.initHeader = function(){
   var C=NF.CUSTOMER;
+  NF.linkHeaderLogo();
   applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light");
   $(document).on("click","[data-theme-toggle]",function(e){ e.preventDefault(); e.stopPropagation();
     var r=document.documentElement; r.classList.add("theme-animating"); setTimeout(function(){r.classList.remove("theme-animating");},280);
@@ -128,6 +140,12 @@ NF.initHeader = function(){
   $(".isc-show-notification").remove();
   /* cart panel */
   NF.renderCartPanel();
+  $("#AddCart_Icon, #AddCart_Icon .sidebar-trigger-cart").attr({title:"Checkout","aria-label":"Checkout"}).css("cursor","pointer");
+  document.addEventListener("click", function(e){
+    if(!e.target.closest("#AddCart_Icon")) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    if(!/checkout\.html$/i.test(location.pathname.split("/").pop()||"")) location.href="checkout.html";
+  }, true);
   $(document).on("click","[data-cartplus],[data-cartminus]",function(e){ e.preventDefault(); var id=this.dataset.cartplus||this.dataset.cartminus, c=NF.cart(); var q=(c[id]||1)+(this.dataset.cartplus?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
   $(document).on("change","[data-cartqty]",function(){ var c=NF.cart(); var q=parseInt(this.value,10)||0; if(q<=0) delete c[this.dataset.cartqty]; else c[this.dataset.cartqty]=q; NF.setCart(c); });
   $(document).on("click","[data-cartremove]",function(){ var c=NF.cart(); delete c[this.dataset.cartremove]; NF.setCart(c); });

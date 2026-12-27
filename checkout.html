@@ -602,7 +602,7 @@
 <div class="row no-gutters isc-add-height">
 <div class="col-lg-3 col-md-6 col-6 isc-product360-header">
 <div class="logo heading-hide">
-<a>
+<a href="index.html" title="Home">
 <img class="img-logo" src="assets/orig/naturalfoodslogo.png?v1796089651530?v1796089653032"/>
 </a>
 </div>
@@ -690,19 +690,22 @@
 </header>
 <div class="header-space"></div>
 
-<div class="nf-layout" id="nfLayout">
-<aside class="nf-cats shop-sidebar" aria-label="Categories"></aside>
+<div class="nf-layout nf-checkout-layout" id="nfLayout">
 <main class="nf-main">
-
+<a class="nf-checkout-back" id="nfCheckoutBack" href="cart.html">← Back</a>
 <div id="nfCheckoutMain">
-<div class="nf-card">
-<h1 class="nf-page-title">Checkout</h1>
-<div class="nf-check-grid">
-<div>
-<h3 style="margin:0 0 8px;color:#0f3c7a;font-size:14px">Order summary</h3>
+<div class="nf-checkout-grid">
+<section class="nf-card nf-order-summary">
+<h1 class="nf-page-title">Order Summary</h1>
 <div id="nfCheckoutSummary"></div>
-</div>
-<div>
+</section>
+<aside id="nfOrderDetails" class="nf-card nf-order-details" aria-label="Order Details">
+<h2 class="nf-order-details-title">Order Details</h2>
+<div class="nf-od-row"><span>Standard Price</span><strong id="nfStdPrice">$0.00</strong></div>
+<div class="nf-od-row"><span>Tax</span><strong id="nfTax">$0.00</strong></div>
+<div class="nf-od-row"><span>Deposit Amount</span><strong id="nfDeposit">$0.00</strong></div>
+<div class="nf-od-row nf-od-total"><span>Total Amount</span><strong id="nfTotalAmt">$0.00</strong></div>
+<div class="nf-od-rest">
 <div class="nf-field">
 <label for="nfDeliveryDate">Delivery Date</label>
 <input id="nfDeliveryDate" type="date" required>
@@ -712,12 +715,10 @@
 <textarea id="nfOrderNotes" class="nf-order-notes" rows="4" maxlength="500" placeholder="Add order notes (optional)" aria-label="Add order notes (optional)"></textarea>
 <button type="button" class="nf-btn nf-btn-primary" id="nfComplete" style="width:100%">Complete Transaction</button>
 </div>
+</aside>
 </div>
 </div>
-</div>
-
 </main>
-<aside id="nfCartSide" class="nf-cart-side" aria-label="Cart Details"><div class="nf-cart-head"><h3>Cart Details</h3></div><p class="nf-cart-empty">No items in the cart.</p><div class="nf-cart-side-foot"><div class="nf-cart-total"><span>Order Total</span><strong>$0.00</strong></div><div class="nf-cart-actions"><a class="nf-btn nf-btn-outline is-disabled" href="cart.html">View Cart</a><a class="nf-btn nf-btn-primary is-disabled" href="checkout.html">Proceed to Checkout</a></div></div></aside>
 </div>
 <footer class="footer-area gray-bg isc-site-footer">
 <div class="container">

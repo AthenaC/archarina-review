@@ -6,6 +6,7 @@ function page(){ return document.documentElement.getAttribute("data-copy-page")|
 function file(){ return (location.pathname.split("/").pop()||"products.html"); }
 function money(n){ return "$"+NF.fmt(n); }
 function desktop(){ return window.matchMedia("(min-width: 992px)").matches; }
+function isCheckout(){ return page()==="checkout" || file()==="checkout.html"; }
 
 NF.banner = function(){};
 
@@ -55,10 +56,40 @@ function applyNav(){
 function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
 }
+function readSideNav(){
+  try{ return JSON.parse(sessionStorage.getItem("nfcopy:catNav")||"null"); }catch(e){ return null; }
+}
+function saveSideNav(nav){
+  try{ sessionStorage.setItem("nfcopy:catNav", JSON.stringify({brand:nav.brand||"all", sub:nav.sub||""})); }catch(e){}
+}
+function readSideSearch(){
+  try{ return sessionStorage.getItem("nfcopy:sideSearch")||""; }catch(e){ return ""; }
+}
+function saveSideSearch(q){
+  try{ sessionStorage.setItem("nfcopy:sideSearch", q||""); }catch(e){}
+}
+NF.sidebarNav = function(){
+  var p=page(), nav;
+  if(p==="products"){
+    nav=NF.catalogNav();
+    saveSideNav(nav);
+    return nav;
+  }
+  if(p==="product"){
+    var prod=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0];
+    nav=NF.productNav(prod);
+    saveSideNav(nav);
+    return nav;
+  }
+  nav=readSideNav();
+  if(nav && NF.brandById(nav.brand)) return {brand:nav.brand, sub:nav.brand==="sunshine"?(nav.sub||""):""};
+  return {brand:"all", sub:""};
+};
 NF.categoryRailHtml = function(){
-  var cur=NF.catalogNav();
+  var cur=NF.sidebarNav();
+  var q=NF.esc(page()==="products"?(NF.qs("q")||readSideSearch()):readSideSearch());
   var s='<div class="sidebar-widget mb-20"><div class="sidebar-search"><form onsubmit="return false" novalidate>'+
-    '<input class="nf-side-search" id="searchproducts_txt" placeholder="Search Products..." type="text"/>'+
+    '<input class="nf-side-search" id="searchproducts_txt" placeholder="Search Products..." type="text" value="'+q+'"/>'+
     '<button class="nf-side-search-btn" id="searchproducts_btn" type="button"><i class="ion-ios-search-strong"></i></button></form></div></div>';
   var c='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Categories</h3><div class="sidebar-categories isc-style-1"><div id="homepage_categories">';
   NF.CATEGORIES.forEach(function(x){
@@ -72,6 +103,25 @@ NF.categoryRailHtml = function(){
   });
   return s+c+"</div></div></div>";
 };
+NF.fillCategoryRails = function(){
+  var html=NF.categoryRailHtml();
+  document.querySelectorAll(".nf-cats").forEach(function(cats){
+    cats.setAttribute("data-cat-sig", html);
+    if(cats.innerHTML!==html) cats.innerHTML=html;
+  });
+  try{ sessionStorage.setItem("nfcopy:catSide", html); }catch(e){}
+};
+function restoreCategoryRails(){
+  var cached="";
+  try{ cached=sessionStorage.getItem("nfcopy:catSide")||""; }catch(e){}
+  if(!cached) return;
+  document.querySelectorAll(".nf-cats").forEach(function(cats){
+    if(!cats.getAttribute("data-cat-sig") && !cats.innerHTML.trim()){
+      cats.innerHTML=cached;
+      cats.setAttribute("data-cat-sig", cached);
+    }
+  });
+}
 
 function cartLinesHtml(){
   var c=NF.cart(), ids=Object.keys(c), html="", total=0, qty=0;
@@ -109,9 +159,9 @@ NF.renderCartSide = function(){
 };
 
 function ensureChrome(){
-  if(!document.getElementById("nfCartSide") && desktop()){
+  if(!isCheckout() && !document.getElementById("nfCartSide") && desktop()){
     var side=document.createElement("aside"); side.id="nfCartSide"; side.className="nf-cart-side"; side.setAttribute("aria-label","Cart Details");
-    var host=document.querySelector(".nf-layout") || document.querySelector(".nf-account-page") || document.querySelector(".shop-page-wrapper .container-fluid");
+    var host=document.querySelector(".nf-layout") || document.querySelector(".nf-account-page") || document.querySelector(".shop-page-wrapper .container-fluid") || document.querySelector(".Maindiv.isc-product-360") || document.body;
     if(host) host.appendChild(side);
   }
   if(!document.getElementById("nfCartBar")){
@@ -138,12 +188,17 @@ function wrapExisting(){
       fluid.appendChild(side);
     }
   }
+  if(p==="product" && desktop() && !document.getElementById("nfCartSide")){
+    var host=document.querySelector(".Maindiv.isc-product-360");
+    if(host){
+      var pside=document.createElement("aside"); pside.id="nfCartSide"; pside.className="nf-cart-side"; pside.setAttribute("aria-label","Cart Details");
+      host.appendChild(pside);
+    }
+  }
 }
 
 function fillCategoryRails(){
-  document.querySelectorAll(".nf-cats").forEach(function(cats){
-    cats.innerHTML=NF.categoryRailHtml();
-  });
+  NF.fillCategoryRails();
 }
 function ensurePageRail(){
   var p=page();
@@ -170,7 +225,7 @@ function ensurePageRail(){
 }
 function ensureCatToggle(){
   if(document.getElementById("nf-cat-toggle")) return;
-  if(page()==="products" || page()==="product") return;
+  if(page()==="products" || page()==="product" || isCheckout()) return;
   var btn=document.createElement("button");
   btn.type="button";
   btn.id="nf-cat-toggle";
@@ -200,9 +255,10 @@ NF.mountBuyerPage = function(opts){
   document.body.classList.add("nf-ux");
   applyNav();
   ensurePageRail();
+  restoreCategoryRails();
   fillCategoryRails();
   var layout=document.getElementById("nfLayout");
-  if(layout && !layout.querySelector("#nfCartSide") && desktop()){
+  if(!isCheckout() && layout && !layout.querySelector("#nfCartSide") && desktop()){
     var side=document.createElement("aside"); side.id="nfCartSide"; side.className="nf-cart-side"; layout.appendChild(side);
   }
   wrapExisting();
@@ -217,17 +273,20 @@ NF.initUx = function(){
   if(!UX_PAGES[page()] && file()!=="checkout.html") return;
   document.body.classList.add("nf-ux");
   applyNav();
-  if(page()==="products" || page()==="product") wrapExisting();
-  else NF.mountBuyerPage();
+  if(page()==="products" || page()==="product"){
+    wrapExisting();
+    restoreCategoryRails();
+    fillCategoryRails();
+  }else NF.mountBuyerPage();
   ensureChrome();
   ensureCatToggle();
   NF.renderCartSide();
   document.addEventListener("click", function(e){
     if(desktop()) return;
-    if(!e.target.closest("#nfCartBarOpen, #AddCart_Icon")) return;
+    if(!e.target.closest("#nfCartBarOpen")) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); openDrawer(true);
   }, true);
-  $(document).on("click","#nfCartBarOpen,#AddCart_Icon",function(e){
+  $(document).on("click","#nfCartBarOpen",function(e){
     if(desktop()) return;
     e.preventDefault(); e.stopPropagation(); openDrawer(true);
   });
@@ -254,6 +313,7 @@ NF.initUx = function(){
   }
   $(document).on("click",".nf-side-search-btn",function(){ goSideSearch(this); });
   $(document).on("keyup",".nf-side-search",function(e){ if(e.key==="Enter") goSideSearch(this); });
+  $(document).on("input",".nf-side-search, #searchproducts_txt",function(){ saveSideSearch((this.value||"").trim()); });
   $(window).on("resize", function(){ ensureChrome(); NF.renderCartSide(); });
 };
 
@@ -265,13 +325,18 @@ NF.bootCartChrome = function(){
   applyNav();
   if(page()!=="products" && page()!=="product"){
     ensurePageRail();
+    restoreCategoryRails();
     fillCategoryRails();
     var layout=document.getElementById("nfLayout");
-    if(layout && !layout.querySelector("#nfCartSide") && desktop()){
+    if(!isCheckout() && layout && !layout.querySelector("#nfCartSide") && desktop()){
       var side=document.createElement("aside"); side.id="nfCartSide"; side.className="nf-cart-side"; side.setAttribute("aria-label","Cart Details");
       layout.appendChild(side);
     }
-  }else wrapExisting();
+  }else{
+    wrapExisting();
+    restoreCategoryRails();
+    fillCategoryRails();
+  }
   ensureChrome();
   ensureCatToggle();
   var cached="";

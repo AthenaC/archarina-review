@@ -10,20 +10,8 @@ function card(p){
     '<div class="isc-pl-badges">'+(p.inStock?'<span class="isc-stock-badge isc-stock-in">In Stock</span>':'<span class="isc-stock-badge isc-stock-out">Out of Stock</span>')+'</div>'+
     '<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3><div class="isc-pl-price">$'+NF.fmt(p.price)+'</div>'+act+'</article>';
 }
-function catLabel(x, active, extra){
-  return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
-}
 function sidebar(){
-  var p=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0], nav=NF.productNav(p), c="";
-  NF.CATEGORIES.forEach(function(x){
-    c+=catLabel(x, nav.brand===x.id && !(x.id==="sunshine"&&nav.sub), nav.brand==="sunshine" && x.id==="sunshine" && nav.sub ? " is-parent" : "");
-    if(x.id==="sunshine" && nav.brand==="sunshine" && x.subs){
-      c+='<div class="nf-side-subs" role="group" aria-label="Sunshine Farms subcategories">';
-      x.subs.forEach(function(sub){ c+=catLabel({id:"sunshine", name:sub.name, sub:sub.id}, nav.sub===sub.id, " nf-side-sub"); });
-      c+="</div>";
-    }
-  });
-  $("#homepage_categories").html(c);
+  if(NF.fillCategoryRails) NF.fillCategoryRails();
 }
 /* sidebar open/close: same behavior as the page's inline script (desktop sidebar, drawer below 992px) */
 function drawerView(){ return window.matchMedia("(max-width: 991px)").matches; }
@@ -35,6 +23,7 @@ function setOpen(open){
   if(!dv) $("#Product_360_div").toggleClass("isc-right-side-parent",open); else $("#Product_360_div").addClass("isc-right-side-parent");
   if(dv){ ensureBackdrop(); $("body").toggleClass("isc-sidebar-drawer-open",open); $(".isc-sidebar-drawer-backdrop").toggleClass("is-visible",open).attr("aria-hidden",open?"false":"true"); }
   else { $("body").removeClass("isc-sidebar-drawer-open"); $(".isc-sidebar-drawer-backdrop").removeClass("is-visible").attr("aria-hidden","true"); }
+  $(".shop-detailsidebar.nf-cats").toggleClass("is-open", !!(dv && open)).toggleClass("isc-side-bar-hide", !open && dv);
   $("#sidebar-toggle").attr({"aria-expanded":open?"true":"false",title:"Categories","aria-label":"Categories"});
 }
 function syncSidebar(){ if(drawerView()){ ensureBackdrop(); setOpen(false); } else setOpen(true); }

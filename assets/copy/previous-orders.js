@@ -53,7 +53,7 @@ $(function(){
   render();
   function scrollToOrders(){
     var orders=document.getElementById("orders");
-    if(orders) orders.scrollIntoView({behavior:"smooth", block:"start"});
+    if(orders) orders.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
   if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
   $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
