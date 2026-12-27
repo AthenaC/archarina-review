@@ -23,11 +23,14 @@ function setOpen(open){
   if(!dv) $("#Product_360_div").toggleClass("isc-right-side-parent",open); else $("#Product_360_div").addClass("isc-right-side-parent");
   if(dv){ ensureBackdrop(); $("body").toggleClass("isc-sidebar-drawer-open",open); $(".isc-sidebar-drawer-backdrop").toggleClass("is-visible",open).attr("aria-hidden",open?"false":"true"); }
   else { $("body").removeClass("isc-sidebar-drawer-open"); $(".isc-sidebar-drawer-backdrop").removeClass("is-visible").attr("aria-hidden","true"); }
-  $(".shop-detailsidebar.nf-cats").toggleClass("is-open", !!(dv && open)).toggleClass("isc-side-bar-hide", !open && dv);
-  $("#sidebar-toggle").attr({"aria-expanded":open?"true":"false",title:"Categories","aria-label":"Categories"});
+  $(".nf-cats").toggleClass("is-open", !!(dv && open)).toggleClass("isc-side-bar-hide", !open && dv);
+  $("#sidebar-toggle, #nf-cat-toggle").attr({"aria-expanded":open?"true":"false",title:"Categories","aria-label":"Categories"});
+}
+function productDrawerOpen(){
+  return $("body").hasClass("isc-sidebar-drawer-open") || $(".nf-cats").hasClass("is-open");
 }
 function syncSidebar(){ if(drawerView()){ ensureBackdrop(); setOpen(false); } else setOpen(true); }
-window.toggleCatNav=function(){ setOpen($(".Maindiv.isc-product-360").hasClass("sidebar-collapsed")); };
+window.toggleCatNav=function(){ setOpen(!productDrawerOpen()); };
 window.closeCatNav=function(){ setOpen(false); }; window.openCatNav=function(){ setOpen(true); };
 $(document).on("click",".isc-sidebar-drawer-backdrop",function(){ setOpen(false); });
 $(window).on("resize",function(){ syncSidebar(); });

@@ -71,6 +71,10 @@ function navHtml(){
   return item("products.html?splProd=All","Products")+item("account.html#orders","Reorder")+
     item("contact.html","Contact Us");
 }
+function mobileNavHtml(){
+  return '<button type="button" class="nf-cat-toggle" id="nf-cat-toggle" aria-label="Categories" aria-expanded="false" aria-controls="homepage_categories"><i class="fa fa-bars" aria-hidden="true"></i></button>'+
+    '<div class="nf-mobile-nav-links"><a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a></div>';
+}
 function applyNav(){
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
   document.querySelectorAll("#SideBar").forEach(function(menu){
@@ -82,11 +86,20 @@ function applyNav(){
     if(logout) menu.insertBefore(item, logout); else menu.appendChild(item);
   });
   var list=document.getElementById("navigation_list"); if(list) list.innerHTML=navHtml();
-  if(!document.getElementById("nfMobileNav")){
-    var bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
-    bar.innerHTML='<a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a>';
+  var bar=document.getElementById("nfMobileNav");
+  if(!bar){
+    bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
     var hs=document.querySelector(".header-space"); if(hs) hs.insertAdjacentElement("afterend", bar); else document.body.insertBefore(bar, document.body.firstChild);
   }
+  if(!bar.querySelector("#nf-cat-toggle") || !bar.querySelector(".nf-mobile-nav-links") || !bar.querySelector('a[href="products.html?splProd=All"]')) bar.innerHTML=mobileNavHtml();
+  bar.classList.toggle("nf-mobile-nav-checkout", isCheckout());
+  var navToggle=bar.querySelector("#nf-cat-toggle");
+  if(navToggle){
+    if(isCheckout()){ navToggle.setAttribute("hidden",""); navToggle.setAttribute("aria-hidden","true"); }
+    else { navToggle.removeAttribute("hidden"); navToggle.removeAttribute("aria-hidden"); }
+  }
+  hideBodyCatToggles();
+  syncMobileNavOffset();
   var side=document.querySelector("#largeModal .isc-sidebar-new ul");
   if(side) side.innerHTML='<li class="myprofile_btn"><a href="account.html">My Profile</a></li><li><a href="account.html#orders">Reorder</a></li><li><a href="products.html?splProd=All">Products</a></li><li class="mainsignout_btn"><a href="#">Sign Out</a></li>';
   document.querySelectorAll('a[href="orders.html"], a[href="previous-orders.html"]').forEach(function(a){ a.setAttribute("href","account.html#orders"); });
@@ -277,7 +290,9 @@ function normalizeCatsNode(cats){
     cats=d;
   }
   cats.classList.add("shop-sidebar","nf-cats");
-  cats.classList.remove("shop-detailsidebar","isc-side-bar-hide");
+  cats.classList.remove("shop-detailsidebar");
+  if(desktop()) cats.classList.remove("isc-side-bar-hide");
+  else if(!document.body.classList.contains("isc-sidebar-drawer-open")) cats.classList.add("isc-side-bar-hide");
   cats.setAttribute("aria-label","Categories");
   return cats;
 }
@@ -365,25 +380,45 @@ function ensurePageRail(){
   layout.appendChild(cats);
   layout.appendChild(main);
 }
+function hideBodyCatToggles(){
+  document.querySelectorAll("#isc-side-bar-close, #sidebar-toggle, .nf-cat-toggle").forEach(function(el){
+    if(el.closest("#nfMobileNav")) return;
+    el.setAttribute("hidden","");
+    el.setAttribute("aria-hidden","true");
+    el.style.display="none";
+  });
+}
+function syncMobileNavOffset(){
+  var bar=document.getElementById("nfMobileNav");
+  if(!bar || desktop()){
+    document.documentElement.style.removeProperty("--nf-mobile-nav-bottom");
+    return;
+  }
+  var bottom=Math.round(bar.getBoundingClientRect().bottom);
+  if(bottom>0) document.documentElement.style.setProperty("--nf-mobile-nav-bottom", bottom+"px");
+}
 function ensureCatToggle(){
-  if(document.getElementById("nf-cat-toggle")) return;
-  if(page()==="products" || page()==="product" || isCheckout()) return;
-  var btn=document.createElement("button");
-  btn.type="button";
-  btn.id="nf-cat-toggle";
-  btn.className="nf-cat-toggle";
-  btn.setAttribute("aria-label","Categories");
-  btn.setAttribute("aria-expanded","false");
-  btn.innerHTML='<i class="fa fa-bars" aria-hidden="true"></i>';
-  var host=document.querySelector(".nf-layout") || document.querySelector(".shop-page-wrapper .container-fluid") || document.body;
-  host.insertBefore(btn, host.firstChild);
+  applyNav();
+  hideBodyCatToggles();
+  document.querySelectorAll("#nf-cat-toggle").forEach(function(el){
+    if(!el.closest("#nfMobileNav") && el.parentNode) el.parentNode.removeChild(el);
+  });
+}
+function catDrawerOpen(){
+  return document.body.classList.contains("isc-sidebar-drawer-open") || !!document.querySelector(".nf-cats.is-open");
+}
+function syncNavCatToggle(open){
+  var btn=document.querySelector("#nfMobileNav #nf-cat-toggle");
+  if(btn) btn.setAttribute("aria-expanded", open?"true":"false");
 }
 function setCatDrawer(open){
   var mobile=!desktop();
   document.body.classList.toggle("isc-sidebar-drawer-open", !!(mobile && open));
-  document.querySelectorAll(".nf-cats").forEach(function(el){ el.classList.toggle("is-open", desktop() || !!(mobile && open)); });
-  var btn=document.getElementById("nf-cat-toggle");
-  if(btn) btn.setAttribute("aria-expanded", open?"true":"false");
+  document.querySelectorAll(".nf-cats").forEach(function(el){
+    el.classList.toggle("is-open", desktop() || !!(mobile && open));
+    el.classList.toggle("isc-side-bar-hide", !!(mobile && !open));
+  });
+  syncNavCatToggle(!!(mobile && open));
   var back=document.querySelector(".isc-sidebar-drawer-backdrop");
   if(!back && mobile){
     back=document.createElement("div");
@@ -391,6 +426,28 @@ function setCatDrawer(open){
     document.body.appendChild(back);
   }
   if(back){ back.classList.toggle("is-visible", !!(mobile && open)); back.setAttribute("aria-hidden", mobile && open ? "false":"true"); }
+}
+function toggleMobileCatDrawer(){
+  if(desktop() || isCheckout()) return;
+  var p=page();
+  if(p==="products"){
+    if(typeof NF.toggleCatalogDrawer==="function") NF.toggleCatalogDrawer();
+    else {
+      var old=document.getElementById("isc-side-bar-close");
+      if(old) old.click();
+      else setCatDrawer(!catDrawerOpen());
+    }
+    syncNavCatToggle(catDrawerOpen());
+    hideBodyCatToggles();
+    return;
+  }
+  if(p==="product" && typeof window.toggleCatNav==="function"){
+    window.toggleCatNav();
+    syncNavCatToggle(catDrawerOpen());
+    hideBodyCatToggles();
+    return;
+  }
+  setCatDrawer(!catDrawerOpen());
 }
 NF.mountBuyerPage = function(opts){
   opts=opts||{};
@@ -450,9 +507,13 @@ NF.initUx = function(){
     NF.holdPageTop();
     NF.spaGo(NF.catalogHref(this.dataset.brandid, this.dataset.subid||""));
   });
-  $(document).on("click","#nf-cat-toggle",function(){ setCatDrawer(!document.body.classList.contains("isc-sidebar-drawer-open")); });
-  $(document).on("click",".isc-sidebar-drawer-backdrop",function(){ if(page()!=="products") setCatDrawer(false); });
-  $(window).on("resize", function(){ if(desktop()) setCatDrawer(false); });
+  $(document).on("click","#nfMobileNav #nf-cat-toggle",function(e){ e.preventDefault(); toggleMobileCatDrawer(); });
+  $(document).on("click",".isc-sidebar-drawer-backdrop",function(){
+    if(page()==="products") return;
+    if(page()==="product" && typeof window.closeCatNav==="function"){ window.closeCatNav(); syncNavCatToggle(false); return; }
+    setCatDrawer(false);
+  });
+  $(window).on("resize", function(){ if(desktop()) setCatDrawer(false); syncMobileNavOffset(); });
   function goSideSearch(el){
     var q=($(el).closest(".sidebar-search").find(".nf-side-search, #searchproducts_txt").val()||"").trim();
     NF.runSideSearch(q);
@@ -600,7 +661,7 @@ function initSwappedPage(){
     wrapExisting();
     var chain=Promise.resolve();
     if(!NF.initProductsPage) chain=loadScript("assets/copy/products.js");
-    return chain.then(function(){ if(NF.initProductsPage) NF.initProductsPage(); });
+    return chain.then(function(){ if(NF.initProductsPage) NF.initProductsPage(); hideBodyCatToggles(); syncMobileNavOffset(); });
   }
   NF.mountBuyerPage();
   if(p==="account"){
