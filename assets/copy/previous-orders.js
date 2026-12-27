@@ -58,14 +58,9 @@ function reorder(id){
 NF.initOrdersPage = function(){
   if(!document.getElementById("nfUndelivered")) return;
   render();
-  function scrollToOrders(){
-    var orders=document.getElementById("orders");
-    if(orders) orders.scrollIntoView({behavior:"smooth", block:"nearest"});
-  }
-  if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
+  if(NF.holdPageTop) NF.holdPageTop();
   if(NF._ordersBound) return;
   NF._ordersBound = true;
-  $(window).on("hashchange.nfOrders", function(){ if(location.hash==="#orders") scrollToOrders(); });
   $(document).on("click.nfOrders","[data-details]",function(e){
     if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
