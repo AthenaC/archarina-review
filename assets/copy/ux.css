@@ -305,19 +305,23 @@ body:not([data-page="wishlist"]) #myModal--effect-pulses{display:none!important}
 .nf-orders-block{margin:0 0 22px}
 .nf-orders-block h3{margin:0 0 8px;color:#0f3c7a;font-size:14px;font-weight:700;letter-spacing:.04em}
 .nf-orders-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.nf-orders-table{table-layout:fixed;width:100%;min-width:760px}
+.nf-orders-table{table-layout:fixed;width:100%;min-width:0}
 .nf-orders-table .nf-col-order{width:12%}
-.nf-orders-table .nf-col-date{width:16%}
-.nf-orders-table .nf-col-delivery{width:22%}
+.nf-orders-table .nf-col-date{width:14%}
+.nf-orders-table .nf-col-delivery{width:16%}
+.nf-orders-table .nf-col-status{width:13%}
 .nf-orders-table .nf-col-cost{width:12%}
-.nf-orders-table .nf-col-actions{width:38%}
+.nf-orders-table .nf-col-actions{width:33%}
+.nf-orders-table th{white-space:normal;line-height:1.25}
+.nf-orders-table th,.nf-orders-table td{padding:7px 6px}
 .nf-orders-table th,.nf-orders-table td{overflow:hidden}
 .nf-orders-table td:nth-child(1),
 .nf-orders-table td:nth-child(2),
 .nf-orders-table td:nth-child(3),
 .nf-orders-table td:nth-child(4),
-.nf-orders-table th{white-space:nowrap}
-.nf-orders-table td:nth-child(1){overflow:visible}
+.nf-orders-table td:nth-child(5){white-space:nowrap}
+.nf-orders-table td:nth-child(1),
+.nf-orders-table td.nf-col-status{overflow:visible}
 .nf-orders-table button.nf-order-link{
   display:inline;padding:0;margin:0;border:0;background:none;
   color:#0b5f9a;font:inherit;font-size:13px;font-weight:700;line-height:inherit;
@@ -338,7 +342,9 @@ body:not([data-page="wishlist"]) #myModal--effect-pulses{display:none!important}
 .nf-order-detail{background:#f8fbff;border:1px solid #d6e6f7;border-radius:6px;padding:10px;margin:6px 0 10px}
 .nf-order-detail table{width:100%;border-collapse:collapse}
 .nf-order-detail td,.nf-order-detail th{padding:5px 6px;font-size:12.5px;border-bottom:1px solid #e6eef7;text-align:left}
-.nf-status{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700}
+.nf-status{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.nf-status-pending{background:#fff6e0;color:#9a6700}
+.nf-status-delivered{background:#e8f6ee;color:#1f7a3a}
 .nf-status-cancel{background:#fff0f0;color:#c92a2a}
 
 .nf-check-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:16px}
@@ -606,7 +612,8 @@ body:not([data-page="wishlist"]) #myModal--effect-pulses{display:none!important}
   .nf-profile-field,
   .nf-profile-value,
   .nf-profile-label{text-align:left!important}
-  .nf-orders-table{min-width:720px}
+  .nf-orders-table{min-width:820px}
+  .nf-orders-scroll{overflow-x:auto}
   .nf-order-actions{flex-wrap:nowrap}
   .nf-cart-drawer:not(.is-on){visibility:hidden;pointer-events:none}
   .nf-cart-drawer.is-on{visibility:visible;pointer-events:auto}
@@ -697,5 +704,8 @@ html[data-theme="dark"] .nf-orders-table tbody tr.nf-order-row:hover button.nf-o
 html[data-theme="dark"] .nf-order-actions button{background:#252a32;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-order-actions button.pri{background:#1589ee;border-color:#1589ee;color:#fff}
 html[data-theme="dark"] .nf-order-actions button.danger{color:#ff8787;border-color:#5a3030}
+html[data-theme="dark"] .nf-status-pending{background:#3a3018;color:#f0c14d}
+html[data-theme="dark"] .nf-status-delivered{background:#1b3324;color:#7dcea0}
+html[data-theme="dark"] .nf-status-cancel{background:#3a1f1f;color:#ff8787}
 html[data-theme="dark"] .nf-qty input,html[data-theme="dark"] .nf-cart-line-qty input,html[data-theme="dark"] .nf-field input,html[data-theme="dark"] .nf-field textarea{background:#121417;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
