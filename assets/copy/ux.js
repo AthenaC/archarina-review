@@ -150,8 +150,7 @@ function cartPanelInner(){
   var body=d.empty?'<p class="nf-cart-empty">No items in the cart.</p>':'<div class="nf-cart-lines">'+d.html+"</div>";
   return '<div class="nf-cart-head"><h3>Cart Details</h3>'+(d.empty?"":'<button type="button" class="nf-cart-text-link nf-cart-clear" data-side-clear>Clear All</button>')+"</div>"+body+
     '<div class="nf-cart-side-foot"><div class="nf-cart-total"><span>Order Total</span><strong>'+money(d.total)+'</strong></div>'+
-    '<div class="nf-cart-actions"><a class="nf-btn nf-btn-outline'+(d.empty?" is-disabled":"")+'" href="cart.html">View Cart</a>'+
-    '<a class="nf-btn nf-btn-primary'+(d.empty?" is-disabled":"")+'" href="checkout.html">Proceed to Checkout</a></div></div>';
+    '<div class="nf-cart-actions"><a class="nf-btn nf-btn-primary'+(d.empty?" is-disabled":"")+'" href="checkout.html">Proceed to Checkout</a></div></div>';
 }
 NF.renderCartSide = function(){
   var html=cartPanelInner(), d=cartLinesHtml();
