@@ -72,8 +72,10 @@ function navHtml(){
     item("contact.html","Contact Us");
 }
 function mobileNavHtml(){
-  return '<button type="button" class="nf-cat-toggle" id="nf-cat-toggle" aria-label="Categories" aria-expanded="false" aria-controls="homepage_categories"><i class="fa fa-bars" aria-hidden="true"></i></button>'+
-    '<div class="nf-mobile-nav-links"><a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a></div>';
+  var toggle=(!isCheckout() && !desktop())
+    ? '<button type="button" class="nf-cat-toggle" id="nf-cat-toggle" aria-label="Categories" aria-expanded="false" aria-controls="homepage_categories"></button>'
+    : '';
+  return toggle+'<div class="nf-mobile-nav-links"><a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a></div>';
 }
 function applyNav(){
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
@@ -91,12 +93,14 @@ function applyNav(){
     bar=document.createElement("nav"); bar.id="nfMobileNav"; bar.className="nf-mobile-nav"; bar.setAttribute("aria-label","Buyer pages");
     var hs=document.querySelector(".header-space"); if(hs) hs.insertAdjacentElement("afterend", bar); else document.body.insertBefore(bar, document.body.firstChild);
   }
-  if(!bar.querySelector("#nf-cat-toggle") || !bar.querySelector(".nf-mobile-nav-links") || !bar.querySelector('a[href="products.html?splProd=All"]')) bar.innerHTML=mobileNavHtml();
+  var wantToggle=!isCheckout() && !desktop();
+  var hasToggle=!!bar.querySelector("#nf-cat-toggle");
+  if(hasToggle!==wantToggle || !bar.querySelector(".nf-mobile-nav-links") || !bar.querySelector('a[href="products.html?splProd=All"]')) bar.innerHTML=mobileNavHtml();
   bar.classList.toggle("nf-mobile-nav-checkout", isCheckout());
   var navToggle=bar.querySelector("#nf-cat-toggle");
   if(navToggle){
-    if(isCheckout()){ navToggle.setAttribute("hidden",""); navToggle.setAttribute("aria-hidden","true"); }
-    else { navToggle.removeAttribute("hidden"); navToggle.removeAttribute("aria-hidden"); }
+    navToggle.removeAttribute("hidden");
+    navToggle.removeAttribute("aria-hidden");
   }
   hideBodyCatToggles();
   syncMobileNavOffset();
@@ -383,18 +387,20 @@ function ensurePageRail(){
 function hideBodyCatToggles(){
   document.querySelectorAll("#isc-side-bar-close, #sidebar-toggle, .nf-cat-toggle").forEach(function(el){
     if(el.closest("#nfMobileNav")) return;
-    el.setAttribute("hidden","");
-    el.setAttribute("aria-hidden","true");
-    el.style.display="none";
+    if(el.parentNode) el.parentNode.removeChild(el);
   });
 }
 function syncMobileNavOffset(){
   var bar=document.getElementById("nfMobileNav");
   if(!bar || desktop()){
     document.documentElement.style.removeProperty("--nf-mobile-nav-bottom");
+    document.documentElement.style.removeProperty("--nf-mobile-nav-height");
     return;
   }
-  var bottom=Math.round(bar.getBoundingClientRect().bottom);
+  var rect=bar.getBoundingClientRect();
+  var height=Math.round(rect.height);
+  var bottom=Math.round(rect.bottom);
+  if(height>0) document.documentElement.style.setProperty("--nf-mobile-nav-height", height+"px");
   if(bottom>0) document.documentElement.style.setProperty("--nf-mobile-nav-bottom", bottom+"px");
 }
 function ensureCatToggle(){
@@ -513,7 +519,7 @@ NF.initUx = function(){
     if(page()==="product" && typeof window.closeCatNav==="function"){ window.closeCatNav(); syncNavCatToggle(false); return; }
     setCatDrawer(false);
   });
-  $(window).on("resize", function(){ if(desktop()) setCatDrawer(false); syncMobileNavOffset(); });
+  $(window).on("resize", function(){ applyNav(); if(desktop()) setCatDrawer(false); syncMobileNavOffset(); });
   function goSideSearch(el){
     var q=($(el).closest(".sidebar-search").find(".nf-side-search, #searchproducts_txt").val()||"").trim();
     NF.runSideSearch(q);
@@ -562,7 +568,7 @@ function persistNode(el){
 function ensureStyles(parsed){
   parsed.querySelectorAll('link[rel="stylesheet"]').forEach(function(link){
     var href=link.getAttribute("href"); if(!href) return;
-    var exists=[].some.call(document.querySelectorAll('link[rel="stylesheet"]'), function(l){ return l.getAttribute("href")===href; });
+    var exists=[].some.call(document.querySelectorAll('link[rel="stylesheet"]'), function(l){ return String(l.getAttribute("href")||"").split("?")[0]===String(href).split("?")[0]; });
     if(!exists){
       var n=document.createElement("link"); n.rel="stylesheet"; n.href=href; document.head.appendChild(n);
     }
@@ -586,8 +592,18 @@ function setPageCss(pageName){
     if(link) link.disabled=!keep[href];
   });
 }
+var COPY_ASSET_V="20261226-13";
+function copyAsset(src){
+  if(!src || src.indexOf("assets/copy/")!==0 || /[?&]v=/.test(src)) return src;
+  return src+"?v="+COPY_ASSET_V;
+}
+function scriptSrcKey(src){
+  return String(src||"").split("?")[0];
+}
 function loadScript(src){
-  if([].some.call(document.scripts, function(s){ return (s.getAttribute("src")||"")===src; })) return Promise.resolve();
+  src=copyAsset(src);
+  var key=scriptSrcKey(src);
+  if([].some.call(document.scripts, function(s){ return scriptSrcKey(s.getAttribute("src")||"")===key; })) return Promise.resolve();
   return new Promise(function(resolve, reject){
     var s=document.createElement("script"); s.src=src; s.onload=resolve; s.onerror=reject; document.body.appendChild(s);
   });
@@ -612,7 +628,7 @@ function extractCenter(parsed){
     var contain=parsed.querySelector(".isc-product-contain")||parsed.querySelector(".shop-page-wrapper");
     if(contain){
       var prodNode=document.importNode(contain, true);
-      prodNode.querySelectorAll(".nf-cats, #nfCartSide").forEach(function(el){ el.parentNode.removeChild(el); });
+      prodNode.querySelectorAll(".nf-cats, #nfCartSide, #isc-side-bar-close, #sidebar-toggle, .nf-cat-toggle").forEach(function(el){ el.parentNode.removeChild(el); });
       frag.appendChild(prodNode);
     }
     return frag;
@@ -620,7 +636,11 @@ function extractCenter(parsed){
   if(p==="product"){
     var crumbs=parsed.getElementById("Breadcrumbs");
     var detail=parsed.getElementById("Product_360_div");
-    if(crumbs) frag.appendChild(document.importNode(crumbs, true));
+    if(crumbs){
+      var crumbNode=document.importNode(crumbs, true);
+      crumbNode.querySelectorAll("#sidebar-toggle, #isc-side-bar-close, .nf-cat-toggle").forEach(function(el){ el.parentNode.removeChild(el); });
+      frag.appendChild(crumbNode);
+    }
     if(detail) frag.appendChild(document.importNode(detail, true));
     return frag;
   }
