@@ -703,6 +703,9 @@ body.nf-ux{--nf-cats-width:20%}
     border:0;border-radius:4px;background:#3e3e3e;color:#fff;
     font-size:16px;line-height:1;cursor:pointer;position:static;top:auto;left:auto;
   }
+  .nf-ux #nfMobileNav .nf-cat-toggle::before{
+    content:"\f0c9";font-family:FontAwesome;font-size:16px;line-height:1;color:inherit;
+  }
   .nf-ux #nfMobileNav .nf-cat-toggle:hover,
   .nf-ux #nfMobileNav .nf-cat-toggle:focus{color:#fff;background:#2f2f2f;outline:none}
   .nf-ux #nfMobileNav .nf-cat-toggle[hidden],
@@ -752,6 +755,7 @@ body.nf-ux{--nf-cats-width:20%}
   .nf-mobile-nav-links{gap:0 8px}
   .nf-ux .nf-mobile-nav a,.nf-mobile-nav a{font-size:12px!important}
   .nf-ux #nfMobileNav .nf-cat-toggle{width:28px;height:28px;flex-basis:28px;font-size:14px}
+  .nf-ux #nfMobileNav .nf-cat-toggle::before{font-size:14px}
 }
 
 .nf-account-page{display:block;padding:0;max-width:none;margin:0}
