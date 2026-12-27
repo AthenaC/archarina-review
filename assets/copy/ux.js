@@ -57,19 +57,12 @@ function catLabel(x, active, extra){
 }
 NF.categoryRailHtml = function(){
   var cur=NF.catalogNav();
-  var spl=NF.qs("splCateg");
   var s='<div class="sidebar-widget mb-20"><div class="sidebar-search"><form onsubmit="return false" novalidate>'+
     '<input class="nf-side-search" id="searchproducts_txt" placeholder="Search Products..." type="text"/>'+
     '<button class="nf-side-search-btn" id="searchproducts_btn" type="button"><i class="ion-ios-search-strong"></i></button></form></div></div>';
-  s+='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Special Categories</h3><div class="sidebar-categories spl-categories"><ul id="category-list">';
-  [["All","fa-th","All Products","products.html?splProd=All"],["PG_New","fa-gift","New Products","products.html?splCateg=PG_New"],["PG_BestSeller","fa-star","Best Sellers","products.html?splCateg=PG_BestSeller"],["PG_OnSpecial","fa-usd","On Special","products.html?splCateg=PG_OnSpecial"],["PG_Seasonal","fa-globe","Seasonal","products.html?splCateg=PG_Seasonal"]].forEach(function(x){
-    var active=(!spl && x[0]==="All" && (cur.brand==="all" || !cur.brand)) || spl===x[0];
-    s+='<li data-splcat="'+x[0]+'"'+(active?' class="active"':'')+'><a class="special-category-link" href="'+x[3]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+"</span></a></li>";
-  });
-  s+="</ul></div></div>";
   var c='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Categories</h3><div class="sidebar-categories isc-style-1"><div id="homepage_categories">';
   NF.CATEGORIES.forEach(function(x){
-    var on=!spl && cur.brand===x.id;
+    var on=cur.brand===x.id;
     c+=catLabel(x, on && !(x.id==="sunshine"&&cur.sub), on && x.id==="sunshine" && cur.sub ? " is-parent" : "");
     if(x.id==="sunshine" && cur.brand==="sunshine" && x.subs){
       c+='<div class="nf-side-subs" role="group" aria-label="Sunshine Farms subcategories">';
@@ -88,16 +81,15 @@ function cartLinesHtml(){
       '<div class="nf-cart-line-price">'+money(p.price*q)+'</div>'+
       '<div class="nf-cart-line-qty"><button type="button" data-side-minus="'+id+'" aria-label="Decrease quantity">-</button>'+
       '<input type="text" inputmode="numeric" maxlength="3" value="'+q+'" data-side-qty="'+id+'" aria-label="Quantity">'+
-      '<button type="button" data-side-plus="'+id+'" aria-label="Increase quantity">+</button>'+
-      '<button type="button" class="nf-cart-remove" data-side-remove="'+id+'" aria-label="Remove item">&times;</button></div>'+
-      '<div></div></div>';
+      '<button type="button" data-side-plus="'+id+'" aria-label="Increase quantity">+</button></div>'+
+      '<button type="button" class="nf-cart-text-link nf-cart-remove" data-side-remove="'+id+'" aria-label="Delete item">Delete</button></div>';
   });
   return {html:html, total:total, qty:qty, empty:!ids.length};
 }
 function cartPanelInner(){
   var d=cartLinesHtml();
   var body=d.empty?'<p class="nf-cart-empty">No items in the cart.</p>':'<div class="nf-cart-lines">'+d.html+"</div>";
-  return '<h3>Cart Details</h3>'+body+
+  return '<div class="nf-cart-head"><h3>Cart Details</h3>'+(d.empty?"":'<button type="button" class="nf-cart-text-link nf-cart-clear" data-side-clear>Clear All</button>')+"</div>"+body+
     '<div class="nf-cart-side-foot"><div class="nf-cart-total"><span>Order Total</span><strong>'+money(d.total)+'</strong></div>'+
     '<div class="nf-cart-actions"><a class="nf-btn nf-btn-outline'+(d.empty?" is-disabled":"")+'" href="cart.html">View Cart</a>'+
     '<a class="nf-btn nf-btn-primary'+(d.empty?" is-disabled":"")+'" href="checkout.html">Proceed to Checkout</a></div></div>';
@@ -230,6 +222,11 @@ NF.initUx = function(){
   ensureChrome();
   ensureCatToggle();
   NF.renderCartSide();
+  document.addEventListener("click", function(e){
+    if(desktop()) return;
+    if(!e.target.closest("#nfCartBarOpen, #AddCart_Icon")) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); openDrawer(true);
+  }, true);
   $(document).on("click","#nfCartBarOpen,#AddCart_Icon",function(e){
     if(desktop()) return;
     e.preventDefault(); e.stopPropagation(); openDrawer(true);
@@ -240,7 +237,8 @@ NF.initUx = function(){
     var q=(c[id]||0)+(this.dataset.sidePlus?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c);
   });
   $(document).on("change","[data-side-qty]",function(){ var c=NF.cart(); var q=parseInt(this.value,10)||0; if(q<=0) delete c[this.dataset.sideQty]; else c[this.dataset.sideQty]=q; NF.setCart(c); });
-  $(document).on("click","[data-side-remove]",function(){ var c=NF.cart(); delete c[this.dataset.sideRemove]; NF.setCart(c); });
+  $(document).on("click","[data-side-remove]",function(e){ e.preventDefault(); var c=NF.cart(); delete c[this.dataset.sideRemove]; NF.setCart(c); });
+  $(document).on("click","[data-side-clear]",function(e){ e.preventDefault(); if(!NF.cartCount()) return; NF.setCart({}); });
   $(document).on("click",".nf-btn.is-disabled",function(e){ e.preventDefault(); });
   $(document).on("click",".nf-cats .categories_lst, .nf-layout .categories_lst",function(){
     if(page()==="products") return;

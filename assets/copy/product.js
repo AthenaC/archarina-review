@@ -14,11 +14,6 @@ function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'>'+(x.img?'<img class="cat-thumb" src="'+x.img+'"'+(x.fallback?' onerror="this.onerror=null;this.src=\''+x.fallback+'\'"':'')+' alt="" />':'')+'<span class="cat-name">'+NF.esc(x.name)+'</span></label>';
 }
 function sidebar(){
-  var s="";
-  [["All","fa-th","All Products","products.html?splProd=All"],["PG_New","fa-gift","New Products","products.html?splCateg=PG_New"],["PG_BestSeller","fa-star","Best Sellers","products.html?splCateg=PG_BestSeller"],["PG_OnSpecial","fa-usd","On Special","products.html?splCateg=PG_OnSpecial"],["PG_Seasonal","fa-globe","Seasonal","products.html?splCateg=PG_Seasonal"]].forEach(function(x){
-    s+='<li data-splcat="'+x[0]+'"><a class="special-category-link" href="'+x[3]+'"><i class="fa '+x[1]+' category-icon"></i><span>'+x[2]+"</span></a></li>";
-  });
-  $("#category-list").html(s);
   var p=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0], nav=NF.productNav(p), c="";
   NF.CATEGORIES.forEach(function(x){
     c+=catLabel(x, nav.brand===x.id && !(x.id==="sunshine"&&nav.sub), nav.brand==="sunshine" && x.id==="sunshine" && nav.sub ? " is-parent" : "");
