@@ -6,6 +6,15 @@ function statusOf(o){
   if(/undeliver|placed|pending/i.test(s)) return "Undelivered";
   return "Delivered";
 }
+function statusLabel(o){
+  var st=statusOf(o);
+  return st==="Undelivered" ? "Pending" : st;
+}
+function statusBadge(o){
+  var label=statusLabel(o);
+  var cls=label==="Cancelled"?" nf-status-cancel":(label==="Delivered"?" nf-status-delivered":" nf-status-pending");
+  return '<span class="nf-status'+cls+'">'+label+"</span>";
+}
 function find(id){ return NF.orders().filter(function(o){ return String(o.presale)===String(id); })[0]; }
 function lineName(l){ var p=NF.byId(l[0]); return l[3] || (p?NF.formatName(p.name):l[0]); }
 function detailHtml(o){
@@ -21,16 +30,16 @@ function row(o, undelivered){
   var acts='<div class="nf-order-actions"><button type="button" data-details="'+o.presale+'">Details</button>'+
     '<button type="button" class="pri" data-reorder="'+o.presale+'">Reorder</button>'+
     (undelivered && st!=="Cancelled"?'<button type="button" class="danger" data-cancel="'+o.presale+'">Cancel</button>':"")+"</div>";
-  var extra=openId===String(o.presale)?'<tr class="nf-detail-row"><td colspan="5">'+detailHtml(o)+"</td></tr>":"";
+  var extra=openId===String(o.presale)?'<tr class="nf-detail-row"><td colspan="6">'+detailHtml(o)+"</td></tr>":"";
   var open=openId===String(o.presale);
   var orderLink='<button type="button" class="nf-order-link" data-details="'+NF.esc(o.presale)+'" aria-expanded="'+(open?"true":"false")+'" aria-label="Details for order '+NF.esc(o.presale)+'">'+NF.esc(o.presale)+"</button>";
-  return '<tr class="nf-order-row" data-order="'+NF.esc(o.presale)+'"><td>'+orderLink+(st==="Cancelled"?' <span class="nf-status nf-status-cancel">Cancelled</span>':"")+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
+  return '<tr class="nf-order-row" data-order="'+NF.esc(o.presale)+'"><td>'+orderLink+"</td><td>"+NF.fmtDate(o.orderDate+"T12:00")+"</td><td>"+NF.fmtDate(o.deliveryDate+"T12:00")+'</td><td class="nf-col-status">'+statusBadge(o)+"</td><td>$"+NF.fmt(NF.orderTotal(o))+"</td><td>"+acts+"</td></tr>"+extra;
 }
 function table(list, undelivered){
-  var none='<tr><td colspan="5" style="text-align:center">No orders</td></tr>';
+  var none='<tr><td colspan="6" style="text-align:center">No orders</td></tr>';
   return '<div class="nf-orders-scroll"><table class="nf-orders-table"><colgroup>'+
-    '<col class="nf-col-order"><col class="nf-col-date"><col class="nf-col-delivery"><col class="nf-col-cost"><col class="nf-col-actions">'+
-    '</colgroup><thead><tr><th>Order #</th><th>Order Date</th><th>Expected Delivery Date</th><th>Cost</th><th>Actions</th></tr></thead><tbody>'+
+    '<col class="nf-col-order"><col class="nf-col-date"><col class="nf-col-delivery"><col class="nf-col-status"><col class="nf-col-cost"><col class="nf-col-actions">'+
+    '</colgroup><thead><tr><th>Order #</th><th>Order Date</th><th>Expected Delivery Date</th><th>Status</th><th>Cost</th><th>Actions</th></tr></thead><tbody>'+
     (list.map(function(o){ return row(o, undelivered); }).join("")||none)+"</tbody></table></div>";
 }
 function render(){
@@ -47,34 +56,53 @@ function reorder(id){
   var o=find(id); if(!o) return;
   NF.replaceCart(o.lines);
 }
-$(function(){
-  if(!NF.requireLogin()) return;
-  NF.initHeader();
+NF.initOrdersPage = function(){
+  if(!document.getElementById("nfUndelivered")) return;
   render();
   function scrollToOrders(){
     var orders=document.getElementById("orders");
     if(orders) orders.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
   if(location.hash==="#orders") setTimeout(scrollToOrders, 50);
-  $(window).on("hashchange", function(){ if(location.hash==="#orders") scrollToOrders(); });
-  $(document).on("click","[data-details]",function(e){
+  if(NF._ordersBound) return;
+  NF._ordersBound = true;
+  $(window).on("hashchange.nfOrders", function(){ if(location.hash==="#orders") scrollToOrders(); });
+  $(document).on("click.nfOrders","[data-details]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     toggleDetails(this.dataset.details);
   });
-  $(document).on("click",".nf-order-row",function(e){
+  $(document).on("click.nfOrders",".nf-order-row",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     if($(e.target).closest("button, a, input, select, textarea, label, [data-reorder], [data-cancel], [data-details]").length) return;
     toggleDetails(this.dataset.order);
   });
-  $(document).on("click","[data-reorder]",function(e){
+  $(document).on("click.nfOrders","[data-reorder]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     reorder(this.dataset.reorder);
   });
-  $(document).on("click","[data-cancel]",function(e){
+  $(document).on("click.nfOrders","[data-cancel]",function(e){
+    if(!document.getElementById("nfUndelivered")) return;
     e.stopImmediatePropagation();
     var id=this.dataset.cancel, o=find(id); if(!o) return;
     if(!window.confirm("Cancel order "+id+"? This cannot be undone in the review copy.")) return;
     var list=NF.orders().map(function(x){ if(String(x.presale)===String(id)) x.status="Cancelled"; return x; });
-    NF.saveOrders(list); openId=null; render();
+    NF.saveOrders(list);
+    var rowEl=document.querySelector('.nf-order-row[data-order="'+id+'"]');
+    if(rowEl){
+      var statusCell=rowEl.querySelector(".nf-col-status");
+      if(statusCell) statusCell.innerHTML=statusBadge({status:"Cancelled"});
+      var cancelBtn=rowEl.querySelector("[data-cancel]");
+      if(cancelBtn) cancelBtn.parentNode.removeChild(cancelBtn);
+    } else {
+      openId=null; render();
+    }
   });
+};
+$(function(){
+  if(!NF.requireLogin()) return;
+  NF.initHeader();
+  NF.initOrdersPage();
 });
 })();

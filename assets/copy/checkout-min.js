@@ -19,13 +19,10 @@ function renderCartPage(){
   $("#nfCartCheckout").toggleClass("is-disabled", !d.rows.length);
 }
 function qtyCell(id, q){
-  return '<div class="nf-sum-qty">'+
-    '<div class="nf-qty">'+
+  return '<div class="nf-qty">'+
     '<button type="button" data-co-minus="'+id+'" aria-label="Decrease quantity">-</button>'+
     '<input type="text" inputmode="numeric" maxlength="3" value="'+q+'" data-co-qty="'+id+'" aria-label="Quantity">'+
     '<button type="button" data-co-plus="'+id+'" aria-label="Increase quantity">+</button>'+
-    '</div>'+
-    '<button type="button" class="nf-cart-text-link nf-cart-remove" data-co-remove="'+id+'" aria-label="Delete item">Delete</button>'+
     '</div>';
 }
 function updateOrderDetails(total){
@@ -39,9 +36,9 @@ function renderCheckout(){
   if(!d.rows.length){
     h='<p class="nf-cart-empty">No items in the cart.</p><p><a class="nf-btn nf-btn-primary" href="products.html?splProd=All">Back to Products</a></p>';
   }else{
-    h='<div class="nf-sum-scroll"><table class="nf-sum-table nf-checkout-table"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Total</th></tr></thead><tbody>';
+    h='<div class="nf-sum-scroll"><table class="nf-sum-table nf-checkout-table"><thead><tr><th>Item</th><th class="nf-col-qty">Qty</th><th class="num">Unit Price</th><th class="num">Total</th><th class="nf-col-del"><span class="nf-sr-only">Delete</span></th></tr></thead><tbody>';
     d.rows.forEach(function(r){
-      h+="<tr data-id='"+r.p.id+"'><td>"+NF.esc(NF.formatName(r.p.name))+"</td><td class='num'>"+qtyCell(r.p.id, r.q)+"</td><td class='num'>$"+NF.fmt(r.p.price)+"</td><td class='num nf-line-total'>$"+NF.fmt(r.q*r.p.price)+"</td></tr>";
+      h+="<tr data-id='"+r.p.id+"'><td>"+NF.esc(NF.formatName(r.p.name))+"</td><td class='nf-col-qty'>"+qtyCell(r.p.id, r.q)+"</td><td class='num'>$"+NF.fmt(r.p.price)+"</td><td class='num nf-line-total'>$"+NF.fmt(r.q*r.p.price)+"</td><td class='nf-col-del'><button type=\"button\" class=\"nf-cart-text-link nf-cart-remove\" data-co-remove=\""+r.p.id+"\" aria-label=\"Delete item\">Delete</button></td></tr>";
     });
     h+="</tbody></table></div>";
   }

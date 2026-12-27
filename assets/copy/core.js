@@ -122,6 +122,8 @@ NF.linkHeaderLogo = function(){
 };
 
 NF.initHeader = function(){
+  if(NF._headerReady) return;
+  NF._headerReady = true;
   var C=NF.CUSTOMER;
   NF.linkHeaderLogo();
   applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light");
