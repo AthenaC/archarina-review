@@ -98,18 +98,21 @@ function render(){
   $(".Add_cart.btn-hover-black").toggleClass("nf-disabled",!p.inStock);
   return p;
 }
-$(function(){
+NF.initProductPage = function(){
   if(!NF.get("auth")) return;
+  if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return;
   sidebar(); var p=render(); syncSidebar(); $(".isc-product-360").addClass("is-ready");
-  $(document).on("nf:cart",render);
-  $(".inc.qtybutton,.dec.qtybutton").on("click",function(){ var i=$("#Product360_Quantityinput"); i.val(Math.max(1,(parseInt(i.val(),10)||1)+($(this).hasClass("inc")?1:-1))); });
-  $(".quickview-btn-cart .Add_cart").on("click",function(e){ e.preventDefault(); if(!p.inStock) return; NF.addToCart(p.id,Math.max(1,parseInt($("#Product360_Quantityinput").val(),10)||1)); });
-  $(document).on("click",".isc-pl-card[data-prod-redirect]",function(e){ if($(e.target).closest(".isc-pl-actions").length) return; location.href=this.dataset.prodRedirect; });
-  $(document).on("click","#Product_Categoryrelatedlist .Add_cart",function(e){ e.stopPropagation(); NF.addToCart(this.dataset.id,1); });
-  $(document).on("click","#Product_Categoryrelatedlist .plus,#Product_Categoryrelatedlist .minus",function(e){ e.preventDefault(); e.stopPropagation(); var id=this.dataset.pid,c=NF.cart(),q=(c[id]||0)+($(this).hasClass("plus")?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
-  $(document).on("click",".categories_lst",function(){ location.href=NF.catalogHref(this.dataset.brandid, this.dataset.subid||""); });
-  var go=function(){ location.href="products.html?splProd=All&q="+encodeURIComponent($("#searchproducts_txt").val().trim()); };
-  $("#searchproducts_btn").on("click",go); $("#searchproducts_txt").on("keyup",function(e){ if(e.key==="Enter") go(); });
+  if(NF._productBound) return;
+  NF._productBound=true;
+  $(document).on("nf:cart.nfProduct",function(){ if((document.documentElement.getAttribute("data-copy-page")||"")==="product") render(); });
+  $(document).on("click.nfProduct",".inc.qtybutton,.dec.qtybutton",function(){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; var i=$("#Product360_Quantityinput"); i.val(Math.max(1,(parseInt(i.val(),10)||1)+($(this).hasClass("inc")?1:-1))); });
+  $(document).on("click.nfProduct",".quickview-btn-cart .Add_cart",function(e){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; e.preventDefault(); var cur=NF.byId(NF.qs("productid"))||NF.PRODUCTS[0]; if(!cur.inStock) return; NF.addToCart(cur.id,Math.max(1,parseInt($("#Product360_Quantityinput").val(),10)||1)); });
+  $(document).on("click.nfProduct",".isc-pl-card[data-prod-redirect]",function(e){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; if($(e.target).closest(".isc-pl-actions").length) return; if(NF.spaGo) NF.spaGo(this.dataset.prodRedirect); else location.href=this.dataset.prodRedirect; });
+  $(document).on("click.nfProduct","#Product_Categoryrelatedlist .Add_cart",function(e){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; e.stopPropagation(); NF.addToCart(this.dataset.id,1); });
+  $(document).on("click.nfProduct","#Product_Categoryrelatedlist .plus,#Product_Categoryrelatedlist .minus",function(e){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; e.preventDefault(); e.stopPropagation(); var id=this.dataset.pid,c=NF.cart(),q=(c[id]||0)+($(this).hasClass("plus")?1:-1); if(q<=0) delete c[id]; else c[id]=q; NF.setCart(c); });
+  $(document).on("click.nfProduct",".categories_lst",function(){ if((document.documentElement.getAttribute("data-copy-page")||"")!=="product") return; var href=NF.catalogHref(this.dataset.brandid, this.dataset.subid||""); if(NF.spaGo) NF.spaGo(href); else location.href=href; });
+  var go=function(){ if(NF.runSideSearch) NF.runSideSearch($("#searchproducts_txt").val()); };
   $("#Reviewmodal_btn").on("click",function(){ return; });
-});
+};
+$(function(){ NF.initProductPage(); });
 })();

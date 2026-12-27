@@ -53,6 +53,20 @@ function showConfirm(order){
     '<p><a class="nf-btn nf-btn-primary" href="account.html#orders">Reorder</a> <a class="nf-btn nf-btn-outline" href="products.html?splProd=All">Continue shopping</a></p></div>');
   $(".nf-checkout-back").hide();
 }
+NF.initCartPage = function(){
+  if(!NF.requireLogin()) return;
+  if(document.documentElement.getAttribute("data-copy-page")!=="cart") return;
+  function notesBox(){ return $("#nfOrderNotes"); }
+  function loadNotes(){ notesBox().val(NF.get("orderNotes","")||""); }
+  function saveNotes(){ NF.set("orderNotes", (notesBox().val()||"").trim()); }
+  renderCartPage();
+  loadNotes();
+  if(NF._cartPageBound) return;
+  NF._cartPageBound=true;
+  $(document).on("nf:cart.nfCartPage", function(){ if(document.documentElement.getAttribute("data-copy-page")==="cart") renderCartPage(); });
+  $(document).on("input.nfCartPage change.nfCartPage", "#nfOrderNotes", saveNotes);
+  $(document).on("click.nfCartPage", "#nfCartCheckout", saveNotes);
+};
 $(function(){
   if(!NF.requireLogin()) return;
   NF.initHeader();
@@ -61,10 +75,7 @@ $(function(){
   function loadNotes(){ notesBox().val(NF.get("orderNotes","")||""); }
   function saveNotes(){ NF.set("orderNotes", (notesBox().val()||"").trim()); }
   if(page==="cart"){
-    renderCartPage(); $(document).on("nf:cart", renderCartPage);
-    loadNotes();
-    notesBox().on("input change", saveNotes);
-    $("#nfCartCheckout").on("click", saveNotes);
+    NF.initCartPage();
     return;
   }
   var next=NF.nextDeliveryDate();
