@@ -323,22 +323,24 @@
         flex-wrap: nowrap !important;
         width: 100% !important;
         max-width: 100% !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
+        white-space: normal !important;
+        overflow: visible !important;
         margin-bottom: 10px;
     }
     .isc-products #homepage_categories .cat-name {
         flex: 1 1 auto;
         min-width: 0;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
     }
     .isc-products #homepage_categories .isc-var-11 span {
         float: none !important;
         width: auto !important;
         max-width: 100%;
-        white-space: nowrap !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
     }
 }
 @media only screen and (min-width: 787px) and (max-width: 1112px) {
@@ -695,26 +697,50 @@
 <a class="nf-checkout-back" id="nfCheckoutBack" href="cart.html">← Back</a>
 <div id="nfCheckoutMain">
 <div class="nf-checkout-grid">
+<div class="nf-checkout-main">
+<ol class="nf-checkout-steps">
+<li class="nf-checkout-step">
+<span class="nf-step-icon" aria-hidden="true"><i class="fa fa-map-marker"></i></span>
+<div class="nf-step-body">
+<h2 class="nf-step-title">Delivery Address</h2>
+<div class="nf-address-card" aria-label="Selected delivery address">
+<span class="nf-address-check" aria-hidden="true"><i class="fa fa-check"></i></span>
+<p class="nf-address-name">NJ NEW ERA</p>
+<p class="nf-address-line">259 PARK AVE, PATERSON, NJ, 07501</p>
+</div>
+</div>
+</li>
+<li class="nf-checkout-step">
+<span class="nf-step-icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+<div class="nf-step-body">
+<h2 class="nf-step-title">Delivery Method</h2>
+<p class="nf-step-help">Deliveries will not be carried out during holidays.</p>
+<label class="nf-delivery-choice"><input type="radio" name="nfDeliveryMethod" value="delivery" checked> Delivery</label>
+<label class="nf-date-label" for="nfDeliveryDate">Choose Delivery date</label>
+<input id="nfDeliveryDate" class="nf-delivery-date" type="date" required>
+<p class="nf-cutoff" id="nfDateError" hidden></p>
+</div>
+</li>
+<li class="nf-checkout-step">
+<span class="nf-step-icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+<div class="nf-step-body">
+<h2 class="nf-step-title">Delivery Notes</h2>
+<textarea id="nfOrderNotes" class="nf-order-notes nf-checkout-notes" rows="4" maxlength="500" placeholder="Add delivery notes (optional)" aria-label="Delivery Notes"></textarea>
+</div>
+</li>
+</ol>
 <section class="nf-card nf-order-summary">
 <h1 class="nf-page-title">Order Summary</h1>
 <div id="nfCheckoutSummary"></div>
 </section>
+</div>
 <aside id="nfOrderDetails" class="nf-card nf-order-details" aria-label="Order Details">
 <h2 class="nf-order-details-title">Order Details</h2>
 <div class="nf-od-row"><span>Standard Price</span><strong id="nfStdPrice">$0.00</strong></div>
 <div class="nf-od-row"><span>Tax</span><strong id="nfTax">$0.00</strong></div>
 <div class="nf-od-row"><span>Deposit Amount</span><strong id="nfDeposit">$0.00</strong></div>
 <div class="nf-od-row nf-od-total"><span>Total Amount</span><strong id="nfTotalAmt">$0.00</strong></div>
-<div class="nf-od-rest">
-<div class="nf-field">
-<label for="nfDeliveryDate">Delivery Date</label>
-<input id="nfDeliveryDate" type="date" required>
-<p class="nf-cutoff">Please submit your orders by <strong>2:30 PM</strong> for next-day delivery. For Monday deliveries, orders must be submitted by <strong>2:30 PM</strong> on Friday.</p>
-<p class="nf-cutoff" id="nfDateError" hidden></p>
-</div>
-<textarea id="nfOrderNotes" class="nf-order-notes" rows="4" maxlength="500" placeholder="Add order notes (optional)" aria-label="Add order notes (optional)"></textarea>
 <button type="button" class="nf-btn nf-btn-primary" id="nfComplete" style="width:100%">Complete Transaction</button>
-</div>
 </aside>
 </div>
 </div>

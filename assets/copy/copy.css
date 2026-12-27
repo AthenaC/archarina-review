@@ -13,6 +13,8 @@
   white-space:normal!important;
   overflow:visible!important;
   text-overflow:unset!important;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
   -webkit-line-clamp:unset;
 }
 #homepage_categories .categories_lst,
