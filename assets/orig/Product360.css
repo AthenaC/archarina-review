@@ -133,7 +133,7 @@ span#Product_RatingsCount {
     line-height: 1;
     padding: 10px 10px;
     position: relative;
-    text-transform: uppercase;
+    text-transform: none;
     z-index: 5;
     border-radius: 4px;
 }
@@ -184,7 +184,7 @@ span#Product_RatingsCount {
     margin: 0;
     padding: 10px 15px;
     text-shadow: none;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .myText {
@@ -472,7 +472,7 @@ h1 {
     font-weight: 700;
     margin-bottom: 30px;
     margin-top: 0px;
-    text-transform: uppercase;
+    text-transform: none;
     border-bottom: 2px solid #dedede;
 }
 
@@ -931,7 +931,7 @@ a.link {
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -10px;
         font-weight: 600;
@@ -966,7 +966,7 @@ a.link {
         color: #333333;
         font-weight: bold;
         text-align: center;
-        text-transform: uppercase;
+        text-transform: none;
         width: 44%;
     }
 
@@ -1260,7 +1260,7 @@ input.isc-check-input {
     line-height: 1;
     padding: 4px 11px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 20px;
 }
 
@@ -1448,7 +1448,7 @@ span.img-text {
 }
 
 .sidenav h5 {
-    text-transform: uppercase;
+    text-transform: none;
     font-size: 16px;
     font-weight: 700;
 }
@@ -1568,7 +1568,7 @@ footer.isc-site-footer,
 
 #homepage_categories label {
     background: unset !important;
-    text-transform: uppercase;
+    text-transform: none;
     color: #0f3c7a;
 }
 
@@ -1582,7 +1582,7 @@ footer.isc-site-footer,
     color: #0f3c7a;
     font-size: 15px;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .sidebar-search {
@@ -1725,7 +1725,7 @@ label.isc-s1-tab-label.isc-var-ttl.isc-tab-bg {
     color: #888888;
     font-size: 15px;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .isc-s1-tab-label.isc-tab-bg {
@@ -1919,7 +1919,7 @@ span.isc-offer {
 }
 
 #pro-desc p {
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .product-cart {
@@ -2334,7 +2334,7 @@ body {
         font-size: 11px !important;
         margin-bottom: 7px !important;
         font-weight: 600;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     label.isc-s1-tab-label.isc-var-ttl.isc-tab-bg {

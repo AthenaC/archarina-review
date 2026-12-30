@@ -8,7 +8,7 @@ var E=[
  {id:"e-ipify", page:"global", title:"Visitor IP addresses sent to a third party", desc:"Every page asks an outside service (api.ipify.org) for the visitor's IP address before it loads.", sev:"Privacy"},
  {id:"e-console", page:"global", title:"Script errors in the browser console", desc:"The signed-in pages log JavaScript errors in the browser console.", sev:"Bug"},
  {id:"e-discount", page:"global", title:"Discount (mobile menu) opens a server error page", desc:"On narrow screens, Discount opens an ASP.NET 'resource cannot be found' error page (HTTP 404).", sev:"Bug", hl:".cur-lang-acc-dropdown a", txt:"Discount"},
- {id:"e-home", page:"global", title:"Home and 'view online store' go back to the login page", desc:"In the mobile menu, both send a signed-in user to the login page.", sev:"Bug", hl:".cur-lang-acc-dropdown a", txt:"Home"},
+ {id:"e-home", page:"global", title:"Home and 'View Online Store' go back to the login page", desc:"In the mobile menu, both send a signed-in user to the login page.", sev:"Bug", hl:".cur-lang-acc-dropdown a", txt:"Home"},
  {id:"e-customers", page:"global", title:"Customers (mobile menu) goes nowhere", desc:"The link only points to '#'.", sev:"Bug", hl:".cur-lang-acc-dropdown a", txt:"Customers"},
  {id:"e-terms", page:"global", title:"Terms Of Service and Privacy Note go nowhere", desc:"The footer links don't open anything.", sev:"Bug", hl:".footer-link a"},
  {id:"e-signin", page:"global", title:"Account icon says 'Sign In' while signed in", desc:"Hovering the person icon shows 'Sign In' even when signed in.", sev:"Inconsistency", hl:".isc-ion-person"},

@@ -55,7 +55,7 @@ function setMode(v){
     ["nfc-frame","nfc-pill","nfc-hover"].forEach(function(id){ var e=document.getElementById(id); if(e) e.remove(); });
     hoverEl=null; if(!editing) clearSel();
   }
-  var t=document.getElementById("rvCmToggle"); if(t){ t.setAttribute("aria-pressed",on); t.classList.toggle("is-on",on); t.querySelector(".nfc-tg-txt").textContent=on?"Comment on page: ON":"Comment on page"; }
+  var t=document.getElementById("rvCmToggle"); if(t){ t.setAttribute("aria-pressed",on); t.classList.toggle("is-on",on); t.querySelector(".nfc-tg-txt").textContent=on?"Comment on page: On":"Comment on page"; }
 }
 NF.commentMode=setMode;
 

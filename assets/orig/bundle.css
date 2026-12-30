@@ -68,7 +68,7 @@ input {
     color: #686868;
 }
 .uppercase { 
-    text-transform: uppercase
+    text-transform: none
 }
 .capitalize { 
     text-transform: capitalize
@@ -252,7 +252,7 @@ textarea {
   overflow: hidden;
   padding: 12px 30px;
   position: relative;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .button:hover{border:1px solid #fff;color:#fff}
 .button.border-white{border-color:#fff;}

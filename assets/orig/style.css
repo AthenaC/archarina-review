@@ -395,7 +395,7 @@ ul#nav_categories {
     line-height: 1;
     margin-right: 30px;
     padding: 18px 48px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transform: perspective(1px) translateZ(0px);
     transform: perspective(1px) translateZ(0px);
     -webkit-transition-duration: 0.3s;
@@ -532,7 +532,7 @@ ul#nav_categories {
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 13px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .cur-lang-acc-title > h4 span {
@@ -691,7 +691,7 @@ ul#nav_categories {
     line-height: 1;
     margin-top: 19px;
     padding: 23px 49px 24px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transform: perspective(1px) translateZ(0px);
     transform: perspective(1px) translateZ(0px);
 }
@@ -808,7 +808,7 @@ ul#nav_categories {
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 14px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .banner-content > h3 span, .banner-content > p span {
@@ -924,7 +924,7 @@ ul#nav_categories {
         line-height: 1;
         padding: 4px 11px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: 20px;
     }
 
@@ -1049,7 +1049,7 @@ select#slt_netterms {
         color: #474747;
         display: inline-block;
         font-size: 12px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
         .product-categori > a i {
@@ -1140,7 +1140,7 @@ select#slt_netterms {
             font-size: 14px;
             font-weight: 600;
             margin: 0;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .product-tab-list a.active h4 {
@@ -1191,7 +1191,7 @@ select#slt_netterms {
     line-height: 1;
     margin-top: 19px;
     padding: 17px 41px 18px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transform: perspective(1px) translateZ(0px);
     transform: perspective(1px) translateZ(0px);
 }
@@ -1327,7 +1327,7 @@ select#slt_netterms {
         .footer-nav ul li a {
             color: #474747;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
             .footer-nav ul li a:hover {
@@ -1377,7 +1377,7 @@ select#slt_netterms {
 
 .footer-widget-r-content li span {
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .footer-widget-r-content li {
@@ -1615,7 +1615,7 @@ input.cart-plus-minus-box {
     line-height: 1;
     padding: 17px 35px;
     position: relative;
-    text-transform: uppercase;
+    text-transform: none;
     z-index: 5;
 }
 
@@ -1728,7 +1728,7 @@ button.close {
     .main-menu ul li a {
         color: #474747;
         font-weight: 600;
-        text-transform: uppercase;
+        text-transform: none;
         line-height: 101px;
     }
 
@@ -1894,7 +1894,7 @@ ul.sub_nav.isc-multi-drop {
         font-size: 16px;
         font-weight: bold;
         margin-bottom: 17px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .main-menu nav > ul > li > .mega-dropdown > ul > li.menu-pading-none:before {
@@ -2126,7 +2126,7 @@ img.img-logo-footer {
     font-weight: 600;
     letter-spacing: 2px;
     margin-bottom: 5px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .single-testimonial > span {
@@ -2434,7 +2434,7 @@ img.img-logo-footer {
     color: #535353;
     font-size: 14px;
     font-weight: bold;
-    text-transform: uppercase;
+    text-transform: none;
     border-bottom: 1px solid #535353;
     padding-bottom: 5px;
 }
@@ -2641,7 +2641,7 @@ img.img-logo-footer {
     line-height: 1;
     padding: 17px 38px 19px;
     position: relative;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .slider-btn-toy:after {
@@ -2717,7 +2717,7 @@ img.img-logo-footer {
         letter-spacing: 0.5px;
         line-height: 1;
         padding: 8px 16px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
         .banner-content-5 > a:hover {
@@ -2744,7 +2744,7 @@ img.img-logo-footer {
     font-weight: 600;
     line-height: 1;
     padding: 15px 37px;
-    text-transform: uppercase;
+    text-transform: none;
     position: relative;
     -webkit-transition: all .3s ease 0s;
     transition: all .3s ease 0s;
@@ -2855,7 +2855,7 @@ img.img-logo-footer {
     line-height: 1;
     padding: 4px 11px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 20px;
 }
 
@@ -3103,7 +3103,7 @@ button#ProductReview_Submit_btn {
     color: #585858;
     display: inline-block;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .breadcrumb-content li a {
@@ -3199,7 +3199,7 @@ button#ProductReview_Submit_btn {
     font-weight: 600;
     letter-spacing: 1px;
     margin: 16px 0;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .about-single-service > p {
@@ -3680,7 +3680,7 @@ button#ProductReview_Submit_btn {
         color: #888888;
         font-size: 15px;
         font-weight: 600;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
         .product-size li a:hover {
@@ -3802,7 +3802,7 @@ button#ProductReview_Submit_btn {
     letter-spacing: 0.8px;
     line-height: 1;
     padding: 17px 32px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .list-btn-style:hover {
@@ -3861,7 +3861,7 @@ button#ProductReview_Submit_btn {
     font-weight: 600;
     padding-right: 27px;
     position: relative;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
     .breadcrumb-content-2 > ul li a {
@@ -3966,7 +3966,7 @@ button#ProductReview_Submit_btn {
     }
 
     .product-cat-tag li.categories-title {
-        text-transform: uppercase;
+        text-transform: none;
         font-size: 15px;
         color: #6e6e6e;
     }
@@ -4041,7 +4041,7 @@ button#ProductReview_Submit_btn {
     margin: 0;
     padding: 10px 15px;
     text-shadow: none;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 /*-------- 15. Product details 2 -------*/
@@ -4156,7 +4156,7 @@ button#ProductReview_Submit_btn {
         color: #828282;
         font-size: 13px;
         font-weight: bold;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
         .product-size-style2 li a:hover {
@@ -4291,7 +4291,7 @@ a.bundle-btn {
     letter-spacing: 0.8px;
     line-height: 1;
     padding: 17px 25px;
-    text-transform: uppercase;
+    text-transform: none;
     position: relative;
     z-index: 9;
 }
@@ -4548,7 +4548,7 @@ h1.cart-heading {
     color: #252525;
     font-size: 25px;
     margin-bottom: 25px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .cart-title-area {
@@ -4558,7 +4558,7 @@ h1.cart-heading {
 .car-header-title h2 {
     font-size: 20px;
     margin: 0;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .table-content table {
@@ -4588,7 +4588,7 @@ h1.cart-heading {
     font-weight: normal;
     padding: 15px 10px 12px;
     text-align: center;
-    text-transform: uppercase;
+    text-transform: none;
     vertical-align: middle;
     white-space: nowrap;
 }
@@ -4696,7 +4696,7 @@ thead {
     letter-spacing: 1px;
     line-height: 42px;
     padding: 0 25px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease-in-out 0s;
     transition: all 0.3s ease-in-out 0s;
     width: inherit;
@@ -4892,7 +4892,7 @@ p.checkout-coupon input[type="submit"] {
     font-size: 25px;
     margin: 0 0 20px;
     padding-bottom: 10px;
-    text-transform: uppercase;
+    text-transform: none;
     width: 100%;
 }
 
@@ -5007,7 +5007,7 @@ p.checkout-coupon input[type="submit"] {
         font-size: 25px;
         margin: 0 0 20px;
         padding-bottom: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         width: 100%;
     }
 
@@ -5030,7 +5030,7 @@ p.checkout-coupon input[type="submit"] {
         border-top: medium none;
         font-weight: normal;
         text-align: center;
-        text-transform: uppercase;
+        text-transform: none;
         vertical-align: middle;
         white-space: nowrap;
         width: 250px;
@@ -5100,7 +5100,7 @@ p.checkout-coupon input[type="submit"] {
     height: 50px;
     margin: 20px 0 0;
     padding: 0;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
     width: 100%;
@@ -5129,7 +5129,7 @@ p.checkout-coupon input[type="submit"] {
     margin-right: 15px;
     padding: 0 30px;
     text-shadow: none;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
     white-space: nowrap;
@@ -5235,7 +5235,7 @@ h5.panel-title {
     line-height: 1;
     margin-top: 25px;
     padding: 12px 36px 10px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
 }
@@ -5480,7 +5480,7 @@ h3.leave-comment-text {
     font-size: 12px;
     line-height: 1;
     padding: 16px 30px 15px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
     z-index: 999;
@@ -5499,7 +5499,7 @@ h3.leave-comment-text {
     color: #333;
     font-size: 20px;
     margin-bottom: 38px;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .single-contact-info {
@@ -5573,7 +5573,7 @@ h3.leave-comment-text {
     font-size: 12px;
     line-height: 1;
     padding: 16px 30px 15px;
-    text-transform: uppercase;
+    text-transform: none;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
     z-index: 999;
@@ -5738,7 +5738,7 @@ input#newsletter-permission {
 .subscribe_area h2 {
     font-weight: 600;
     margin-bottom: 10px;
-    text-transform: uppercase;
+    text-transform: none;
     font-size: 35px;
 }
 
@@ -7709,7 +7709,7 @@ select#slt_industry {
     line-height: 1;
     padding: 4px 5px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 6%;
 }
 
@@ -8947,7 +8947,7 @@ select#slt_industry {
     line-height: 1;
     padding: 4px 5px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 6%;
 }
 
@@ -10145,7 +10145,7 @@ select#slt_industry {
     line-height: 1;
     padding: 4px 5px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 6%;
 }
 
@@ -11276,7 +11276,7 @@ select#slt_industry {
     line-height: 1;
     padding: 4px 5px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 6%;
 }
 
@@ -11679,7 +11679,7 @@ h2#myModalLabel {
     border: 1px solid #3E3E3E;
     font-weight: 600;
     border-radius: 5px;
-    text-transform: uppercase;
+    text-transform: none;
     width: 100%;
 }
 
@@ -11908,7 +11908,7 @@ p.isc-new-txt {
     line-height: 1.67;
     font-weight: bold;
     letter-spacing: 1px;
-    text-transform: uppercase;
+    text-transform: none;
     appearance: none;
     border-radius: 4px;
     border-style: solid;
@@ -13457,7 +13457,7 @@ sup#notification_count {
     border: 1px solid #3E3E3E;
     font-weight: 600;
     border-radius: 5px;
-    text-transform: uppercase;
+    text-transform: none;
     width: 35%;
 }
 /*added by yuvaraj for product guide*/
@@ -13593,7 +13593,7 @@ input::-webkit-calendar-picker-indicator {
 .isc-cartclear-button {
     font-size: 12px;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     float: left;
     margin-top: 14px;
     text-decoration: underline !important;

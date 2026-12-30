@@ -485,7 +485,7 @@ hr {
 
 .initialism {
     font-size: 90%;
-    text-transform: uppercase
+    text-transform: none
 }
 
 .blockquote {
@@ -8366,7 +8366,7 @@ a.bg-dark:focus, a.bg-dark:hover {
 }
 
 .text-uppercase {
-    text-transform: uppercase !important
+    text-transform: none !important
 }
 
 .text-capitalize {

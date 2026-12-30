@@ -9,7 +9,7 @@ NF.initAccountPage = function(){
     email: C.email || "office@naturalfoodsinc.com",
     secondaryEmail: C.secondaryEmail || "-",
     phone: C.phone || "-",
-    address: C.address || "259 PARK AVE, PATERSON, NJ, USA - 07501"
+    address: C.address || "259 Park Ave, Paterson, NJ, USA - 07501"
   };
   Object.keys(values).forEach(function(key){
     document.querySelectorAll('[data-cust="'+key+'"]').forEach(function(el){ el.textContent = values[key]; });

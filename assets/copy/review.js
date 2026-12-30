@@ -5,7 +5,7 @@ var NF = window.NF;
 var PAGES = {global:{name:"All pages"}, login:{name:"Login"}, catalog:{name:"Products (catalog)"}, product:{name:"Product detail"},
   wishlist:{name:"Wishlist"}, cart:{name:"Cart"}, checkout:{name:"Checkout"}, orders:{name:"Orders"},
   previous:{name:"Reorder"}, account:{name:"Account"},
-  contact:{name:"Contact Us"}, home:{name:"Home (mobile menu)"}, about:{name:"view online store / About (mobile menu)"}, discount:{name:"Discount (mobile menu)"}};
+  contact:{name:"Contact Us"}, home:{name:"Home (mobile menu)"}, about:{name:"View Online Store / About (mobile menu)"}, discount:{name:"Discount (mobile menu)"}};
 NF.REVIEW_PAGES = PAGES;
 var PN={}; Object.keys(PAGES).forEach(function(k){ PN[k]=PAGES[k].name; });
 /* one-time: notes typed into the old per-page lists become page notes */

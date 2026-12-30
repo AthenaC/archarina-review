@@ -44,7 +44,7 @@ a.meanmenu-reveal{display:none}
   padding: 1em 5%;
   text-align: left;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
   width: 90%;
   font-weight: bold;
 }

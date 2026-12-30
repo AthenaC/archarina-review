@@ -16,7 +16,7 @@ function statusBadge(o){
   return '<span class="nf-status'+cls+'">'+label+"</span>";
 }
 function find(id){ return NF.orders().filter(function(o){ return String(o.presale)===String(id); })[0]; }
-function lineName(l){ var p=NF.byId(l[0]); return l[3] || (p?NF.formatName(p.name):l[0]); }
+function lineName(l){ var p=NF.byId(l[0]); return NF.formatName(l[3] || (p?p.name:l[0])); }
 function detailHtml(o){
   var rows=(o.lines||[]).map(function(l){
     return "<tr><td>"+NF.esc(lineName(l))+"</td><td>"+l[1]+"</td><td>$"+NF.fmt(l[2])+"</td><td>$"+NF.fmt(l[1]*l[2])+"</td></tr>";
@@ -53,7 +53,8 @@ function toggleDetails(id){
 }
 function reorder(id){
   var o=find(id); if(!o) return;
-  NF.replaceCart(o.lines);
+  /* Reorder adds this order's lines on top of what is already in the cart (never replaces or clears it). */
+  NF.addManyToCart((o.lines||[]).map(function(l){ return {id:String(l[0]), qty:l[1]}; }));
 }
 NF.initOrdersPage = function(){
   if(!document.getElementById("nfUndelivered")) return;

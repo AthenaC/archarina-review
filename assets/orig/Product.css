@@ -31,7 +31,7 @@
     color: white;
     display: inline-block;
     font-size: 14px;
-    text-transform: uppercase;
+    text-transform: none;
     padding: 0;
     margin-top: 0;
     font-weight: 600;
@@ -41,7 +41,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 600;
@@ -164,7 +164,7 @@
     line-height: 1;
     padding: 4px 11px 5px;
     position: absolute;
-    text-transform: uppercase;
+    text-transform: none;
     top: 20px;
 }
 
@@ -677,7 +677,7 @@ li.name {
 
 #homepage_categories label {
     background-color: unset !important;
-    text-transform: uppercase;
+    text-transform: none;
     color: #0f3c7a;
 }
 
@@ -754,7 +754,7 @@ li.name {
     max-width: 100% !important;
     color: #0f3c7a;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     white-space: nowrap !important;
     overflow: hidden !important;
 }
@@ -842,7 +842,7 @@ label.isc-s2-tab-label.isc-var-ttl.isc-tab-bg {
     font-size: 17px;
     font-weight: 700;
     margin-bottom: 30px;
-    text-transform: uppercase;
+    text-transform: none;
     border-bottom: 2px solid #dedede;
 }
 
@@ -857,7 +857,7 @@ label.isc-s1-tab-label.isc-var-ttl.isc-tab-bg {
     white-space: nowrap;
     font-weight: 600;
     color: #0f3c7a;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .isc-var-11 span {

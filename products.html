@@ -31,7 +31,7 @@
             color: #ccc;
             margin: 0;
             font: 1em verdana;
-            text-transform: uppercase;
+            text-transform: none;
             letter-spacing: .1em;
             padding-top: 10px;
         }
@@ -159,7 +159,7 @@
             border: 1px solid #1589EE;
             font-size: 12px;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
             color: white;
             margin: 0;
             padding: 6px 10px;
@@ -240,7 +240,7 @@
     color: #0f3c7a;
     font-size: 16px;
     font-weight: 700;
-    text-transform: uppercase;
+    text-transform: none;
     border-bottom: 1px solid #dfe3e8;
     padding-bottom: 10px;
     margin-bottom: 10px;
@@ -454,7 +454,7 @@
     line-height: 18px;
     min-height: 18px;
     height: 18px;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.02em;
     white-space: nowrap;
     overflow: hidden;
@@ -594,7 +594,7 @@
 	z-index: 2;
 	width: 0;
 	height: 0;
-}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){document.documentElement.setAttribute("data-theme","light");try{localStorage.removeItem("site-theme");}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
 <body class="nf-ux" data-page="catalog">
 <div id="form1">
 <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
@@ -642,19 +642,13 @@
 </div>
 <div class="header-cart common-style" id="AddCart_Icon" style="display: block;">
 <p class="sidebar-trigger-cart" data-target="#myModal--effect-pulse" data-toggle="modal" title="Add To Cart">
-<span class="ion-bag isc-ion-bag"><sup id="Cart_count">0</sup></span>
+<span class="ion-android-cart isc-ion-bag"><sup id="Cart_count">0</sup></span>
 </p>
 </div>
 <div class="header-cart common-style" id="User_Icon" style="display: block;">
 <p class="sidebar-trigger-user">
 <a href="#"><span class="ionicons ion-android-person isc-ion-person" title="Sign In"></span></a>
 </p>
-</div>
-<div class="header-cart common-style theme-toggle-wrap">
-<button aria-label="Switch to dark theme" aria-pressed="false" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" type="button">
-<i aria-hidden="true" class="fa fa-moon-o theme-icon theme-icon-moon"></i>
-<i aria-hidden="true" class="fa fa-sun-o theme-icon theme-icon-sun"></i>
-</button>
 </div>
 <button class="customerlogin" style="display:none" title="Customer Login">Customer Login</button>
 <ul class="isc-logout-dropdown" id="SideBar">
@@ -729,7 +723,7 @@
 <hr class="isc-set-bdr-menu"/>
 <li><a href="about.html">
 <i aria-hidden="true" class="fa fa-shopping-cart"></i>
-                                        view online store </a></li>
+                                        View Online Store </a></li>
 </ul>
 </div>
 </div>
@@ -843,11 +837,6 @@
 <div class="col-lg-6 col-md-4 col-12">
 <div class="footer-widget">
 <div class="footer-widget-m-content text-center">
-<div class="footer-logo">
-<a>
-<img alt="" class="img-logo-footer" src="assets/orig/naturalfoodslogo.png?v1796089651530?v1796089653033"/>
-</a>
-</div>
 <p>Copyright © Natural Foods Inc. All rights reserved.</p>
 </div>
 </div>

@@ -11,18 +11,30 @@ NF.byId = function(id){ id=String(id); for(var i=0;i<NF.PRODUCTS.length;i++) if(
 NF.qs = function(k){ return new URLSearchParams(location.search).get(k); };
 NF.page = document.documentElement.getAttribute("data-copy-page");
 
-/* the original's formatProductName(): "#101 Sunshine JB White Foam" */
+/* Product names in capital-and-lowercase form: "#193 Land O'Lakes All Natural XL".
+   Size/pack codes (JB, XL, LG, MED, JU, BR, OR, CF, WH, PR, ORG, 6pk, 18pk, 10ct) keep their usual form. */
+var NAME_CODES={JB:1,XL:1,LG:1,MED:1,JU:1,BR:1,OR:1,CF:1,WH:1,PR:1,ORG:1,SS:1,REG:1};
 NF.formatName = function(name){
   var d=String(name||"").trim().replace(/\s+/g," "), pre="", m=d.match(/^(#+\s*\d+)\s+(.*)$/i);
   if(m){ pre=m[1].replace(/\s+/g,"")+" "; d=m[2]||""; }
-  return pre + d.split(" ").map(function(w){ if(!w) return w; if(/^[A-Za-z]{2,3}$/.test(w)) return w.toUpperCase(); return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase(); }).join(" ");
+  d=d.replace(/Pete\s*&\s*Gerry/i,"Pete & Gerry").replace(/\bNellies\b/i,"Nellie's").replace(/\bNatures\b/i,"Nature's")
+    .replace(/\bO'\s*lakes\b/i,"O'Lakes").replace(/\bSunShine\b/g,"Sunshine");
+  return pre + d.split(" ").map(function(w){
+    if(!w) return w;
+    if(w==="&") return w;
+    if(NAME_CODES[w.toUpperCase()]) return w.toUpperCase();
+    if(/^O'Lakes$/i.test(w)) return "O'Lakes";
+    var pk=w.match(/^(\d+)(pk|ct)$/i); if(pk) return pk[1]+pk[2].toLowerCase();
+    if(/^\d/.test(w)) return w.replace(/PK\b/g,"pk").replace(/CT\b/g,"ct");
+    return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+  }).join(" ");
 };
-/* API-style name casing used on the wishlist ("Sunshine Jb White Foam") */
-NF.apiCase = function(n){ return n.replace(/\b([A-Za-z])([A-Za-z]+)\b/g,function(m,a,b){ return a.toUpperCase()+b.toLowerCase(); }); };
+/* Same cleaned casing everywhere a product name is shown. */
+NF.apiCase = function(n){ return NF.formatName(n); };
 
 /* drawn carton fallback when a hotlinked photo can't load */
 NF.fallback = function(p){
-  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#fff"/><rect x="40" y="120" width="220" height="80" rx="12" fill="#f1efe9" stroke="#c9c4b8"/><rect x="50" y="95" width="200" height="55" rx="10" fill="#fff" stroke="#cfcfcf"/><rect x="62" y="104" width="60" height="36" rx="5" fill="#2e8b57"/><text x="190" y="122" font-size="14" fill="#333" text-anchor="middle" font-family="Arial" font-weight="bold">#'+p.num+'</text><text x="190" y="138" font-size="9" fill="#2e8b57" text-anchor="middle" font-family="Arial">photo unavailable</text></svg>';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#fff"/><rect x="40" y="120" width="220" height="80" rx="12" fill="#f1efe9" stroke="#c9c4b8"/><rect x="50" y="95" width="200" height="55" rx="10" fill="#fff" stroke="#cfcfcf"/><rect x="62" y="104" width="60" height="36" rx="5" fill="#2e8b57"/><text x="190" y="122" font-size="14" fill="#333" text-anchor="middle" font-family="Arial" font-weight="bold">#'+p.num+'</text><text x="190" y="138" font-size="9" fill="#2e8b57" text-anchor="middle" font-family="Arial">Photo Unavailable</text></svg>';
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
 };
 NF.src = function(p){ return 'src="'+NF.esc(p.photo||NF.fallback(p))+'" data-pid="'+p.id+'" referrerpolicy="no-referrer"'; };
@@ -87,9 +99,8 @@ NF.fmtTrack = function(s){ var d=new Date(s), days=["Sunday","Monday","Tuesday",
 NF.requireLogin = function(){ if(!NF.get("auth")){ location.replace("login.html"); return false; } return true; };
 
 /* ---------- header ---------- */
-function applyTheme(t){ document.documentElement.setAttribute("data-theme",t); try{localStorage.setItem("site-theme",t);}catch(e){}
-  var label=t==="dark"?"Switch to light theme":"Switch to dark theme";
-  $("[data-theme-toggle]").attr({title:label,"aria-label":label,"aria-pressed":t==="dark"?"true":"false"}); }
+/* Light and dark mode removed: always the normal light look, and no theme toggle. */
+function applyTheme(){ document.documentElement.setAttribute("data-theme","light"); try{localStorage.removeItem("site-theme");}catch(e){} }
 
 NF.renderCartPanel = function(){
   var c=NF.cart(), ids=Object.keys(c), html="", price=0, qty=0;
@@ -126,10 +137,12 @@ NF.initHeader = function(){
   NF._headerReady = true;
   var C=NF.CUSTOMER;
   NF.linkHeaderLogo();
-  applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light");
-  $(document).on("click","[data-theme-toggle]",function(e){ e.preventDefault(); e.stopPropagation();
-    var r=document.documentElement; r.classList.add("theme-animating"); setTimeout(function(){r.classList.remove("theme-animating");},280);
-    applyTheme(r.getAttribute("data-theme")==="dark"?"light":"dark"); });
+  applyTheme();
+  $(".theme-toggle-wrap, .login-theme-toggle-wrap, [data-theme-toggle]").remove();
+  /* footer logo removed */
+  $("footer .footer-logo").remove();
+  /* bag icon becomes a shopping cart icon */
+  $(".ion-bag").removeClass("ion-bag").addClass("ion-android-cart");
   /* signed-in header state, as the original's Master.js sets it */
   $(".myprofile_btn,.orders_btn,.mainsignout_btn").show(); $(".wishlist_btn,.mainsignin_btn,.admin_btn").hide();
   $("#ProductGuide_Icon").remove(); $(".ChangePassword_Btn").hide(); $("#switchuser").hide();

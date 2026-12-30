@@ -27,7 +27,7 @@
         border: 1px solid #3E3E3E;
         font-weight: 600;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         width: 40%;
     }
 
@@ -140,7 +140,7 @@
         line-height: 1;
         padding: 4px 11px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: 0;
     }
 
@@ -241,7 +241,7 @@
         color: #333;
         font-size: 16px;
         margin-bottom: 0;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 20px;
         margin-bottom: 10px;
     }
@@ -402,7 +402,7 @@
         color: white;
         display: inline-block;
         font-size: 11px !important;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 600;
@@ -1863,7 +1863,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 57%;
@@ -1878,7 +1878,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -1897,7 +1897,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -2261,7 +2261,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 57%;
@@ -2276,7 +2276,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -2295,7 +2295,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -2669,7 +2669,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 57%;
@@ -2684,7 +2684,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -2703,7 +2703,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -3075,7 +3075,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 57%;
@@ -3090,7 +3090,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -3109,7 +3109,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -3431,7 +3431,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 15%;
@@ -3446,7 +3446,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -3466,7 +3466,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -3784,7 +3784,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 15%;
@@ -3799,7 +3799,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 15px 0px 15px 0px;
         margin-top: -17px;
         font-weight: 500;
@@ -3819,7 +3819,7 @@
         color: white;
         display: inline-block;
         font-size: 10px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0px;
         font-weight: 600;
@@ -3972,7 +3972,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 5px 0px;
         margin-top: 0;
         font-weight: 500;
@@ -3982,7 +3982,7 @@
             color: white;
             display: inline-block;
             font-size: 14px;
-            text-transform: uppercase;
+            text-transform: none;
             padding: 15px 0px 15px 0px;
             margin-top: 0;
             font-weight: 500;
@@ -4078,7 +4078,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 500;
@@ -4088,7 +4088,7 @@
             color: white;
             display: inline-block;
             font-size: 14px;
-            text-transform: uppercase;
+            text-transform: none;
             padding: 0;
             margin-top: 0;
             font-weight: 500;
@@ -4326,7 +4326,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 500;
@@ -4602,7 +4602,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 500;
@@ -4878,7 +4878,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 500;
@@ -5154,7 +5154,7 @@
         color: white;
         display: inline-block;
         font-size: 14px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 0;
         margin-top: 0;
         font-weight: 500;
@@ -5348,7 +5348,7 @@
         line-height: 1.5;
         padding: 5px 5px;
         position: relative;
-        text-transform: uppercase;
+        text-transform: none;
         z-index: 5;
         border-radius: 4px;
         font-size: 9px;
@@ -5426,7 +5426,7 @@
         line-height: 1.5;
         padding: 5px 5px;
         position: relative;
-        text-transform: uppercase;
+        text-transform: none;
         z-index: 5;
         border-radius: 4px;
         font-size: 9px;
@@ -5535,7 +5535,7 @@
             color: white;
             display: inline-block;
             font-size: 13px;
-            text-transform: uppercase;
+            text-transform: none;
             padding: 2px 0px;
             margin-top: 0;
             font-weight: 600;
@@ -5727,7 +5727,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 3px 0px;
         margin-top: 0;
         font-weight: 600;
@@ -5793,7 +5793,7 @@
         font-weight: 600;
         margin-bottom: 30px;
         margin-top: 0px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     label.isc-s1-tab-label.isc-var-ttl.isc-tab-bg {
@@ -5832,7 +5832,7 @@
         color: #585858;
         display: inline-block;
         font-weight: 600;
-        text-transform: uppercase;
+        text-transform: none;
         font-size: 11px;
     }
 
@@ -5987,7 +5987,7 @@
             color: white;
             display: inline-block;
             font-size: 13px;
-            text-transform: uppercase;
+            text-transform: none;
             padding: 5px 0px;
             margin-top: 0px;
             font-weight: 600;
@@ -6221,7 +6221,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 3px 0px;
         margin-top: 0;
         font-weight: 600;
@@ -6292,7 +6292,7 @@
             color: white;
             display: inline-block;
             font-size: 13px;
-            text-transform: uppercase;
+            text-transform: none;
             padding: 5px 0px;
             margin-top: 0px;
             font-weight: 600;
@@ -6431,7 +6431,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 3px 0px;
         margin-top: 0;
         font-weight: 600;
@@ -6668,7 +6668,7 @@
         color: white;
         display: inline-block;
         font-size: 15px;
-        text-transform: uppercase;
+        text-transform: none;
         padding: 5px 0px;
         margin-top: 0;
         font-weight: 600;
@@ -6720,7 +6720,7 @@
         color: #333;
         font-size: 16px;
         margin-bottom: 0;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 20px;
     }
 
@@ -6826,7 +6826,7 @@
         color: #333;
         font-size: 16px;
         margin-bottom: 0;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 20px;
     }
 
@@ -6931,7 +6931,7 @@
         color: #333;
         font-size: 16px;
         margin-bottom: 0;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 20px;
     }
 
@@ -7036,7 +7036,7 @@
         color: #333;
         font-size: 16px;
         margin-bottom: 0;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 20px;
     }
 
@@ -7490,7 +7490,7 @@
         font-size: 10px;
         font-weight: 600;
         padding: 10px 10px 10px 10px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout1 .isc-check-nfo {
@@ -7736,7 +7736,7 @@
         font-size: 10px;
         font-weight: 600;
         padding: 10px 10px 10px 10px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout1 .isc-check-nfo {
@@ -7982,7 +7982,7 @@
         font-size: 10px;
         font-weight: 600;
         padding: 10px 10px 10px 10px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout1 .isc-check-nfo {
@@ -8228,7 +8228,7 @@
         font-size: 10px;
         font-weight: 600;
         padding: 10px 10px 10px 10px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout1 .isc-check-nfo {
@@ -8717,7 +8717,7 @@
         font-size: 15px;
         font-weight: 600;
         padding: 10px 10px 10px 10px;
-        text-transform: uppercase;
+        text-transform: none;
         margin-top: 30px;
     }
 
@@ -9037,7 +9037,7 @@
         font-size: 11px;
         font-weight: 600;
         padding: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         color: white;
         margin-top: 20px;
     }
@@ -9126,7 +9126,7 @@
         min-height: 32px;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
 
@@ -9325,7 +9325,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -9356,7 +9356,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -9405,7 +9405,7 @@
         font-size: 11px;
         font-weight: 600;
         padding: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         color: white;
         margin-top: 20px;
     }
@@ -9494,7 +9494,7 @@
         min-height: 32px;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
 
@@ -9693,7 +9693,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -9724,7 +9724,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -9772,7 +9772,7 @@
         font-size: 11px;
         font-weight: 600;
         padding: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         color: white;
         margin-top: 30px;
     }
@@ -9861,7 +9861,7 @@
         min-height: 32px;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
 
@@ -10060,7 +10060,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -10091,7 +10091,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     i.fa.fa-calendar {
@@ -10339,7 +10339,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         position: static !important;
         left: 0;
     }
@@ -10361,7 +10361,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         position: static !important;
         left: 0;
     }
@@ -10576,7 +10576,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         position: static !important;
         left: 0;
     }
@@ -10598,7 +10598,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
         position: static !important;
         left: 0;
     }
@@ -10709,7 +10709,7 @@
         height: auto !important;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout-information-footer {
@@ -10818,7 +10818,7 @@
         height: 2vh !important;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout-information input#Pickup_date {
@@ -10831,7 +10831,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     .isc-checkout-information h5.infos {
@@ -13210,7 +13210,7 @@
             text-align: center;
             font-size: 9px !important;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
     .isc-customer-details .tab-pane {
@@ -13546,7 +13546,7 @@
             text-align: center;
             font-size: 9px !important;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
     .isc-customer-details .tab-pane {
@@ -13882,7 +13882,7 @@
             text-align: center;
             font-size: 9px !important;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
     .isc-customer-details .tab-pane {
@@ -14219,7 +14219,7 @@
             text-align: center;
             font-size: 9px !important;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
     .isc-customer-details .tab-pane {
@@ -15893,7 +15893,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -16103,7 +16103,7 @@
         padding: 6px 10px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -16982,7 +16982,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -17192,7 +17192,7 @@
         padding: 6px 10px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -18071,7 +18071,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -18281,7 +18281,7 @@
         padding: 6px 10px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -19161,7 +19161,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -19371,7 +19371,7 @@
         padding: 6px 10px;
         cursor: pointer;
         font-size: 11px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -19722,7 +19722,7 @@
         padding: 6px 14px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -19880,7 +19880,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -20157,7 +20157,7 @@
         padding: 6px 14px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -20315,7 +20315,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -20593,7 +20593,7 @@
         padding: 6px 14px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -20751,7 +20751,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -21029,7 +21029,7 @@
         padding: 6px 14px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -21187,7 +21187,7 @@
         padding: 6px 8px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -21311,7 +21311,7 @@
         width: 100px;
         text-indent: 0px;
         padding: 0px 0px;
-        text-transform: uppercase;
+        text-transform: none;
         position: relative;
         margin-top: 0px;
         overflow: hidden;
@@ -26362,7 +26362,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 
     input#Pickup_date {
@@ -26375,7 +26375,7 @@
         height: 5vh;
         background: white;
         border-radius: 5px;
-        text-transform: uppercase;
+        text-transform: none;
     }
 }
 
@@ -26425,7 +26425,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 57% !important;
@@ -26521,7 +26521,7 @@
         line-height: 1;
         padding: 4px 5px 5px;
         position: absolute;
-        text-transform: uppercase;
+        text-transform: none;
         top: -20px;
         font-size: 5px;
         width: 25% !important;
@@ -27323,7 +27323,7 @@
         padding: 6px 15px 6px 9px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -27490,7 +27490,7 @@
         padding: 6px 15px 6px 9px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -27657,7 +27657,7 @@
         padding: 6px 15px 6px 9px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 
@@ -27825,7 +27825,7 @@
         padding: 6px 15px 6px 9px;
         cursor: pointer;
         font-size: 9px;
-        text-transform: uppercase;
+        text-transform: none;
         font-weight: 600;
     }
 

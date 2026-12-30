@@ -18,7 +18,7 @@
   -webkit-line-clamp:unset;
 }
 #homepage_categories .categories_lst,
-#homepage_categories .categories_lst .cat-name{color:#0f3c7a;font-weight:600;text-transform:uppercase}
+#homepage_categories .categories_lst .cat-name{color:#0f3c7a;font-weight:600;text-transform:none}
 #homepage_categories .categories_lst.active,
 #homepage_categories .categories_lst.active .cat-name{color:#1589ee}
 #homepage_categories .categories_lst.is-parent,
@@ -27,7 +27,7 @@
 #homepage_categories .nf-side-sub{margin:2px 0!important;padding:5px 8px!important;font-size:inherit;font-weight:600}
 .isc-products .shop-sidebar .sidebar-title,
 .isc-product-360 .shop-detailsidebar .sidebar-title{
-  color:#0f3c7a!important;font-weight:700;text-transform:uppercase;border-bottom:2px solid #dedede;
+  color:#0f3c7a!important;font-weight:700;text-transform:none;border-bottom:2px solid #dedede;
 }
 .isc-products .shop-sidebar .sidebar-search form input{
   background:#f1f1f1;border:0;border-radius:0;color:#8e8d8d;
@@ -148,5 +148,7 @@ html[data-theme="dark"] .sg-cardqty input{background:#121417;color:#e8eaed;borde
 html[data-theme="dark"] .rv-submitted{background:#16261b;border-color:#2f9e44}
 .er-h{margin:16px 0 4px;color:#c92a2a;font-size:14px}.er-h span{color:#999;font-weight:400}
 .er-row{display:flex;align-items:center;gap:8px;border:1px solid #f1d4d4;border-left:3px solid #e03131;border-radius:6px;padding:7px 8px;margin-bottom:6px}
-.er-sev{display:inline-block;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#c92a2a;background:#fff0f0;border-radius:3px;padding:0 4px;margin-right:3px;vertical-align:1px}
+.er-sev{display:inline-block;font-size:9.5px;font-weight:600;text-transform:none;letter-spacing:.03em;color:#c92a2a;background:#fff0f0;border-radius:3px;padding:0 4px;margin-right:3px;vertical-align:1px}
 html[data-theme="dark"] .er-row{border-color:#4a2a2a;border-left-color:#e03131}html[data-theme="dark"] .er-sev{background:#3a1f1f;color:#ff8787}
+/* Capital-and-lowercase text everywhere: no element is shown in ALL CAPS. */
+html body, html body *, html body *::before, html body *::after{text-transform:none!important}

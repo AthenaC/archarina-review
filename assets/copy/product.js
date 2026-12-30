@@ -80,22 +80,22 @@ function render(){
   $("#Product_Percentage").html(" &nbsp;<span class='isc-amount' id='Product_Price'>$"+NF.fmt(p.price)+"</span>"); $(".isc-deal span").text("Price");
   $("#Product_Description").prev().css("display","none");
   $("#Product_MinimumOrderQuantity").text(1); $("#Product360_Quantityinput").val(1).attr("data-minimumquantity",1);
-  /* copied bug: the full description is just the product name again, in capitals */
-  $("#pro-desc").html("<p>"+NF.esc(p.name.toUpperCase())+"<p>"); $("#pro-productnum").html(p.item?"<p>#"+p.item+" "+NF.esc(p.code)+"<p>":"<p><p>");
+  /* the full description is the product name again, in the same capital-and-lowercase form */
+  $("#pro-desc").html("<p>"+NF.esc(NF.formatName(p.name))+"<p>"); $("#pro-productnum").html(p.item?"<p>#"+p.item+" "+NF.esc(p.code)+"<p>":"<p><p>");
   $("#Wishlist_btn").hide();
-  $("#Product_Smallimage").html(' <a aria-selected="true" class="active mb-10 small-imgicon" data-toggle="tab" href="#pro-details1" role="tab"> <img alt="'+NF.esc(p.name.toLowerCase())+'" '+NF.src(p)+'/> </a>');
+  $("#Product_Smallimage").html(' <a aria-selected="true" class="active mb-10 small-imgicon" data-toggle="tab" href="#pro-details1" role="tab"> <img alt="'+NF.esc(NF.formatName(p.name))+'" '+NF.src(p)+'/> </a>');
   var photo=zoomSrc(p);
-  $("#Product_Largeimage").html('<div class="tab-pane active show fade picZoomer" id="pro-details1" role="tabpanel"> <div class="picZoomer-pic-wp" style="width: 320px; height: 320px;"><img alt="'+NF.esc(p.name.toLowerCase())+'" class="picZoomer-pic" height="320" '+NF.src(p)+' width="320"/><div class="picZoomer-cursor" style=""><i class="f-is picZoomCursor-ico"></i></div></div><div class="picZoomer-zoom-wp" style="width: 320px; height: 320px; top: 0px; left: 340px;"><img alt="" class="picZoomer-zoom-pic" src="'+NF.esc(photo)+'" data-pid="'+p.id+'" referrerpolicy="no-referrer" style="width: 800px; height: 800px;"/></div></div>');
+  $("#Product_Largeimage").html('<div class="tab-pane active show fade picZoomer" id="pro-details1" role="tabpanel"> <div class="picZoomer-pic-wp" style="width: 320px; height: 320px;"><img alt="'+NF.esc(NF.formatName(p.name))+'" class="picZoomer-pic" height="320" '+NF.src(p)+' width="320"/><div class="picZoomer-cursor" style=""><i class="f-is picZoomCursor-ico"></i></div></div><div class="picZoomer-zoom-wp" style="width: 320px; height: 320px; top: 0px; left: 340px;"><img alt="" class="picZoomer-zoom-pic" src="'+NF.esc(photo)+'" data-pid="'+p.id+'" referrerpolicy="no-referrer" style="width: 800px; height: 800px;"/></div></div>');
   $("#Product_Ratings").html('<i class="ion-android-star-outline"></i><i class="ion-android-star-outline"></i><i class="ion-android-star-outline"></i><i class="ion-android-star-outline"></i><i class="ion-android-star-outline"></i>');
   $("#Product_Categories").html('<li class="categories-title">Categories :</li><li><a href="'+NF.catalogHref(nav.brand)+'">'+NF.esc(nav.brandName)+'</a></li>'+(nav.sub?'<li><a href="'+nav.href+'">'+NF.esc(nav.subName)+'</a></li>':''));
   $("#product_tags").empty(); $("#TagRelated_Product_div").hide();
   /* live config: ShowRatingandMinOrder = 0, showProductNum = 0 */
   $(".rating-number,.minorderqty,.hideProductNum").hide();
-  var rel=NF.PRODUCTS.filter(function(x){ if(x.id===p.id) return false; if(p.brand==="sunshine") return x.brand==="sunshine" && x.sub===p.sub; return x.brand===p.brand; });
+  var rel=NF.PRODUCTS.filter(function(x){ if(x.id===p.id) return false; return x.brand===p.brand && x.sub===p.sub; });
   /* owl-carousel markup as rendered live: auto-width items, 10px gap, prev/next */
   $("#Product_Categoryrelatedlist").addClass("owl-carousel owl-loaded owl-drag").html('<div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 0px;">'+
     rel.map(function(x){ return '<div class="owl-item" style="width: auto; margin-right: 10px;">'+card(x)+'</div>'; }).join("")+
-    '</div></div><div class="owl-nav"><div class="owl-prev disabled">prev</div><div class="owl-next">next</div></div><div class="owl-dots disabled"></div>');
+    '</div></div><div class="owl-nav"><div class="owl-prev disabled">Prev</div><div class="owl-next">Next</div></div><div class="owl-dots disabled"></div>');
   owl(0);
   $("#Related_Product_div").toggle(rel.length>0);
   $(".Add_cart.btn-hover-black").toggleClass("nf-disabled",!p.inStock);

@@ -31,7 +31,7 @@
             color: #ccc;
             margin: 0;
             font: 1em verdana;
-            text-transform: uppercase;
+            text-transform: none;
             letter-spacing: .1em;
             padding-top: 10px;
         }
@@ -173,7 +173,7 @@
 	z-index: 2;
 	width: 0;
 	height: 0;
-}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){document.documentElement.setAttribute("data-theme","light");try{localStorage.removeItem("site-theme");}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
 <body data-page="login">
     <div id="form1">
         <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
@@ -187,12 +187,6 @@
                                         <img src="assets/orig/naturalfoodslogo.png" class="img-logo">
                                     </a>
                                 </div>
-                            </div>
-                            <div class="login-theme-toggle-wrap">
-                                <button type="button" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
-                                    <i class="fa fa-moon-o theme-icon theme-icon-moon" aria-hidden="true"></i>
-                                    <i class="fa fa-sun-o theme-icon theme-icon-sun" aria-hidden="true"></i>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -235,7 +229,7 @@
                                     <span class="isc-red1" data-span="userpassword-error"></span>
                                 </div>
                                 <div class="btn-container">
-                                    <button type="button" id="signin_btn" class="btn btn-primary btn-block mb-4">Sign in</button>
+                                    <button type="button" id="signin_btn" class="btn btn-primary btn-block mb-4">Sign In</button>
                                     <p class="isc-requestalogin cell-left"><a href="#" style="display:none">Request a Login</a></p>
                                     <p class="isc-forgot cell-right"><a href="#" data-toggle="modal" data-target="#forgotPasswordModal">Forgot Password</a></p>
                                 </div>
@@ -245,7 +239,7 @@
                                     <p>OR</p>
                                 </div>
                                 <br>
-                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
+                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">Signup</a></p>
                             </div>
                             <div class="form" id="forgetpwdform" style="display: none;">
                                 <h2 class="log-header">Forgot Password</h2>
@@ -279,7 +273,7 @@
                                     <p>OR</p>
                                 </div>
                                 <br>
-                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">SIGNUP</a></p>
+                                <p class="isc-para signup" style="display: none;">Need an Account? <a href="#" class="signupbutton">Signup</a></p>
                             </div>
                             <div class="form" id="signupform" style="display: none;">
                                 <h2 class="log-header">Signup</h2>
@@ -294,7 +288,7 @@
                                     <span class="isc-red" data-span="email-error"></span>
                                 </div>
                                 <div class="btn-container">
-                                    <button type="button" id="signup_btn" class="btn btn-primary btn-block mb-4">SUBMIT</button>
+                                    <button type="button" id="signup_btn" class="btn btn-primary btn-block mb-4">Submit</button>
                                 </div>
                                 <br>
                                 <div class="isc-button-signup signup" style="display: none;">
@@ -302,7 +296,7 @@
                                     <p>OR</p>
                                 </div>
                                 <br>
-                                <p class="isc-para signup" style="display: none;">Already a User? <a href="#" id="signup_back_btn">LOGIN</a></p>
+                                <p class="isc-para signup" style="display: none;">Already a User? <a href="#" id="signup_back_btn">Login</a></p>
                             </div>
                         </div>
                     </div>
@@ -401,11 +395,6 @@
                         <div class="col-lg-6 col-md-4 col-12">
                             <div class="footer-widget">
                                 <div class="footer-widget-m-content text-center">
-                                    <div class="footer-logo">
-                                        <a>
-                                            <img src="assets/orig/naturalfoodslogo.png" class="img-logo-footer" alt="">
-                                        </a>
-                                    </div>
                                     <p>Copyright © Natural Foods Inc. All rights reserved.</p>
                                 </div>
                             </div>

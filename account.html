@@ -31,7 +31,7 @@
             color: #ccc;
             margin: 0;
             font: 1em verdana;
-            text-transform: uppercase;
+            text-transform: none;
             letter-spacing: .1em;
             padding-top: 10px;
         }
@@ -159,7 +159,7 @@
             border: 1px solid #1589EE;
             font-size: 12px;
             font-weight: 600;
-            text-transform: uppercase;
+            text-transform: none;
             color: white;
             margin: 0;
             padding: 6px 10px;
@@ -287,7 +287,7 @@
 	z-index: 2;
 	width: 0;
 	height: 0;
-}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){try{var t=localStorage.getItem("site-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
+}</style><link rel="icon" href="assets/orig/naturalfoodslogo.png" /><script>(function(){document.documentElement.setAttribute("data-theme","light");try{localStorage.removeItem("site-theme");}catch(e){}})();</script><link rel="stylesheet" href="assets/copy/copy.css" /></head>
 <body class="nf-ux" data-page="account">
     <div id="form1">
         <div class="wrapper isc-ecommerce"><div class="body-overlay"></div><div class="body-overlay"></div>
@@ -335,19 +335,13 @@
                                     </div>
                                     <div class="header-cart common-style" id="AddCart_Icon" style="display: block;">
                                         <p class="sidebar-trigger-cart" data-toggle="modal" data-target="#myModal--effect-pulse" title="Add To Cart">
-                                            <span class="ion-bag isc-ion-bag"><sup id="Cart_count">0</sup></span>
+                                            <span class="ion-android-cart isc-ion-bag"><sup id="Cart_count">0</sup></span>
                                         </p>
                                     </div>
                                     <div class="header-cart common-style" id="User_Icon" style="display: block;">
                                         <p class="sidebar-trigger-user">
                                             <a href="#"><span class="ionicons ion-android-person isc-ion-person" title="Sign In"></span></a>
                                         </p>
-                                    </div>
-                                    <div class="header-cart common-style theme-toggle-wrap">
-                                        <button type="button" class="theme-toggle-btn" data-theme-toggle="" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
-                                            <i class="fa fa-moon-o theme-icon theme-icon-moon" aria-hidden="true"></i>
-                                            <i class="fa fa-sun-o theme-icon theme-icon-sun" aria-hidden="true"></i>
-                                        </button>
                                     </div>
                                     <button title="Customer Login" class="customerlogin" style="display:none">Customer Login</button>
                                     <ul class="isc-logout-dropdown" id="SideBar">
@@ -422,7 +416,7 @@
                                     <hr class="isc-set-bdr-menu">
                                     <li><a href="about.html">
                                         <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                        view online store </a></li>
+                                        View Online Store </a></li>
                                 </ul>
                             </div>
                         </div>
@@ -443,7 +437,7 @@
                     <div class="main-right nf-profile-main">
                         <div class="tabs-wrapper">
                             <ul class="nav nav-tabs" role="tablist">
-                                <li class="active" role="presentation"><a href="#profile" role="tab">CUSTOMER DETAILS</a></li>
+                                <li class="active" role="presentation"><a href="#profile" role="tab">Customer Details</a></li>
                             </ul>
                         </div>
                         <div class="tab-content">
@@ -474,11 +468,11 @@
                                 <div class="nf-profile-grid">
                                     <div class="nf-profile-field">
                                         <p class="nf-profile-label">Delivery Address</p>
-                                        <p class="nf-profile-value" data-cust="address">259 PARK AVE, PATERSON, NJ, USA - 07501</p>
+                                        <p class="nf-profile-value" data-cust="address">259 Park Ave, Paterson, NJ, USA - 07501</p>
                                     </div>
                                     <div class="nf-profile-field">
                                         <p class="nf-profile-label">Billing Address</p>
-                                        <p class="nf-profile-value" data-cust="address">259 PARK AVE, PATERSON, NJ, USA - 07501</p>
+                                        <p class="nf-profile-value" data-cust="address">259 Park Ave, Paterson, NJ, USA - 07501</p>
                                     </div>
                                 </div>
                             </div>
@@ -490,11 +484,11 @@
             <section class="nf-card nf-account-orders" id="orders">
                 <h2 class="nf-page-title">Orders</h2>
                 <div class="nf-orders-block">
-                    <h3>UNDELIVERED ORDERS</h3>
+                    <h3>Undelivered Orders</h3>
                     <div id="nfUndelivered"></div>
                 </div>
                 <div class="nf-orders-block">
-                    <h3>DELIVERED ORDERS</h3>
+                    <h3>Delivered Orders</h3>
                     <div id="nfDelivered"></div>
                 </div>
             </section>
@@ -517,11 +511,6 @@
                         <div class="col-lg-6 col-md-4 col-12">
                             <div class="footer-widget">
                                 <div class="footer-widget-m-content text-center">
-                                    <div class="footer-logo">
-                                        <a>
-                                            <img src="assets/orig/naturalfoodslogo.png?v1796089633701" class="img-logo-footer" alt="">
-                                        </a>
-                                    </div>
                                     <p>Copyright © Natural Foods Inc. All rights reserved.</p>
                                 </div>
                             </div>
