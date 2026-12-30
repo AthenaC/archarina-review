@@ -141,12 +141,15 @@ NF.LEGACY_CAT = {
       "":[231,232,233,239]
     }
   };
+  /* Also listed under a second subcategory of the same brand (home stays in PLACE). */
+  var ALSO={147:["organic"]};
   var BY_NUM={};
   Object.keys(PLACE).forEach(function(b){ Object.keys(PLACE[b]).forEach(function(s){ PLACE[b][s].forEach(function(n){ BY_NUM[n]={brand:b, sub:s}; }); }); });
   NF.PRODUCTS.forEach(function(p){
     var at=BY_NUM[p.num];
     p.brand=at?at.brand:"";
     p.sub=at?at.sub:"";
+    p.alsoSubs=ALSO[p.num]||[];
   });
 })();
 NF.brandById=function(id){ id=String(id||""); for(var i=0;i<NF.CATEGORIES.length;i++) if(NF.CATEGORIES[i].id===id) return NF.CATEGORIES[i]; return null; };

@@ -7,7 +7,7 @@ function list(){
   var a=NF.PRODUCTS.filter(function(p){
     if(spl&&SPL[spl]&&p.flags.indexOf(SPL[spl])<0) return false;
     if(!spl&&cur.brand&&cur.brand!=="all"&&p.brand!==cur.brand) return false;
-    if(!spl&&cur.sub&&p.sub!==cur.sub) return false;
+    if(!spl&&cur.sub&&p.sub!==cur.sub&&(p.alsoSubs||[]).indexOf(cur.sub)<0) return false;
     if(q&&(p.name+" "+p.code).toLowerCase().indexOf(q)<0) return false;
     return true; });
   var s=st.sort||"All";
