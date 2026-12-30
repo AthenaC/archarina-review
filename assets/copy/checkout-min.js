@@ -19,10 +19,12 @@ function renderCartPage(){
   $("#nfCartCheckout").toggleClass("is-disabled", !d.rows.length);
 }
 function qtyCell(id, q){
-  return '<div class="nf-qty">'+
-    '<button type="button" data-co-minus="'+id+'" aria-label="Decrease quantity">-</button>'+
+  /* same stepper look as the product cards: trash at 1, minus above 1; the number stays typeable for bulk orders */
+  return '<div class="nf-qty nf-step nf-step--edit">'+
+    (q>1?'<button type="button" class="nf-step-btn" data-co-minus="'+id+'" aria-label="Decrease quantity">&minus;</button>'
+        :'<button type="button" class="nf-step-btn is-trash" data-co-minus="'+id+'" aria-label="Remove from cart">'+'<svg class="nf-step-trash" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg>'+'</button>')+
     '<input type="text" inputmode="numeric" maxlength="3" value="'+q+'" data-co-qty="'+id+'" aria-label="Quantity">'+
-    '<button type="button" data-co-plus="'+id+'" aria-label="Increase quantity">+</button>'+
+    '<button type="button" class="nf-step-btn" data-co-plus="'+id+'" aria-label="Increase quantity">+</button>'+
     '</div>';
 }
 function updateOrderDetails(total){

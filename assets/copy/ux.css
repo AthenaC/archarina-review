@@ -900,3 +900,51 @@ html[data-theme="dark"] .nf-status-delivered{background:#1b3324;color:#7dcea0}
 html[data-theme="dark"] .nf-status-cancel{background:#3a1f1f;color:#ff8787}
 html[data-theme="dark"] .nf-qty input,html[data-theme="dark"] .nf-cart-line-qty input,html[data-theme="dark"] .nf-field input,html[data-theme="dark"] .nf-field textarea{background:#121417;color:#e8eaed;border-color:#3a404a}
 html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
+
+/* Add to Cart / quantity stepper, like Amazon's: one control per product. "Add to Cart" until the item is
+   in the cart, then an inline stepper in the same spot (trash at 1, minus above 1, the quantity, plus). */
+.nf-cartctl{display:flex;width:100%;min-width:0}
+.isc-pl-card .isc-pl-actions.nf-pl-actions{display:flex!important;align-items:stretch;height:auto!important;min-height:0!important;max-height:none!important;margin-top:4px;width:100%}
+.nf-cartctl .nf-atc,.nf-cartctl .nf-step{flex:1 1 auto;width:100%;height:36px;box-sizing:border-box;border-radius:4px;margin:0}
+.nf-cartctl .nf-atc{border:1px solid #666;background:#666;color:#fff;font:600 13px/1 "Open Sans",Arial,sans-serif;cursor:pointer;padding:0 8px;white-space:nowrap;text-transform:none}
+.nf-cartctl .nf-atc:hover{background:#555;border-color:#555}
+.nf-cartctl .nf-atc[disabled]{opacity:.45;cursor:not-allowed}
+.nf-cartctl .nf-step{display:flex;align-items:stretch;border:2px solid #666;background:#fff;overflow:hidden}
+.nf-cartctl .nf-step-btn{flex:0 0 40px;width:40px;height:auto;border:0;border-radius:0;background:#f3f4f6;color:#333;font:700 18px/1 "Open Sans",Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}
+.nf-cartctl .nf-step-btn:hover{background:#e4e6ea}
+.nf-cartctl .nf-step-btn[disabled]{opacity:.4;cursor:not-allowed}
+.nf-cartctl .nf-step-btn.is-trash{color:#333}
+.nf-cartctl .nf-step-qty{flex:1 1 auto;min-width:28px;display:flex;align-items:center;justify-content:center;font:700 15px/1 "Open Sans",Arial,sans-serif;color:#0f3c7a;background:#fff}
+.nf-cartctl .nf-atc:focus-visible,.nf-cartctl .nf-step-btn:focus-visible{outline:2px solid #1589ee;outline-offset:-2px}
+.nf-cartctl--page{max-width:280px}
+.nf-cartctl--page .nf-atc,.nf-cartctl--page .nf-step{height:44px}
+.nf-cartctl--page .nf-atc{font-size:15px}
+.nf-cartctl--page .nf-step-btn{flex-basis:48px;width:48px}
+.isc-product-360 .quickview-plus-minus.isc-atc-actions .quickview-btn-cart{display:flex!important;flex:0 1 240px!important;width:240px!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:2px 0!important}
+#wishlist_tbl .product-quantity .nf-cartctl{min-width:140px}
+/* cart views keep a typeable number for bulk orders, in the same stepper look */
+.nf-step--edit{display:inline-flex;align-items:stretch;gap:0!important;border:2px solid #666;border-radius:4px;overflow:hidden;background:#fff;width:auto;justify-self:start}
+.nf-step--edit .nf-step-btn,.nf-cart-line-qty.nf-step--edit button,.nf-qty.nf-step--edit button{width:32px;height:32px;border:0;border-radius:0;background:#f3f4f6;color:#333;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0}
+.nf-step--edit .nf-step-btn:hover{background:#e4e6ea}
+.nf-step--edit input,.nf-cart-line-qty.nf-step--edit input,.nf-qty.nf-step--edit input{width:40px;height:32px;border:0;border-radius:0;text-align:center;font-weight:700;color:#0f3c7a;font-size:14px}
+.nf-checkout-table .nf-qty.nf-step--edit button{width:32px;height:32px}
+.nf-checkout-table .nf-qty.nf-step--edit input{width:40px;height:32px}
+.nf-line-gone td{color:#888}
+.nf-gone-note{font-size:12px;font-style:italic;color:#888;white-space:nowrap}
+@media (max-width:767px){
+  .nf-cartctl .nf-atc,.nf-cartctl .nf-step{height:44px}
+  .nf-cartctl .nf-step-btn{flex-basis:40px;width:40px}
+  .nf-cartctl--page{max-width:none}
+  .nf-cartctl--page .nf-atc,.nf-cartctl--page .nf-step{height:44px}
+  .nf-step--edit .nf-step-btn,.nf-cart-line-qty.nf-step--edit button,.nf-qty.nf-step--edit button,
+  .nf-checkout-table .nf-qty.nf-step--edit button{width:32px;height:40px}
+  .nf-step--edit input,.nf-cart-line-qty.nf-step--edit input,.nf-qty.nf-step--edit input,
+  .nf-checkout-table .nf-qty.nf-step--edit input{width:30px;height:40px}
+  /* room for the 40px-tall stepper in the narrow checkout table */
+  .nf-checkout-table td:first-child,.nf-checkout-table th:first-child{width:28%}
+  .nf-checkout-table .nf-col-qty{width:32%}
+  .nf-checkout-table th.num,.nf-checkout-table td.num{width:13%}
+  .nf-checkout-table th.num{white-space:normal}
+  .nf-checkout-table .nf-col-del{width:14%}
+  .isc-product-360 .quickview-plus-minus.isc-atc-actions .quickview-btn-cart{flex:1 1 auto!important;width:100%!important;max-width:320px!important}
+}

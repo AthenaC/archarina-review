@@ -44,6 +44,16 @@ document.addEventListener("error",function(e){ var t=e.target; if(!t||t.tagName!
 /* seeded4: the live account's data (earlier copies used sample data and other product ids, so it is replaced once) */
 if(!NF.get("seeded4")){ NF.set("wish",NF.SEED_WISH.slice()); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded4",1); try{ localStorage.removeItem("nfcopy:seeded3"); }catch(e){} }
 if(!NF.get("seeded5")){ NF.set("orders",NF.SEED_ORDERS); NF.set("seeded5",1); }
+/* Products removed from the catalog drop out of saved carts and wishlists silently (old browsers may still hold them). */
+(function(){
+  var c=NF.get("cart",null), changed=false;
+  if(c && typeof c==="object"){
+    Object.keys(c).forEach(function(id){ if(!NF.byId(id) || !(Number(c[id])>0)){ delete c[id]; changed=true; } });
+    if(changed){ NF.set("cart",c); var o=NF.get("cartOrder",null); if(Array.isArray(o)) NF.set("cartOrder", o.map(String).filter(function(id){ return !!c[id]; })); }
+  }
+  var w=NF.get("wish",null);
+  if(Array.isArray(w)){ var keep=w.filter(function(id){ return !!NF.byId(id); }); if(keep.length!==w.length) NF.set("wish",keep); }
+})();
 NF.cart = function(){ return NF.get("cart",{}); };
 /* Cart display order = the order items were added. Product ids are numeric strings, so Object.keys(cart)
    would list them by id; the order is kept separately in "cartOrder" and survives page loads. */
@@ -72,10 +82,18 @@ NF.wish = function(){ return NF.get("wish",[]); };
 NF.inWish = function(id){ return NF.wish().indexOf(String(id))>=0; };
 NF.toggleWish = function(id){ id=String(id); var w=NF.wish(),i=w.indexOf(id); if(i>=0) w.splice(i,1); else w.push(id); NF.set("wish",w); return i<0; };
 NF.orders = function(){ return NF.get("orders",[]); };
-NF.addToCart = function(id,q){ var c=NF.cart(); c[id]=(c[id]||0)+(q||1); NF.setCart(c, [String(id)]); };
+NF.QTY_MAX = 999;
+NF.addToCart = function(id,q){ id=String(id); if(!NF.byId(id)) return; var c=NF.cart(); c[id]=Math.min(NF.QTY_MAX,(c[id]||0)+(q||1)); NF.setCart(c, [id]); };
+/* One step of the inline quantity stepper: +1, or -1 (removes the item at 0). */
+NF.stepCart = function(id,delta){
+  id=String(id); if(!NF.byId(id)) return;
+  var c=NF.cart(), q=Math.min(NF.QTY_MAX,(c[id]||0)+delta);
+  if(q<=0) delete c[id]; else c[id]=q;
+  NF.setCart(c, delta>0?[id]:null);
+};
 NF.addManyToCart = function(items){
   var c=NF.cart(), n=0, seq=[];
-  (items||[]).forEach(function(it){ var q=Math.max(0,parseInt(it.qty,10)||0); if(!q) return; c[it.id]=(c[it.id]||0)+q; seq.push(String(it.id)); n+=q; });
+  (items||[]).forEach(function(it){ var q=Math.max(0,parseInt(it.qty,10)||0); if(!q || !NF.byId(it.id)) return; c[it.id]=(c[it.id]||0)+q; seq.push(String(it.id)); n+=q; });
   if(!n) return 0;
   NF.setCart(c, seq);
   return n;
@@ -83,7 +101,7 @@ NF.addManyToCart = function(items){
 NF.replaceCart = function(lines){
   var c={};
   var seq=[];
-  (lines||[]).forEach(function(l){ var id=String(l[0]||l.id), q=Math.max(0,parseInt(l[1]||l.qty,10)||0); if(q){ c[id]=q; seq.push(id); } });
+  (lines||[]).forEach(function(l){ var id=String(l[0]||l.id), q=Math.max(0,parseInt(l[1]||l.qty,10)||0); if(q && NF.byId(id)){ c[id]=q; seq.push(id); } });
   NF.setCart(c, seq);
 };
 NF.cartTotal = function(){ var c=NF.cart(), t=0; Object.keys(c).forEach(function(id){ var p=NF.byId(id); if(p) t+=p.price*c[id]; }); return t; };
@@ -140,8 +158,59 @@ NF.renderCartPanel = function(){
   $("#Cart_count").text(qty); $("#AddCart_Total_Items").text(qty);
   $("#AddCart_Total_Price").text("$ "+(qty?NF.fmt(price):"0"));
   if(NF.renderCartSide) NF.renderCartSide();
+  NF.syncCartControls();
   $(document).trigger("nf:cart");
 };
+
+/* ---------- Add to Cart / quantity stepper (works like Amazon's) ----------
+   Not in the cart: an "Add to Cart" button. In the cart: an inline stepper in the same spot,
+   trash (qty 1) or minus on the left, the quantity, plus on the right. Every change goes straight
+   to the cart, and every control on the page is refreshed from the cart after each change. */
+var TRASH_SVG='<svg class="nf-step-trash" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg>';
+NF.cartControlInner = function(p){
+  var q=NF.cart()[p.id]||0;
+  if(!p.inStock && !q) return '<button type="button" class="nf-atc" disabled aria-label="Out of stock">Add to Cart</button>';
+  if(!q) return '<button type="button" class="nf-atc" data-atc="'+p.id+'">Add to Cart</button>';
+  return '<div class="nf-step" role="group" aria-label="Quantity in cart">'+
+    (q>1?'<button type="button" class="nf-step-btn nf-step-minus" data-step-minus="'+p.id+'" aria-label="Decrease quantity"><span aria-hidden="true">&minus;</span></button>'
+        :'<button type="button" class="nf-step-btn nf-step-minus is-trash" data-step-minus="'+p.id+'" aria-label="Remove from cart">'+TRASH_SVG+'</button>')+
+    '<span class="nf-step-qty" aria-live="polite">'+q+'</span>'+
+    '<button type="button" class="nf-step-btn nf-step-plus" data-step-plus="'+p.id+'" aria-label="Increase quantity"'+(q>=NF.QTY_MAX?' disabled':'')+'><span aria-hidden="true">+</span></button></div>';
+};
+NF.cartControl = function(p, kind){
+  var inner=NF.cartControlInner(p);
+  return '<div class="nf-cartctl nf-cartctl--'+(kind||"card")+'" data-cartctl="'+p.id+'" data-sig="'+NF.esc(inner)+'">'+inner+'</div>';
+};
+NF.syncCartControls = function(){
+  var act=document.activeElement, fHost=null, role="";
+  if(act && act.closest && act.closest("[data-cartctl]")){
+    fHost=act.closest("[data-cartctl]");
+    role=act.hasAttribute("data-atc")?"atc":act.hasAttribute("data-step-plus")?"plus":act.hasAttribute("data-step-minus")?"minus":"";
+  }
+  document.querySelectorAll("[data-cartctl]").forEach(function(el){
+    var p=NF.byId(el.getAttribute("data-cartctl")); if(!p) return;
+    var inner=NF.cartControlInner(p);
+    if(el.getAttribute("data-sig")===inner) return;
+    el.setAttribute("data-sig", inner); el.innerHTML=inner;
+    if(el===fHost && role){
+      /* keep keyboard focus on the control: Add to Cart -> plus, trash -> Add to Cart */
+      var t=el.querySelector(role==="minus"?"[data-step-minus]":"[data-step-plus]")||el.querySelector("[data-atc]")||el.querySelector("[data-step-plus]");
+      if(t) t.focus();
+    }
+  });
+};
+document.addEventListener("click", function(e){
+  var b=e.target && e.target.closest && e.target.closest("[data-atc],[data-step-plus],[data-step-minus]");
+  if(!b || !b.closest("[data-cartctl]")) return;
+  /* the control sits inside clickable product cards: never let the tap open the product */
+  e.preventDefault(); e.stopPropagation();
+  if(b.disabled) return;
+  if(b.hasAttribute("data-atc")) NF.addToCart(b.getAttribute("data-atc"), 1);
+  else if(b.hasAttribute("data-step-plus")) NF.stepCart(b.getAttribute("data-step-plus"), 1);
+  else NF.stepCart(b.getAttribute("data-step-minus"), -1);
+}, true);
+/* another tab changed the cart: refresh this page's cart views and controls */
+window.addEventListener("storage", function(e){ if(e.key===P+"cart" && NF._headerReady) NF.renderCartPanel(); });
 
 NF.homeHref = function(){ return "index.html"; };
 NF.linkHeaderLogo = function(){

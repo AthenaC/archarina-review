@@ -1,5 +1,5 @@
 (function(){
-var NF=window.NF, st={page:1, size:999, sort:"All", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"}, draft={};
+var NF=window.NF, st={page:1, size:999, sort:"All", q:(new URLSearchParams(location.search).get("q")||""), view:"grid"};
 var SPL={PG_New:"n",PG_BestSeller:"b",PG_OnSpecial:"s",PG_Seasonal:"z"};
 function nav(){ return NF.catalogNav(); }
 function list(){
@@ -25,23 +25,9 @@ function list(){
   a.sort(function(x,y){ var u=key(x),v=key(y); return (u<v?-1:u>v?1:0)*(desc?-1:1); });
   return a;
 }
-function draftQty(id){ return Math.max(0, parseInt(draft[id],10)||0); }
-function qtyStepper(p){
-  var q=draftQty(p.id);
-  return '<div class="nf-qty" data-draft="'+p.id+'">'+
-    '<button type="button" class="nf-draft-minus" data-id="'+p.id+'" aria-label="Decrease quantity">-</button>'+
-    '<input type="text" inputmode="numeric" maxlength="3" class="nf-draft-qty" data-id="'+p.id+'" value="'+q+'" aria-label="Quantity">'+
-    '<button type="button" class="nf-draft-plus" data-id="'+p.id+'" aria-label="Increase quantity">+</button></div>';
-}
+/* One control per card: "Add to Cart", or the inline quantity stepper once the item is in the cart (NF.cartControl). */
 function actions(p){
-  if(!p.inStock) return '<div class="isc-pl-actions isc-pl-actions--atc-only"><button type="button" class="isc-pl-btn isc-pl-btn-disabled" disabled aria-label="Out of stock">Add to cart</button></div>';
-  return '<div class="isc-pl-actions nf-pl-actions isc-pl-actions--atc-only">'+
-    '<button type="button" class="isc-pl-btn Add_cart" data-id="'+p.id+'" aria-label="Add to cart">Add to cart</button></div>';
-}
-function priceRow(p){
-  var price='<div class="isc-pl-price">$'+NF.fmt(p.price)+'</div>';
-  if(!p.inStock) return price;
-  return '<div class="nf-pl-price-row">'+price+qtyStepper(p)+'</div>';
+  return '<div class="isc-pl-actions nf-pl-actions">'+NF.cartControl(p)+'</div>';
 }
 function render(){
   var all=list(), n=all.length, rows=all, h="";
@@ -51,7 +37,7 @@ function render(){
     var name=NF.esc(NF.formatName(p.name)), url="product.html?productid="+p.id+"&Brand="+encodeURIComponent(p.brand)+(p.sub?"&Sub="+encodeURIComponent(p.sub):"");
     var img='<img '+NF.src(p)+' alt="'+name+'" class="isc-out-img" width="300" height="300">';
     var badge='<div class="isc-pl-badges">'+(p.inStock?'<span class="isc-stock-badge isc-stock-in">In Stock</span>':'<span class="isc-stock-badge isc-stock-out">Out of Stock</span>')+'</div>';
-    h+='<article class="isc-pl-card single-product isc-sale-product isc-pl-clickable" data-prod-redirect="'+url+'" tabindex="0">'+'<div class="isc-pl-img">'+img+'</div>'+badge+'<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3>'+priceRow(p)+actions(p)+'</article>';
+    h+='<article class="isc-pl-card single-product isc-sale-product isc-pl-clickable" data-prod-redirect="'+url+'" tabindex="0">'+'<div class="isc-pl-img">'+img+'</div>'+badge+'<h3 class="isc-pl-name" title="'+name+'">'+name+'</h3><div class="isc-pl-price">$'+NF.fmt(p.price)+'</div>'+actions(p)+'</article>';
   });
   if(!rows.length) h='<p class="isc-no-products">No products found</p>';
   $("#homepage_productlist").html(h);
@@ -131,11 +117,7 @@ NF.initProductsPage = function(){
   $(document).on("click.nfProducts","#searchproducts_btn",function(e){ e.preventDefault(); go(); });
   $(document).on("keyup.nfProducts","#searchproducts_txt",function(e){ if(e.key==="Enter") go(); });
   $(document).on("click.nfProducts",".categories_lst",function(){ if(!onCatalog()) return; applyNav(this.dataset.brandid, this.dataset.subid||""); if(NF.syncCategoryOpen) NF.syncCategoryOpen(); });
-  $(document).on("click.nfProducts",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if(!onCatalog()) return; if($(e.target).closest(".Add_cart,.isc-pl-actions,.nf-qty,.nf-draft-qty,.nf-pl-price-row").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; if(NF.spaGo) NF.spaGo(this.dataset.prodRedirect); else location.href=this.dataset.prodRedirect; });
-  $(document).on("click.nfProducts",".Add_cart",function(e){ if(!onCatalog()) return; e.stopPropagation(); var id=this.dataset.id, q=draftQty(id)||1; NF.addToCart(id, q); draft[id]=0; render(); });
-  $(document).on("click.nfProducts",".nf-draft-plus,.nf-draft-minus",function(e){ if(!onCatalog()) return; e.preventDefault(); e.stopPropagation(); var id=this.dataset.id; draft[id]=Math.max(0, draftQty(id)+($(this).hasClass("nf-draft-plus")?1:-1)); $(this).siblings(".nf-draft-qty").val(draft[id]); });
-  $(document).on("change.nfProducts",".nf-draft-qty",function(){ if(!onCatalog()) return; draft[this.dataset.id]=Math.max(0, parseInt(this.value,10)||0); this.value=draft[this.dataset.id]; });
-  $(document).on("click.nfProducts",".nf-draft-qty,.nf-qty",function(e){ e.stopPropagation(); });
+  $(document).on("click.nfProducts",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if(!onCatalog()) return; if($(e.target).closest(".isc-pl-actions,.nf-cartctl").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; if(NF.spaGo) NF.spaGo(this.dataset.prodRedirect); else location.href=this.dataset.prodRedirect; });
 };
 $(function(){ NF.initProductsPage(); });
 })();

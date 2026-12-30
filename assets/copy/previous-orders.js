@@ -17,9 +17,11 @@ function statusBadge(o){
 }
 function find(id){ return NF.orders().filter(function(o){ return String(o.presale)===String(id); })[0]; }
 function lineName(l){ var p=NF.byId(l[0]); return NF.formatName(l[3] || (p?p.name:l[0])); }
+/* past orders keep every line they had; lines for products no longer sold are marked and skipped by Reorder */
+function lineGone(l){ return !NF.byId(l[0]); }
 function detailHtml(o){
   var rows=(o.lines||[]).map(function(l){
-    return "<tr><td>"+NF.esc(lineName(l))+"</td><td>"+l[1]+"</td><td>$"+NF.fmt(l[2])+"</td><td>$"+NF.fmt(l[1]*l[2])+"</td></tr>";
+    return "<tr"+(lineGone(l)?' class="nf-line-gone"':"")+"><td>"+NF.esc(lineName(l))+(lineGone(l)?' <span class="nf-gone-note">(No Longer Available)</span>':"")+"</td><td>"+l[1]+"</td><td>$"+NF.fmt(l[2])+"</td><td>$"+NF.fmt(l[1]*l[2])+"</td></tr>";
   }).join("");
   return '<div class="nf-order-detail" data-detail="'+o.presale+'"><table><thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead><tbody>'+rows+
     '</tbody></table><p style="margin:8px 0 0;font-weight:700">Subtotal: $'+NF.fmt(NF.orderTotal(o))+'</p></div>';
@@ -54,7 +56,7 @@ function toggleDetails(id){
 function reorder(id){
   var o=find(id); if(!o) return;
   /* Reorder adds this order's lines on top of what is already in the cart (never replaces or clears it). */
-  NF.addManyToCart((o.lines||[]).map(function(l){ return {id:String(l[0]), qty:l[1]}; }));
+  NF.addManyToCart((o.lines||[]).filter(function(l){ return !lineGone(l); }).map(function(l){ return {id:String(l[0]), qty:l[1]}; }));
 }
 NF.initOrdersPage = function(){
   if(!document.getElementById("nfUndelivered")) return;
