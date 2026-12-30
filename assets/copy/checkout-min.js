@@ -2,7 +2,7 @@
 var NF=window.NF;
 function lines(){
   var c=NF.cart(), rows=[], total=0;
-  Object.keys(c).forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; total+=q*p.price; rows.push({p:p,q:q}); });
+  NF.cartIds().forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; total+=q*p.price; rows.push({p:p,q:q}); });
   return {rows:rows, total:total};
 }
 function money(n){ return "$"+NF.fmt(n); }

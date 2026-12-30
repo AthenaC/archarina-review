@@ -40,8 +40,8 @@ $(function(){
     $("#oi_orderitemstbl").html(o.lines.map(function(l){ var p=NF.byId(l[0]); return '<tr class="active"><td>'+NF.esc(l[3]||NF.apiCase(p?p.name:l[0]))+'</td><td>$'+NF.fmt(l[2])+'</td><td>'+l[1]+'</td><td>-</td><td>Non-Taxable</td><td>$'+NF.fmt(l[1]*l[2])+'</td></tr>'; }).join("")); });
   $(document).on("click","[data-trackorderid]",function(){ var o=find(this.dataset.trackorderid); if(!o) return;
     $("#trackorder_lst").html(o.track.map(function(t,i){ return '<li class="box"><span></span><div class="title">'+TRACK[i]+'</div><div class="info">'+NF.fmtTrack(t[0])+'</div><div class="time"><span>'+(i+1)+'</span><span></span></div></li>'; }).join("")); });
-  $(document).on("click",".isc-repeat-order",function(e){ e.preventDefault(); var o=find(this.dataset.orderid); if(!o) return; var c=NF.cart();
-    o.lines.forEach(function(l){ c[l[0]]=(c[l[0]]||0)+l[1]; }); NF.setCart(c); NF.toast("success","Items added to cart","Success"); });
+  $(document).on("click",".isc-repeat-order",function(e){ e.preventDefault(); var o=find(this.dataset.orderid); if(!o) return; NF.addManyToCart((o.lines||[]).map(function(l){ return {id:String(l[0]), qty:l[1]}; }));
+    NF.toast("success","Items added to cart","Success"); });
 });
 })();
 /* the page's inline timeline toggles (myFunction1..5 in OrderList.aspx) */

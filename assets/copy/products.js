@@ -82,11 +82,15 @@ function closeMobileNav(){
   if(!mobileView()) return;
   setDrawer(false);
 }
+function brandHasSubsP(brand){ var b=NF.brandById(brand); return !!(b && b.subs && b.subs.length); }
 function applyNav(brand, sub){
+  if(!sub && NF.openBrandSubs) NF.openBrandSubs(brand);
   var href=NF.catalogHref(brand, sub, st.q?"q="+encodeURIComponent(st.q):"");
   history.replaceState(null,"",href);
   $(".categories_lst").removeClass("active");
-  st.page=1; sidebar(); render(); closeMobileNav();
+  st.page=1; sidebar(); render();
+  var keepOpen=mobileView() && !sub && brandHasSubsP(brand);
+  if(!keepOpen) closeMobileNav();
   if(NF.holdPageTop) NF.holdPageTop();
 }
 function onCatalog(){ return (document.documentElement.getAttribute("data-copy-page")||"")==="products"; }
@@ -99,7 +103,10 @@ NF.initProductsPage = function(){
   $("#slt_home_sortproducts").val(st.sort);
   sidebar(); render();
   var spl=NF.qs("splCateg"), all=NF.qs("splProd"), cur=nav();
-  if(mobileView()) setDrawer(false);
+  if(mobileView()){
+    if(NF._openCatDrawerAfterNav){ NF._openCatDrawerAfterNav=false; setDrawer(true); }
+    else setDrawer(false);
+  }
   else if(spl||all||cur.brand!=="all"||NF.qs("CategoryId")||NF.qs("Brand")) setDrawer(true);
   $("#slt_home_sortproducts").off("change.nfProducts").on("change.nfProducts",function(){ st.sort=this.value; st.page=1; render(); });
   NF.applyProductSearch = function(q){
@@ -123,7 +130,7 @@ NF.initProductsPage = function(){
   var go=function(){ NF.applyProductSearch($("#searchproducts_txt").val()); };
   $(document).on("click.nfProducts","#searchproducts_btn",function(e){ e.preventDefault(); go(); });
   $(document).on("keyup.nfProducts","#searchproducts_txt",function(e){ if(e.key==="Enter") go(); });
-  $(document).on("click.nfProducts",".categories_lst",function(){ if(!onCatalog()) return; applyNav(this.dataset.brandid, this.dataset.subid||""); });
+  $(document).on("click.nfProducts",".categories_lst",function(){ if(!onCatalog()) return; applyNav(this.dataset.brandid, this.dataset.subid||""); if(NF.syncCategoryOpen) NF.syncCategoryOpen(); });
   $(document).on("click.nfProducts",".isc-pl-card[data-prod-redirect],.isc-pl-btn-details",function(e){ if(!onCatalog()) return; if($(e.target).closest(".Add_cart,.isc-pl-actions,.nf-qty,.nf-draft-qty,.nf-pl-price-row").length&&!$(e.target).closest(".isc-pl-btn-details").length) return; if(NF.spaGo) NF.spaGo(this.dataset.prodRedirect); else location.href=this.dataset.prodRedirect; });
   $(document).on("click.nfProducts",".Add_cart",function(e){ if(!onCatalog()) return; e.stopPropagation(); var id=this.dataset.id, q=draftQty(id)||1; NF.addToCart(id, q); draft[id]=0; render(); });
   $(document).on("click.nfProducts",".nf-draft-plus,.nf-draft-minus",function(e){ if(!onCatalog()) return; e.preventDefault(); e.stopPropagation(); var id=this.dataset.id; draft[id]=Math.max(0, draftQty(id)+($(this).hasClass("nf-draft-plus")?1:-1)); $(this).siblings(".nf-draft-qty").val(draft[id]); });

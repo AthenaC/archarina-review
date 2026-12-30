@@ -116,6 +116,37 @@ function applyNav(){
   });
 }
 
+/* Subcategory lists open and close on their own: tapping a brand name opens its list, the chevron toggles it. */
+NF._catOpen = NF._catOpen || {};
+function brandHasSubs(id){ var b=NF.brandById(id); return !!(b && b.subs && b.subs.length); }
+function navKeyOf(nav){ return (nav.brand||"all")+"|"+(nav.sub||""); }
+NF.openBrandSubs = function(brand){ if(brandHasSubs(brand)) NF._catOpen[brand]=true; };
+NF.syncCategoryOpen = function(){
+  var cur=NF.sidebarNav(), key=navKeyOf(cur);
+  if(NF._catNavSeen===undefined){
+    if(brandHasSubs(cur.brand)) NF._catOpen[cur.brand]=true;
+  }else if(NF._catNavSeen!==key){
+    var prev=NF._catNavSeen.split("|");
+    if(cur.brand!==prev[0]){
+      NF._catOpen={};
+      if(brandHasSubs(cur.brand)) NF._catOpen[cur.brand]=true;
+    }else if(cur.sub && cur.sub!==prev[1]){
+      NF._catOpen[cur.brand]=true;
+    }
+  }
+  NF._catNavSeen=key;
+  document.querySelectorAll(".nf-cats .nf-side-subs[data-brand]").forEach(function(g){
+    var open=!!NF._catOpen[g.getAttribute("data-brand")];
+    if(open) g.removeAttribute("hidden"); else g.setAttribute("hidden","");
+  });
+  document.querySelectorAll(".nf-cats .nf-sub-toggle").forEach(function(btn){
+    var open=!!NF._catOpen[btn.getAttribute("data-brand-toggle")], b=NF.brandById(btn.getAttribute("data-brand-toggle"));
+    btn.setAttribute("aria-expanded", open?"true":"false");
+    btn.setAttribute("aria-label", (open?"Hide ":"Show ")+(b?b.name:"")+" subcategories");
+    var icon=btn.querySelector("i");
+    if(icon) icon.className=open?"fa fa-angle-down":"fa fa-angle-right";
+  });
+};
 function catLabel(x, active, extra){
   return '<label class="isc-s1-tab-label isc-var-ttl isc-tab-bg categories_lst'+(active?' active':'')+(extra||'')+'" title="'+NF.esc(x.name)+'" data-brandid="'+x.id+'"'+(x.sub?' data-subid="'+x.sub+'"':'')+'><span class="cat-name">'+NF.esc(x.name)+'</span></label>';
 }
@@ -148,6 +179,7 @@ NF.sidebarNav = function(){
 };
 NF.categoryRailHtml = function(){
   var cur=NF.sidebarNav();
+  NF.syncCategoryOpen();
   var q=NF.esc(page()==="products"?(NF.qs("q")||readSideSearch()):readSideSearch());
   var s='<div class="sidebar-widget mb-20"><div class="sidebar-search"><form onsubmit="return false" novalidate>'+
     '<input class="nf-side-search" id="searchproducts_txt" placeholder="Search Products..." type="text" value="'+q+'"/>'+
@@ -155,11 +187,16 @@ NF.categoryRailHtml = function(){
   var c='<div class="sidebar-widget mb-45"><h3 class="sidebar-title">Categories</h3><div class="sidebar-categories isc-style-1"><div id="homepage_categories">';
   NF.CATEGORIES.forEach(function(x){
     var on=cur.brand===x.id, hasSubs=!!(x.subs && x.subs.length);
-    c+=catLabel(x, on && !(hasSubs&&cur.sub), on && hasSubs && cur.sub ? " is-parent" : "");
-    if(hasSubs && on){
-      c+='<div class="nf-side-subs" role="group" aria-label="'+NF.esc(x.name)+' subcategories">';
-      x.subs.forEach(function(sub){ c+=catLabel({id:x.id, name:sub.name, sub:sub.id}, cur.sub===sub.id, " nf-side-sub"); });
+    var label=catLabel(x, on && !(hasSubs&&cur.sub), on && hasSubs && cur.sub ? " is-parent" : "");
+    if(hasSubs){
+      var opened=!!NF._catOpen[x.id], sid="nf-subs-"+x.id;
+      c+='<div class="nf-cat-brand">'+label+
+        '<button type="button" class="nf-sub-toggle" data-brand-toggle="'+x.id+'" aria-expanded="'+(opened?"true":"false")+'" aria-controls="'+sid+'" aria-label="'+(opened?"Hide ":"Show ")+NF.esc(x.name)+' subcategories"><i class="fa '+(opened?"fa-angle-down":"fa-angle-right")+'" aria-hidden="true"></i></button></div>';
+      c+='<div class="nf-side-subs" id="'+sid+'" data-brand="'+x.id+'" role="group" aria-label="'+NF.esc(x.name)+' subcategories"'+(opened?"":" hidden")+'>';
+      x.subs.forEach(function(sub){ c+=catLabel({id:x.id, name:sub.name, sub:sub.id}, on && cur.sub===sub.id, " nf-side-sub"); });
       c+="</div>";
+    }else{
+      c+=label;
     }
   });
   return s+c+"</div></div></div>";
@@ -179,7 +216,7 @@ NF.runSideSearch = function(raw){
 NF.fillCategoryRails = function(){
   /* Product pages show the product's own brand expanded, so rebuild the kept rail when it shows another brand. */
   if(page()==="product"){
-    var want=NF.sidebarNav(), grp=document.querySelector(".nf-cats #homepage_categories .nf-side-subs");
+    var want=NF.sidebarNav(), grp=document.querySelector(".nf-cats #homepage_categories .nf-side-subs:not([hidden])");
     var shown=grp?(grp.getAttribute("aria-label")||"").replace(/ subcategories$/,""):"";
     var wantName=(NF.brandById(want.brand)||{}).name||"";
     if(want.brand!=="all" && shown!==wantName) NF._catsReady=false;
@@ -189,6 +226,7 @@ NF.fillCategoryRails = function(){
       document.querySelectorAll(".nf-cats").forEach(function(cats){ cats.setAttribute("data-cat-sig", html0); if(cats.innerHTML!==html0) cats.innerHTML=html0; });
       NF._catsReady=!!document.querySelector(".nf-cats #homepage_categories");
       if(NF.syncCategoryActive) NF.syncCategoryActive();
+      NF.syncCategoryOpen();
       return;
     }
   }
@@ -197,6 +235,7 @@ NF.fillCategoryRails = function(){
     var input=document.getElementById("searchproducts_txt");
     if(input && q && input.value!==q) input.value=q;
     if(NF.syncCategoryActive) NF.syncCategoryActive();
+    NF.syncCategoryOpen();
     return;
   }
   var html=NF.categoryRailHtml();
@@ -205,6 +244,7 @@ NF.fillCategoryRails = function(){
     if(cats.innerHTML!==html) cats.innerHTML=html;
   });
   NF._catsReady=!!document.querySelector(".nf-cats #homepage_categories");
+  NF.syncCategoryOpen();
   try{ sessionStorage.setItem("nfcopy:catSide", html); }catch(e){}
 };
 function restoreCategoryRails(){
@@ -220,7 +260,7 @@ function restoreCategoryRails(){
 }
 
 function cartLinesHtml(){
-  var c=NF.cart(), ids=Object.keys(c), html="", total=0, qty=0;
+  var c=NF.cart(), ids=NF.cartIds(), html="", total=0, qty=0;
   ids.forEach(function(id){
     var p=NF.byId(id); if(!p) return; var q=c[id]; total+=p.price*q; qty+=q;
     html+='<div class="nf-cart-line" data-id="'+id+'"><div class="nf-cart-line-name">'+NF.esc(NF.formatName(p.name))+'</div>'+
@@ -521,10 +561,21 @@ NF.initUx = function(){
   $(document).on("click","[data-side-remove]",function(e){ e.preventDefault(); var c=NF.cart(); delete c[this.dataset.sideRemove]; NF.setCart(c); });
   $(document).on("click","[data-side-clear]",function(e){ e.preventDefault(); if(!NF.cartCount()) return; NF.setCart({}); });
   $(document).on("click",".nf-btn.is-disabled",function(e){ e.preventDefault(); });
+  $(document).on("click",".nf-cats .nf-sub-toggle",function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var brand=this.getAttribute("data-brand-toggle");
+    NF._catOpen[brand]=!NF._catOpen[brand];
+    NF.syncCategoryOpen();
+  });
   $(document).on("click",".nf-cats .categories_lst, .nf-layout .categories_lst",function(){
-    if(page()==="products") return;
+    var brand=this.dataset.brandid, sub=this.dataset.subid||"";
+    if(!sub) NF.openBrandSubs(brand);
+    else NF.openBrandSubs(brand);
+    if(page()==="products"){ NF.syncCategoryOpen(); return; }
+    if(!sub && brandHasSubs(brand) && !desktop()) NF._openCatDrawerAfterNav=true;
     NF.holdPageTop();
-    NF.spaGo(NF.catalogHref(this.dataset.brandid, this.dataset.subid||""));
+    NF.spaGo(NF.catalogHref(brand, sub));
   });
   $(document).on("click","#nfMobileNav #nf-cat-toggle",function(e){ e.preventDefault(); toggleMobileCatDrawer(); });
   $(document).on("click",".isc-sidebar-drawer-backdrop",function(){
@@ -727,6 +778,7 @@ NF.spaGo = function(href, push){
     adoptParsedPage(parsed);
     NF.ensureBuyerShell();
     NF.syncCategoryActive();
+    if(NF.syncCategoryOpen) NF.syncCategoryOpen();
     return initSwappedPage();
   }).then(function(){
     NF._spaKeepCats = false;

@@ -2,7 +2,7 @@
 var NF=window.NF;
 function render(){
   var c=NF.cart(), h="", total=0;
-  Object.keys(c).forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; total+=q*p.price;
+  NF.cartIds().forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; total+=q*p.price;
     h+='<li class="box isc-new-box-box" style="border:none;" data-div="'+id+'"><div class="isc-timeline-content"><div class="isc-timeline-left"><img class="isc-time-img" '+NF.src(p)+'></div>'+
       '<div class="isc-timeline-right"><div class="title">'+NF.esc(NF.apiCase(p.name))+' <span class="isc-order-close" data-remove1="'+id+'" title="Remove"><i class="ionicons ion-close"></i></span></div>'+
       '<div class="info-isc"><p><strong class="price" data-pid="'+id+'">Price : $ '+NF.fmt(p.price*q)+'</strong>&nbsp;</p></div>'+

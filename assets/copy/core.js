@@ -45,24 +45,46 @@ document.addEventListener("error",function(e){ var t=e.target; if(!t||t.tagName!
 if(!NF.get("seeded4")){ NF.set("wish",NF.SEED_WISH.slice()); NF.set("cart",{}); NF.set("orders",NF.SEED_ORDERS); NF.set("seeded4",1); try{ localStorage.removeItem("nfcopy:seeded3"); }catch(e){} }
 if(!NF.get("seeded5")){ NF.set("orders",NF.SEED_ORDERS); NF.set("seeded5",1); }
 NF.cart = function(){ return NF.get("cart",{}); };
-NF.setCart = function(c){ NF.set("cart",c); NF.renderCartPanel(); };
+/* Cart display order = the order items were added. Product ids are numeric strings, so Object.keys(cart)
+   would list them by id; the order is kept separately in "cartOrder" and survives page loads. */
+function cartOrderList(){ var o=NF.get("cartOrder",null); return Array.isArray(o)?o.map(String):null; }
+function syncCartOrder(c, append){
+  c=c||{};
+  var prev=cartOrderList(), next=[], seen={};
+  if(!prev){ var old=NF.cart()||{}; prev=Object.keys(old).filter(function(id){ return !!old[id]; }); }
+  prev.forEach(function(id){ if(c[id] && !seen[id]){ seen[id]=1; next.push(id); } });
+  (append||[]).map(String).forEach(function(id){ if(c[id] && !seen[id]){ seen[id]=1; next.push(id); } });
+  Object.keys(c).forEach(function(id){ if(c[id] && !seen[id]){ seen[id]=1; next.push(id); } });
+  NF.set("cartOrder", next);
+  return next;
+}
+NF.cartIds = function(){
+  var c=NF.cart(), order=cartOrderList();
+  if(!order) return Object.keys(c).filter(function(id){ return !!c[id]; });
+  var seen={}, out=[];
+  order.forEach(function(id){ if(c[id] && !seen[id]){ seen[id]=1; out.push(id); } });
+  Object.keys(c).forEach(function(id){ if(c[id] && !seen[id]){ seen[id]=1; out.push(id); } });
+  return out;
+};
+NF.setCart = function(c, append){ syncCartOrder(c, append); NF.set("cart",c); NF.renderCartPanel(); };
 NF.cartCount = function(){ var c=NF.cart(),n=0; for(var k in c) n+=c[k]; return n; };
 NF.wish = function(){ return NF.get("wish",[]); };
 NF.inWish = function(id){ return NF.wish().indexOf(String(id))>=0; };
 NF.toggleWish = function(id){ id=String(id); var w=NF.wish(),i=w.indexOf(id); if(i>=0) w.splice(i,1); else w.push(id); NF.set("wish",w); return i<0; };
 NF.orders = function(){ return NF.get("orders",[]); };
-NF.addToCart = function(id,q){ var c=NF.cart(); c[id]=(c[id]||0)+(q||1); NF.setCart(c); };
+NF.addToCart = function(id,q){ var c=NF.cart(); c[id]=(c[id]||0)+(q||1); NF.setCart(c, [String(id)]); };
 NF.addManyToCart = function(items){
-  var c=NF.cart(), n=0;
-  (items||[]).forEach(function(it){ var q=Math.max(0,parseInt(it.qty,10)||0); if(!q) return; c[it.id]=(c[it.id]||0)+q; n+=q; });
+  var c=NF.cart(), n=0, seq=[];
+  (items||[]).forEach(function(it){ var q=Math.max(0,parseInt(it.qty,10)||0); if(!q) return; c[it.id]=(c[it.id]||0)+q; seq.push(String(it.id)); n+=q; });
   if(!n) return 0;
-  NF.setCart(c);
+  NF.setCart(c, seq);
   return n;
 };
 NF.replaceCart = function(lines){
   var c={};
-  (lines||[]).forEach(function(l){ var id=String(l[0]||l.id), q=Math.max(0,parseInt(l[1]||l.qty,10)||0); if(q) c[id]=q; });
-  NF.setCart(c);
+  var seq=[];
+  (lines||[]).forEach(function(l){ var id=String(l[0]||l.id), q=Math.max(0,parseInt(l[1]||l.qty,10)||0); if(q){ c[id]=q; seq.push(id); } });
+  NF.setCart(c, seq);
 };
 NF.cartTotal = function(){ var c=NF.cart(), t=0; Object.keys(c).forEach(function(id){ var p=NF.byId(id); if(p) t+=p.price*c[id]; }); return t; };
 NF.orderTotal = function(o){ if(!o) return 0; if(o.subtotal!=null) return o.subtotal; return (o.lines||[]).reduce(function(s,l){ return s+l[1]*l[2]; },0); };
@@ -103,7 +125,7 @@ NF.requireLogin = function(){ if(!NF.get("auth")){ location.replace("login.html"
 function applyTheme(){ document.documentElement.setAttribute("data-theme","light"); try{localStorage.removeItem("site-theme");}catch(e){} }
 
 NF.renderCartPanel = function(){
-  var c=NF.cart(), ids=Object.keys(c), html="", price=0, qty=0;
+  var c=NF.cart(), ids=NF.cartIds(), html="", price=0, qty=0;
   ids.forEach(function(id){ var p=NF.byId(id); if(!p) return; var q=c[id]; price+=p.price*q; qty+=q;
     html+='<div class="isc-cart-modal-whole" data-div="'+id+'"><div class="isc-cart-modal-left"><img '+NF.src(p)+' class="cart-img" /></div>'+
       '<div class="isc-cart-modal-right"><h4>'+NF.esc(NF.formatName(p.name))+'</h4><div class="quantity isc-quantity">'+
