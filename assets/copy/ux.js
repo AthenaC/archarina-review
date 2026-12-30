@@ -75,7 +75,24 @@ function mobileNavHtml(){
   return '<button type="button" class="nf-cat-toggle" id="nf-cat-toggle" aria-label="Categories" aria-expanded="false" aria-controls="homepage_categories"><i class="fa fa-bars" aria-hidden="true"></i></button>'+
     '<div class="nf-mobile-nav-links"><a href="products.html?splProd=All">Products</a><a href="account.html#orders">Reorder</a><a href="contact.html">Contact Us</a></div>';
 }
+function liftProfileDropdown(){
+  var dd=document.getElementById("SideBar");
+  if(dd && dd.parentNode!==document.body) document.body.appendChild(dd);
+}
+function syncHeaderIcons(){
+  var f=file();
+  var cartOn=(f==="cart.html"||f==="checkout.html");
+  var profOn=(f==="account.html"||f==="orders.html"||f==="previous-orders.html");
+  [[document.getElementById("AddCart_Icon"), cartOn, ".sidebar-trigger-cart"],[document.getElementById("User_Icon"), profOn, ".sidebar-trigger-user a"]].forEach(function(t){
+    var box=t[0]; if(!box) return;
+    box.classList.toggle("is-current", t[1]);
+    var ctl=box.querySelector(t[2])||box;
+    if(t[1]) ctl.setAttribute("aria-current","page"); else ctl.removeAttribute("aria-current");
+  });
+}
 function applyNav(){
+  liftProfileDropdown();
+  syncHeaderIcons();
   document.querySelectorAll(".isc-show-notification").forEach(function(el){ el.remove(); });
   document.querySelectorAll("#SideBar").forEach(function(menu){
     if(menu.querySelector('a[href="account.html"]')) return;

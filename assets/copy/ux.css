@@ -952,3 +952,84 @@ html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
 /* red trash icon replaces the Delete text link in the cart panel and checkout */
 .nf-del-icon{background:none;border:0;padding:0;margin:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:#d0021b;cursor:pointer;border-radius:4px}
 .nf-del-icon:hover,.nf-del-icon:focus-visible{background:#fdecee;color:#a50016}
+
+/* Header + nav bar share one stacking level */
+:root{--nf-topbar-z:9999}
+header.intelligent-header,.nf-ux header.intelligent-header{z-index:var(--nf-topbar-z)!important}
+
+/* Sticky nav row: body overflow-x:hidden made body a scroll container, so sticky never stuck. clip hides sideways overflow without that. */
+html:not(:has(body.modal-open)):not(:has(body.isc-sidebar-drawer-open)),
+body.nf-ux:not(.modal-open):not(.isc-sidebar-drawer-open){overflow-x:clip!important;overflow-y:visible!important}
+#nfMobileNav.nf-mobile-nav{z-index:var(--nf-topbar-z)}
+html{scroll-padding-top:116px}
+@media (min-width:992px){
+  html{scroll-padding-top:78px}
+  /* Desktop nav links live in the fixed header: pin the whole header row. */
+  header.intelligent-header{position:fixed!important;top:0!important;left:0;right:0}
+}
+
+/* Mobile Categories drawer: keep it between the nav row and the fixed footer, scroll inside the panel. */
+@media (max-width:991px){
+  body.nf-ux .nf-cats.is-open,
+  body.nf-ux.isc-sidebar-drawer-open .isc-products .shop-sidebar.nf-cats.is-open,
+  body.nf-ux.isc-sidebar-drawer-open .shop-sidebar.nf-cats.is-open{
+    position:fixed!important;
+    top:var(--nf-mobile-nav-bottom, 112px)!important;
+    bottom:auto!important;
+    height:auto!important;
+    max-height:calc(100vh - var(--nf-mobile-nav-bottom, 112px) - 105px)!important;
+    max-height:calc(100dvh - var(--nf-mobile-nav-bottom, 112px) - 105px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  /* Product page: the emptied original #mySidenav is a fixed white panel over the Categories drawer. */
+  body.nf-ux[data-page="product"] #mySidenav.sidenav:not(:has(*)){display:none!important}
+}
+
+/* Categories search: center the magnifier vertically in the search box, keep it at the right end. */
+.nf-cats .sidebar-search button,
+.nf-cats #searchproducts_btn{
+  top:0!important;
+  bottom:0!important;
+  margin:0!important;
+  height:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+}
+.nf-cats .sidebar-search button > i,
+.nf-cats #searchproducts_btn > i{display:block;line-height:1!important;margin:0!important}
+
+/* Header cart + profile icons: ~28% larger, more space between them, same dark color, active page blue. */
+.nf-ux{--nf-hdr-icon:#474747;--nf-hdr-icon-active:#1589ee}
+.nf-ux #AddCart_Icon.header-cart,
+.nf-ux #User_Icon.header-cart{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-width:40px;
+  min-height:40px;
+  box-sizing:border-box;
+}
+.nf-ux #AddCart_Icon .sidebar-trigger-cart,
+.nf-ux #User_Icon .sidebar-trigger-user,
+.nf-ux #User_Icon .sidebar-trigger-user > a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px!important;margin:0}
+.nf-ux #AddCart_Icon .ion-android-cart,
+.nf-ux #User_Icon .ion-android-person{position:relative;display:inline-block;line-height:1!important;color:var(--nf-hdr-icon)!important}
+.nf-ux #AddCart_Icon .ion-android-cart{font-size:26px!important}
+.nf-ux #User_Icon .ion-android-person{font-size:26px!important}
+.nf-ux #User_Icon.header-cart{margin-left:4px!important}
+.nf-ux #AddCart_Icon.is-current .ion-android-cart,
+.nf-ux #User_Icon.is-current .ion-android-person{color:var(--nf-hdr-icon-active)!important}
+.nf-ux #AddCart_Icon #Cart_count{top:-4px!important}
+@media (max-width:991px){
+  .nf-ux #AddCart_Icon .ion-android-cart{font-size:19px!important}
+  .nf-ux #User_Icon .ion-android-person{font-size:19px!important}
+  .nf-ux #User_Icon.header-cart{margin-left:-16px!important}
+}
+@media (max-width:991px){
+  body.nf-ux[data-page="product"] .Maindiv.isc-product-360 > #mySidenav.sidenav:not(:has(*)){display:none!important}
+}
