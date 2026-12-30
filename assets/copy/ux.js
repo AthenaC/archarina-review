@@ -269,7 +269,7 @@ function cartLinesHtml(){
         :'<button type="button" class="nf-step-btn is-trash" data-side-minus="'+id+'" aria-label="Remove from cart">'+'<svg class="nf-step-trash" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg>'+'</button>')+
       '<input type="text" inputmode="numeric" maxlength="3" value="'+q+'" data-side-qty="'+id+'" aria-label="Quantity">'+
       '<button type="button" class="nf-step-btn" data-side-plus="'+id+'" aria-label="Increase quantity">+</button></div>'+
-      '<button type="button" class="nf-cart-text-link nf-cart-remove" data-side-remove="'+id+'" aria-label="Delete item">Delete</button></div>';
+      '<button type="button" class="nf-cart-remove nf-del-icon" data-side-remove="'+id+'" aria-label="Delete item" title="Delete"><svg class="nf-del-trash" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg></button></div>';
   });
   return {html:html, total:total, qty:qty, empty:!ids.length};
 }

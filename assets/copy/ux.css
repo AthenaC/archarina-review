@@ -948,3 +948,7 @@ html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
   .nf-checkout-table .nf-col-del{width:14%}
   .isc-product-360 .quickview-plus-minus.isc-atc-actions .quickview-btn-cart{flex:1 1 auto!important;width:100%!important;max-width:320px!important}
 }
+
+/* red trash icon replaces the Delete text link in the cart panel and checkout */
+.nf-del-icon{background:none;border:0;padding:0;margin:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:#d0021b;cursor:pointer;border-radius:4px}
+.nf-del-icon:hover,.nf-del-icon:focus-visible{background:#fdecee;color:#a50016}

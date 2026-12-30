@@ -40,7 +40,7 @@ function renderCheckout(){
   }else{
     h='<div class="nf-sum-scroll"><table class="nf-sum-table nf-checkout-table"><thead><tr><th>Item</th><th class="nf-col-qty">Qty</th><th class="num">Unit Price</th><th class="num">Total</th><th class="nf-col-del"><span class="nf-sr-only">Delete</span></th></tr></thead><tbody>';
     d.rows.forEach(function(r){
-      h+="<tr data-id='"+r.p.id+"'><td>"+NF.esc(NF.formatName(r.p.name))+"</td><td class='nf-col-qty'>"+qtyCell(r.p.id, r.q)+"</td><td class='num'>$"+NF.fmt(r.p.price)+"</td><td class='num nf-line-total'>$"+NF.fmt(r.q*r.p.price)+"</td><td class='nf-col-del'><button type=\"button\" class=\"nf-cart-text-link nf-cart-remove\" data-co-remove=\""+r.p.id+"\" aria-label=\"Delete item\">Delete</button></td></tr>";
+      h+="<tr data-id='"+r.p.id+"'><td>"+NF.esc(NF.formatName(r.p.name))+"</td><td class='nf-col-qty'>"+qtyCell(r.p.id, r.q)+"</td><td class='num'>$"+NF.fmt(r.p.price)+"</td><td class='num nf-line-total'>$"+NF.fmt(r.q*r.p.price)+"</td><td class='nf-col-del'><button type=\"button\" class=\"nf-cart-remove nf-del-icon\" data-co-remove=\""+r.p.id+"\" aria-label=\"Delete item\" title=\"Delete\"><svg class=\"nf-del-trash\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z\"/></svg></button></td></tr>";
     });
     h+="</tbody></table></div>";
   }
