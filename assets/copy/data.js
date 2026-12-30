@@ -21,6 +21,7 @@ NF.CATEGORIES = [
   {id:"sunrise", name:"Sunrise Valley Farms",
     subs:[
       {id:"pasture-raised", name:"Pasture Raised"},
+      {id:"organic", name:"Organic"},
       {id:"heirloom", name:"Heirloom"}
     ]},
   {id:"egglands", name:"Eggland's Best"},
@@ -142,7 +143,7 @@ NF.LEGACY_CAT = {
     }
   };
   /* Also listed under a second subcategory of the same brand (home stays in PLACE). */
-  var ALSO={147:["organic"]};
+  var ALSO={147:["organic"], 693:["organic"], 694:["organic"], 695:["organic"]};
   var BY_NUM={};
   Object.keys(PLACE).forEach(function(b){ Object.keys(PLACE[b]).forEach(function(s){ PLACE[b][s].forEach(function(n){ BY_NUM[n]={brand:b, sub:s}; }); }); });
   NF.PRODUCTS.forEach(function(p){
