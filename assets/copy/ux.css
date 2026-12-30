@@ -909,7 +909,7 @@ html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
 .nf-cartctl .nf-atc{border:1px solid #666;background:#666;color:#fff;font:600 13px/1 "Open Sans",Arial,sans-serif;cursor:pointer;padding:0 8px;white-space:nowrap;text-transform:none}
 .nf-cartctl .nf-atc:hover{background:#555;border-color:#555}
 .nf-cartctl .nf-atc[disabled]{opacity:.45;cursor:not-allowed}
-.nf-cartctl .nf-step{display:flex;align-items:stretch;border:2px solid #666;background:#fff;overflow:hidden}
+.nf-cartctl .nf-step{display:flex;align-items:stretch;border:1px solid #d5d9d9;background:#fff;overflow:hidden}
 .nf-cartctl .nf-step-btn{flex:0 0 40px;width:40px;height:auto;border:0;border-radius:0;background:#f3f4f6;color:#333;font:700 18px/1 "Open Sans",Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}
 .nf-cartctl .nf-step-btn:hover{background:#e4e6ea}
 .nf-cartctl .nf-step-btn[disabled]{opacity:.4;cursor:not-allowed}
@@ -923,7 +923,7 @@ html[data-theme="dark"] .nf-btn-outline{background:#1c1f25}
 .isc-product-360 .quickview-plus-minus.isc-atc-actions .quickview-btn-cart{display:flex!important;flex:0 1 240px!important;width:240px!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:2px 0!important}
 #wishlist_tbl .product-quantity .nf-cartctl{min-width:140px}
 /* cart views keep a typeable number for bulk orders, in the same stepper look */
-.nf-step--edit{display:inline-flex;align-items:stretch;gap:0!important;border:2px solid #666;border-radius:4px;overflow:hidden;background:#fff;width:auto;justify-self:start}
+.nf-step--edit{display:inline-flex;align-items:stretch;gap:0!important;border:1px solid #d5d9d9;border-radius:4px;overflow:hidden;background:#fff;width:auto;justify-self:start}
 .nf-step--edit .nf-step-btn,.nf-cart-line-qty.nf-step--edit button,.nf-qty.nf-step--edit button{width:32px;height:32px;border:0;border-radius:0;background:#f3f4f6;color:#333;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0}
 .nf-step--edit .nf-step-btn:hover{background:#e4e6ea}
 .nf-step--edit input,.nf-cart-line-qty.nf-step--edit input,.nf-qty.nf-step--edit input{width:40px;height:32px;border:0;border-radius:0;text-align:center;font-weight:700;color:#0f3c7a;font-size:14px}
