@@ -1019,15 +1019,15 @@ html{scroll-padding-top:116px}
 .nf-ux #User_Icon .sidebar-trigger-user > a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px!important;margin:0}
 .nf-ux #AddCart_Icon .ion-android-cart,
 .nf-ux #User_Icon .ion-android-person{position:relative;display:inline-block;line-height:1!important;color:var(--nf-hdr-icon)!important}
-.nf-ux #AddCart_Icon .ion-android-cart{font-size:26px!important}
-.nf-ux #User_Icon .ion-android-person{font-size:26px!important}
+.nf-ux #AddCart_Icon .ion-android-cart{font-size:23px!important}
+.nf-ux #User_Icon .ion-android-person{font-size:23px!important}
 .nf-ux #User_Icon.header-cart{margin-left:4px!important}
 .nf-ux #AddCart_Icon.is-current .ion-android-cart,
 .nf-ux #User_Icon.is-current .ion-android-person{color:var(--nf-hdr-icon-active)!important}
 .nf-ux #AddCart_Icon #Cart_count{top:-4px!important}
 @media (max-width:991px){
-  .nf-ux #AddCart_Icon .ion-android-cart{font-size:19px!important}
-  .nf-ux #User_Icon .ion-android-person{font-size:19px!important}
+  .nf-ux #AddCart_Icon .ion-android-cart{font-size:17px!important}
+  .nf-ux #User_Icon .ion-android-person{font-size:17px!important}
   .nf-ux #User_Icon.header-cart{margin-left:-16px!important}
 }
 @media (max-width:991px){
